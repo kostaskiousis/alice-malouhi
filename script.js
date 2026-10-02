@@ -13,7 +13,7 @@ const pageTransition =
 
 
 /* =========================================
-   PAGE LOAD TRANSITION
+   PAGE LOAD
 ========================================= */
 
 window.addEventListener(
@@ -151,7 +151,7 @@ if (
 
 
 /* =========================================
-   SCROLL REVEAL
+   REVEAL ON SCROLL
 ========================================= */
 
 const revealElements =
@@ -226,7 +226,7 @@ if (
 
 
 /* =========================================
-   PAGE LINK TRANSITION
+   PAGE TRANSITIONS
 ========================================= */
 
 const pageLinks =
@@ -252,9 +252,7 @@ pageLinks.forEach(
                     !href ||
                     href.startsWith("#")
                 ) {
-
                     return;
-
                 }
 
 
@@ -264,9 +262,7 @@ pageLinks.forEach(
                     event.shiftKey ||
                     event.altKey
                 ) {
-
                     return;
-
                 }
 
 
@@ -296,7 +292,80 @@ pageLinks.forEach(
 
 
 /* =========================================
-   ACTIVE CHAPTER INDICATOR
+   SAME PAGE SMOOTH SCROLL
+========================================= */
+
+const anchorLinks =
+    document.querySelectorAll(
+        'a[href^="#"]'
+    );
+
+
+anchorLinks.forEach(
+    (link) => {
+
+        link.addEventListener(
+            "click",
+            (event) => {
+
+                const targetId =
+                    link.getAttribute(
+                        "href"
+                    );
+
+
+                if (
+                    !targetId ||
+                    targetId === "#"
+                ) {
+                    return;
+                }
+
+
+                const target =
+                    document.querySelector(
+                        targetId
+                    );
+
+
+                if (!target) {
+                    return;
+                }
+
+
+                event.preventDefault();
+
+
+                const headerOffset =
+                    90;
+
+
+                const targetPosition =
+                    target.getBoundingClientRect()
+                        .top +
+                    window.scrollY -
+                    headerOffset;
+
+
+                window.scrollTo(
+                    {
+                        top:
+                            targetPosition,
+
+                        behavior:
+                            "smooth"
+                    }
+                );
+
+            }
+        );
+
+    }
+);
+
+
+/* =========================================
+   ABOUT PAGE ACTIVE CHAPTER
 ========================================= */
 
 const trackedSections =
@@ -404,86 +473,9 @@ if (
 
 
 /* =========================================
-   SMOOTH SAME PAGE ANCHORS
-========================================= */
-
-const anchorLinks =
-    document.querySelectorAll(
-        'a[href^="#"]'
-    );
-
-
-anchorLinks.forEach(
-    (link) => {
-
-        link.addEventListener(
-            "click",
-            (event) => {
-
-                const targetId =
-                    link.getAttribute(
-                        "href"
-                    );
-
-
-                if (
-                    !targetId ||
-                    targetId === "#"
-                ) {
-
-                    return;
-
-                }
-
-
-                const target =
-                    document.querySelector(
-                        targetId
-                    );
-
-
-                if (!target) {
-
-                    return;
-
-                }
-
-
-                event.preventDefault();
-
-
-                const headerOffset =
-                    90;
-
-
-                const targetPosition =
-                    target.getBoundingClientRect()
-                        .top +
-                    window.scrollY -
-                    headerOffset;
-
-
-                window.scrollTo(
-                    {
-                        top:
-                            targetPosition,
-
-                        behavior:
-                            "smooth"
-                    }
-                );
-
-            }
-        );
-
-    }
-);
-
-
-/* =========================================
    READY
 ========================================= */
 
 console.log(
-    "Alice Malouhi portfolio loaded."
+    "Alice Malouhi language academy loaded."
 );
