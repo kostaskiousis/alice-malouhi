@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="el">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Book a Lesson | Alice Malouhi</title>
+
+    <meta
+        name="description"
+        content="Στείλε αίτημα για online μάθημα Γαλλικών ή Αραβικών με την Alice Malouhi."
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body class="booking-page">
+
+    <div
+        class="page-transition"
+        id="pageTransition"
+        aria-hidden="true"
+    ></div>
+
+
+    <!-- ========================================
+         HEADER
+    ========================================= -->
+
+    <header class="site-header">
+
+        <div class="container navbar">
+
+            <div class="brand-area">
+
+                <a
+                    href="index.html"
+                    class="brand page-link"
+                >
+
+                    <span class="brand-mark">
+                        AM
+                    </span>
+
+                    <span class="brand-text">
+                        Alice Malouhi
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="courses.html"
+                    class="chapter-header-link page-link"
+                >
+
+                    <span class="chapter-divider">
+                        /
+                    </span>
+
+                    <span>
+                        Courses
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="about.html"
+                    class="chapter-header-link page-link"
+                >
+
+                    <span class="chapter-divider">
+                        /
+                    </span>
+
+                    <span>
+                        About Alice
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <div class="header-actions">
+
+                <a
+                    href="booking.html"
+                    class="header-book-button active"
+                >
+                    Book a Lesson
+                    <span>→</span>
+                </a>
+
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Άνοιγμα μενού"
+                    aria-expanded="false"
+                >
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="menu-overlay"
+            id="menuOverlay"
+        >
+
+            <div class="menu-background-word">
+                START
+            </div>
+
+
+            <nav class="overlay-nav">
+
+                <a
+                    href="index.html"
+                    class="page-link"
+                >
+                    <span>00</span>
+                    Home
+                </a>
+
+
+                <a
+                    href="courses.html"
+                    class="page-link"
+                >
+                    <span>01</span>
+                    Courses
+                </a>
+
+
+                <a
+                    href="about.html"
+                    class="page-link"
+                >
+                    <span>02</span>
+                    About Alice
+                </a>
+
+
+                <a href="#booking-form">
+                    <span>03</span>
+                    Book a Lesson
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+
+    <main>
+
+        <!-- ========================================
+             BOOKING HERO
+        ========================================= -->
+
+        <section class="booking-hero">
+
+            <div class="container">
+
+                <div class="booking-label reveal">
+
+                    <span>
+                        01
+                    </span>
+
+                    <span>
+                        LESSON REQUEST
+                    </span>
+
+                </div>
+
+
+                <div class="booking-hero-grid">
+
+                    <div>
+
+                        <span class="booking-script reveal">
+                            Start
+                        </span>
+
+
+                        <h1 class="reveal reveal-delay-1">
+
+                            Your language
+
+                            <span>
+                                journey.
+                            </span>
+
+                        </h1>
+
+                    </div>
+
+
+                    <div class="booking-intro reveal reveal-delay-2">
+
+                        <p class="booking-intro-main">
+                            Πες μας λίγα πράγματα
+                            για εσένα και τον στόχο σου.
+                        </p>
+
+
+                        <p>
+                            Η φόρμα χρειάζεται μόνο λίγα λεπτά.
+                            Η Alice θα λάβει τις πληροφορίες σου
+                            και θα μπορεί να επικοινωνήσει μαζί σου
+                            για το επόμενο βήμα.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             FORM
+        ========================================= -->
+
+        <section
+            class="booking-form-section"
+            id="booking-form"
+        >
+
+            <div class="container">
+
+                <form
+                    class="booking-form"
+                    id="lessonBookingForm"
+                    novalidate
+                >
+
+
+                    <!-- ========================================
+                         STEP 1 LANGUAGE
+                    ========================================= -->
+
+                    <div class="form-step reveal">
+
+                        <div class="form-step-number">
+                            01
+                        </div>
+
+
+                        <div class="form-step-content">
+
+                            <div class="form-step-heading">
+
+                                <span>
+                                    LANGUAGE
+                                </span>
+
+                                <h2>
+                                    Τι θέλεις να μάθεις;
+                                </h2>
+
+                            </div>
+
+
+                            <div class="language-select-grid">
+
+                                <label class="language-option">
+
+                                    <input
+                                        type="radio"
+                                        name="language"
+                                        value="French"
+                                        required
+                                    >
+
+                                    <span class="language-option-inner">
+
+                                        <small>
+                                            FR
+                                        </small>
+
+                                        <strong>
+                                            French
+                                        </strong>
+
+                                        <em>
+                                            Français
+                                        </em>
+
+                                        <span class="option-check">
+                                            ✓
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+
+                                <label class="language-option">
+
+                                    <input
+                                        type="radio"
+                                        name="language"
+                                        value="Arabic"
+                                        required
+                                    >
+
+                                    <span class="language-option-inner arabic-option">
+
+                                        <small>
+                                            AR
+                                        </small>
+
+                                        <strong>
+                                            Arabic
+                                        </strong>
+
+                                        <em>
+                                            العربية
+                                        </em>
+
+                                        <span class="option-check">
+                                            ✓
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ========================================
+                         STEP 2 LEVEL
+                    ========================================= -->
+
+                    <div class="form-step reveal">
+
+                        <div class="form-step-number">
+                            02
+                        </div>
+
+
+                        <div class="form-step-content">
+
+                            <div class="form-step-heading">
+
+                                <span>
+                                    CURRENT LEVEL
+                                </span>
+
+                                <h2>
+                                    Ποιο είναι περίπου
+                                    το επίπεδό σου;
+                                </h2>
+
+                            </div>
+
+
+                            <div class="form-field">
+
+                                <label for="studentLevel">
+                                    Level
+                                </label>
+
+
+                                <select
+                                    id="studentLevel"
+                                    name="level"
+                                    required
+                                >
+
+                                    <option value="">
+                                        Select your level
+                                    </option>
+
+                                    <option value="Complete beginner">
+                                        Complete beginner
+                                    </option>
+
+                                    <option value="Beginner">
+                                        Beginner
+                                    </option>
+
+                                    <option value="Elementary">
+                                        Elementary
+                                    </option>
+
+                                    <option value="Intermediate">
+                                        Intermediate
+                                    </option>
+
+                                    <option value="Advanced">
+                                        Advanced
+                                    </option>
+
+                                    <option value="Not sure">
+                                        Δεν είμαι σίγουρος / Not sure
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ========================================
+                         STEP 3 GOAL
+                    ========================================= -->
+
+                    <div class="form-step reveal">
+
+                        <div class="form-step-number">
+                            03
+                        </div>
+
+
+                        <div class="form-step-content">
+
+                            <div class="form-step-heading">
+
+                                <span>
+                                    YOUR GOAL
+                                </span>
+
+                                <h2>
+                                    Γιατί θέλεις
+                                    να μάθεις τη γλώσσα;
+                                </h2>
+
+                            </div>
+
+
+                            <div class="goal-grid">
+
+                                <label class="goal-option">
+
+                                    <input
+                                        type="radio"
+                                        name="goal"
+                                        value="Conversation"
+                                        required
+                                    >
+
+                                    <span>
+                                        Conversation
+                                    </span>
+
+                                </label>
+
+
+                                <label class="goal-option">
+
+                                    <input
+                                        type="radio"
+                                        name="goal"
+                                        value="Work"
+                                    >
+
+                                    <span>
+                                        Work
+                                    </span>
+
+                                </label>
+
+
+                                <label class="goal-option">
+
+                                    <input
+                                        type="radio"
+                                        name="goal"
+                                        value="Studies"
+                                    >
+
+                                    <span>
+                                        Studies
+                                    </span>
+
+                                </label>
+
+
+                                <label class="goal-option">
+
+                                    <input
+                                        type="radio"
+                                        name="goal"
+                                        value="Travel"
+                                    >
+
+                                    <span>
+                                        Travel
+                                    </span>
+
+                                </label>
+
+
+                                <label class="goal-option">
+
+                                    <input
+                                        type="radio"
+                                        name="goal"
+                                        value="Personal interest"
+                                    >
+
+                                    <span>
+                                        Personal interest
+                                    </span>
+
+                                </label>
+
+
+                                <label class="goal-option">
+
+                                    <input
+                                        type="radio"
+                                        name="goal"
+                                        value="Other"
+                                    >
+
+                                    <span>
+                                        Other
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ========================================
+                         STEP 4 DETAILS
+                    ========================================= -->
+
+                    <div class="form-step reveal">
+
+                        <div class="form-step-number">
+                            04
+                        </div>
+
+
+                        <div class="form-step-content">
+
+                            <div class="form-step-heading">
+
+                                <span>
+                                    ABOUT YOU
+                                </span>
+
+                                <h2>
+                                    Πώς μπορούμε
+                                    να επικοινωνήσουμε;
+                                </h2>
+
+                            </div>
+
+
+                            <div class="form-two-columns">
+
+                                <div class="form-field">
+
+                                    <label for="studentName">
+                                        Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="studentName"
+                                        name="name"
+                                        placeholder="Your name"
+                                        autocomplete="name"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="studentEmail">
+                                        Email
+                                    </label>
+
+                                    <input
+                                        type="email"
+                                        id="studentEmail"
+                                        name="email"
+                                        placeholder="you@email.com"
+                                        autocomplete="email"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="studentPhone">
+                                        Phone
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="studentPhone"
+                                        name="phone"
+                                        placeholder="+30 ..."
+                                        autocomplete="tel"
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="studentAvailability">
+                                        Preferred availability
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="studentAvailability"
+                                        name="availability"
+                                        placeholder="e.g. weekday evenings"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ========================================
+                         STEP 5 MESSAGE
+                    ========================================= -->
+
+                    <div class="form-step reveal">
+
+                        <div class="form-step-number">
+                            05
+                        </div>
+
+
+                        <div class="form-step-content">
+
+                            <div class="form-step-heading">
+
+                                <span>
+                                    MESSAGE
+                                </span>
+
+                                <h2>
+                                    Υπάρχει κάτι άλλο
+                                    που θέλεις να γνωρίζει η Alice;
+                                </h2>
+
+                            </div>
+
+
+                            <div class="form-field">
+
+                                <label for="studentMessage">
+                                    Message
+                                </label>
+
+                                <textarea
+                                    id="studentMessage"
+                                    name="message"
+                                    rows="6"
+                                    placeholder="Tell Alice a little more about what you would like to achieve..."
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ========================================
+                         SUBMIT
+                    ========================================= -->
+
+                    <div class="booking-submit-area reveal">
+
+                        <div class="booking-submit-copy">
+
+                            <span>
+                                READY?
+                            </span>
+
+                            <p>
+                                Έλεγξε τα στοιχεία σου
+                                και στείλε το αίτημά σου.
+                            </p>
+
+                        </div>
+
+
+                        <button
+                            type="submit"
+                            class="booking-submit-button"
+                        >
+
+                            <span>
+                                Send Lesson Request
+                            </span>
+
+                            <strong>
+                                →
+                            </strong>
+
+                        </button>
+
+                    </div>
+
+
+                    <div
+                        class="form-status"
+                        id="bookingFormStatus"
+                        role="status"
+                    ></div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             DIRECT CONTACT
+        ========================================= -->
+
+        <section class="booking-direct-section">
+
+            <div class="container">
+
+                <div class="booking-direct-grid">
+
+                    <div>
+
+                        <span class="booking-script reveal">
+                            Prefer direct contact?
+                        </span>
+
+                        <h2 class="reveal">
+
+                            Talk to
+
+                            <span>
+                                Alice.
+                            </span>
+
+                        </h2>
+
+                    </div>
+
+
+                    <div class="booking-direct-links reveal">
+
+                        <a href="mailto:malouhialice@gmail.com">
+
+                            <small>
+                                EMAIL
+                            </small>
+
+                            <strong>
+                                malouhialice@gmail.com
+                            </strong>
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+
+                        <a href="tel:+306980811711">
+
+                            <small>
+                                PHONE
+                            </small>
+
+                            <strong>
+                                +30 698 081 1711
+                            </strong>
+
+                            <span>
+                                ↗
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <span>
+                © 2026 Alice Malouhi
+            </span>
+
+
+            <a
+                href="index.html"
+                class="page-link"
+            >
+                ← Back Home
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

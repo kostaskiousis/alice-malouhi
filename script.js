@@ -28,60 +28,67 @@ window.addEventListener(
         );
 
 
-        /*
-         * Αν έχουμε ανοίξει άλλη σελίδα
-         * κατευθείαν σε section,
-         * π.χ. courses.html#french,
-         * διορθώνουμε το scroll
-         * για το fixed header.
-         */
+        handleInitialHash();
 
-        if (window.location.hash) {
-
-            const target =
-                document.querySelector(
-                    window.location.hash
-                );
-
-
-            if (target) {
-
-                setTimeout(
-                    () => {
-
-                        const headerOffset =
-                            100;
-
-
-                        const position =
-                            target
-                                .getBoundingClientRect()
-                                .top +
-                            window.scrollY -
-                            headerOffset;
-
-
-                        window.scrollTo(
-                            {
-                                top: position,
-                                behavior: "smooth"
-                            }
-                        );
-
-                    },
-                    450
-                );
-
-            }
-
-        }
+        preselectBookingLanguage();
 
     }
 );
 
 
 /* =========================================
-   FULLSCREEN MENU
+   INITIAL HASH
+========================================= */
+
+function handleInitialHash() {
+
+    if (!window.location.hash) {
+        return;
+    }
+
+
+    const target =
+        document.querySelector(
+            window.location.hash
+        );
+
+
+    if (!target) {
+        return;
+    }
+
+
+    setTimeout(
+        () => {
+
+            const headerOffset =
+                100;
+
+
+            const position =
+                target
+                    .getBoundingClientRect()
+                    .top +
+                window.scrollY -
+                headerOffset;
+
+
+            window.scrollTo(
+                {
+                    top: position,
+                    behavior: "smooth"
+                }
+            );
+
+        },
+        450
+    );
+
+}
+
+
+/* =========================================
+   MENU
 ========================================= */
 
 if (
@@ -130,25 +137,7 @@ if (
                 "click",
                 () => {
 
-                    menuOverlay.classList.remove(
-                        "open"
-                    );
-
-
-                    menuToggle.classList.remove(
-                        "open"
-                    );
-
-
-                    document.body.classList.remove(
-                        "menu-open"
-                    );
-
-
-                    menuToggle.setAttribute(
-                        "aria-expanded",
-                        "false"
-                    );
+                    closeMenu();
 
                 }
             );
@@ -168,25 +157,7 @@ if (
                 )
             ) {
 
-                menuOverlay.classList.remove(
-                    "open"
-                );
-
-
-                menuToggle.classList.remove(
-                    "open"
-                );
-
-
-                document.body.classList.remove(
-                    "menu-open"
-                );
-
-
-                menuToggle.setAttribute(
-                    "aria-expanded",
-                    "false"
-                );
+                closeMenu();
 
             }
 
@@ -196,8 +167,43 @@ if (
 }
 
 
+function closeMenu() {
+
+    if (
+        !menuToggle ||
+        !menuOverlay
+    ) {
+
+        return;
+
+    }
+
+
+    menuOverlay.classList.remove(
+        "open"
+    );
+
+
+    menuToggle.classList.remove(
+        "open"
+    );
+
+
+    document.body.classList.remove(
+        "menu-open"
+    );
+
+
+    menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+    );
+
+}
+
+
 /* =========================================
-   REVEAL ON SCROLL
+   REVEAL
 ========================================= */
 
 const revealElements =
@@ -272,7 +278,7 @@ if (
 
 
 /* =========================================
-   CROSS PAGE TRANSITIONS
+   CROSS PAGE LINKS
 ========================================= */
 
 const pageLinks =
@@ -351,7 +357,7 @@ pageLinks.forEach(
 
 
 /* =========================================
-   SAME PAGE SMOOTH SCROLL
+   SAME PAGE LINKS
 ========================================= */
 
 const anchorLinks =
@@ -390,9 +396,7 @@ anchorLinks.forEach(
 
 
                 if (!target) {
-
                     return;
-
                 }
 
 
@@ -413,11 +417,8 @@ anchorLinks.forEach(
 
                 window.scrollTo(
                     {
-                        top:
-                            targetPosition,
-
-                        behavior:
-                            "smooth"
+                        top: targetPosition,
+                        behavior: "smooth"
                     }
                 );
 
@@ -460,7 +461,8 @@ if (
                 (section) => {
 
                     const rectangle =
-                        section.getBoundingClientRect();
+                        section
+                            .getBoundingClientRect();
 
 
                     if (
@@ -484,14 +486,10 @@ if (
             chapterDots.forEach(
                 (dot) => {
 
-                    const isActive =
-                        dot.dataset.section ===
-                        currentSection;
-
-
                     dot.classList.toggle(
                         "active",
-                        isActive
+                        dot.dataset.section ===
+                            currentSection
                     );
 
                 }
@@ -537,9 +535,256 @@ if (
 
 
 /* =========================================
+   BOOKING PRESELECT LANGUAGE
+========================================= */
+
+function preselectBookingLanguage() {
+
+    const bookingForm =
+        document.getElementById(
+            "lessonBookingForm"
+        );
+
+
+    if (!bookingForm) {
+        return;
+    }
+
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const language =
+        params.get("language");
+
+
+    if (!language) {
+        return;
+    }
+
+
+    const normalizedLanguage =
+        language.toLowerCase();
+
+
+    let valueToSelect =
+        null;
+
+
+    if (
+        normalizedLanguage ===
+        "french"
+    ) {
+
+        valueToSelect =
+            "French";
+
+    }
+
+
+    if (
+        normalizedLanguage ===
+        "arabic"
+    ) {
+
+        valueToSelect =
+            "Arabic";
+
+    }
+
+
+    if (!valueToSelect) {
+        return;
+    }
+
+
+    const languageInput =
+        bookingForm.querySelector(
+            `input[name="language"][value="${valueToSelect}"]`
+        );
+
+
+    if (languageInput) {
+
+        languageInput.checked =
+            true;
+
+    }
+
+}
+
+
+/* =========================================
+   BOOKING FORM
+========================================= */
+
+const lessonBookingForm =
+    document.getElementById(
+        "lessonBookingForm"
+    );
+
+const bookingFormStatus =
+    document.getElementById(
+        "bookingFormStatus"
+    );
+
+
+if (lessonBookingForm) {
+
+    lessonBookingForm.addEventListener(
+        "submit",
+        (event) => {
+
+            event.preventDefault();
+
+
+            if (
+                !lessonBookingForm
+                    .checkValidity()
+            ) {
+
+                lessonBookingForm
+                    .reportValidity();
+
+
+                if (
+                    bookingFormStatus
+                ) {
+
+                    bookingFormStatus
+                        .textContent =
+                        "Παρακαλώ συμπλήρωσε τα υποχρεωτικά πεδία.";
+
+                }
+
+
+                return;
+
+            }
+
+
+            const formData =
+                new FormData(
+                    lessonBookingForm
+                );
+
+
+            const language =
+                formData.get(
+                    "language"
+                ) || "-";
+
+
+            const level =
+                formData.get(
+                    "level"
+                ) || "-";
+
+
+            const goal =
+                formData.get(
+                    "goal"
+                ) || "-";
+
+
+            const name =
+                formData.get(
+                    "name"
+                ) || "-";
+
+
+            const email =
+                formData.get(
+                    "email"
+                ) || "-";
+
+
+            const phone =
+                formData.get(
+                    "phone"
+                ) || "-";
+
+
+            const availability =
+                formData.get(
+                    "availability"
+                ) || "-";
+
+
+            const message =
+                formData.get(
+                    "message"
+                ) || "-";
+
+
+            const subject =
+                `Lesson Request - ${language} - ${name}`;
+
+
+            const body =
+`Hello Alice,
+
+I would like to ask about online ${language} lessons.
+
+STUDENT DETAILS
+----------------------------
+Name: ${name}
+Email: ${email}
+Phone: ${phone}
+
+LESSON DETAILS
+----------------------------
+Language: ${language}
+Current level: ${level}
+Main goal: ${goal}
+Preferred availability: ${availability}
+
+MESSAGE
+----------------------------
+${message}
+
+Sent from alice-malouhi website.`;
+
+
+            const mailtoUrl =
+                "mailto:malouhialice@gmail.com" +
+                "?subject=" +
+                encodeURIComponent(
+                    subject
+                ) +
+                "&body=" +
+                encodeURIComponent(
+                    body
+                );
+
+
+            if (
+                bookingFormStatus
+            ) {
+
+                bookingFormStatus
+                    .textContent =
+                    "Το αίτημά σου είναι έτοιμο. Ανοίγω την εφαρμογή email...";
+
+            }
+
+
+            window.location.href =
+                mailtoUrl;
+
+        }
+    );
+
+}
+
+
+/* =========================================
    READY
 ========================================= */
 
 console.log(
-    "Alice Malouhi website loaded successfully."
+    "Alice Malouhi language website loaded."
 );
