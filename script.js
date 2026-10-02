@@ -3,10 +3,14 @@
 ========================================= */
 
 const menuToggle =
-    document.getElementById("menuToggle");
+    document.getElementById(
+        "menuToggle"
+    );
 
 const menuOverlay =
-    document.getElementById("menuOverlay");
+    document.getElementById(
+        "menuOverlay"
+    );
 
 
 /* =========================================
@@ -30,7 +34,7 @@ window.addEventListener(
 
         handleInitialHash();
 
-        preselectBookingLanguage();
+        preselectBookingOptions();
 
     }
 );
@@ -101,20 +105,26 @@ if (
         () => {
 
             const menuIsOpen =
-                menuOverlay.classList.toggle(
+                menuOverlay
+                    .classList
+                    .toggle(
+                        "open"
+                    );
+
+
+            menuToggle
+                .classList
+                .toggle(
                     "open"
                 );
 
 
-            menuToggle.classList.toggle(
-                "open"
-            );
-
-
-            document.body.classList.toggle(
-                "menu-open",
-                menuIsOpen
-            );
+            document.body
+                .classList
+                .toggle(
+                    "menu-open",
+                    menuIsOpen
+                );
 
 
             menuToggle.setAttribute(
@@ -127,7 +137,9 @@ if (
 
 
     const menuLinks =
-        menuOverlay.querySelectorAll("a");
+        menuOverlay.querySelectorAll(
+            "a"
+        );
 
 
     menuLinks.forEach(
@@ -151,10 +163,13 @@ if (
         (event) => {
 
             if (
-                event.key === "Escape" &&
-                menuOverlay.classList.contains(
-                    "open"
-                )
+                event.key ===
+                    "Escape" &&
+                menuOverlay
+                    .classList
+                    .contains(
+                        "open"
+                    )
             ) {
 
                 closeMenu();
@@ -173,25 +188,29 @@ function closeMenu() {
         !menuToggle ||
         !menuOverlay
     ) {
-
         return;
-
     }
 
 
-    menuOverlay.classList.remove(
-        "open"
-    );
+    menuOverlay
+        .classList
+        .remove(
+            "open"
+        );
 
 
-    menuToggle.classList.remove(
-        "open"
-    );
+    menuToggle
+        .classList
+        .remove(
+            "open"
+        );
 
 
-    document.body.classList.remove(
-        "menu-open"
-    );
+    document.body
+        .classList
+        .remove(
+            "menu-open"
+        );
 
 
     menuToggle.setAttribute(
@@ -228,9 +247,11 @@ if (
                             entry.isIntersecting
                         ) {
 
-                            entry.target.classList.add(
-                                "visible"
-                            );
+                            entry.target
+                                .classList
+                                .add(
+                                    "visible"
+                                );
 
 
                             observer.unobserve(
@@ -278,7 +299,7 @@ if (
 
 
 /* =========================================
-   CROSS PAGE LINKS
+   CROSS PAGE TRANSITIONS
 ========================================= */
 
 const pageLinks =
@@ -304,9 +325,7 @@ pageLinks.forEach(
                     !href ||
                     href.startsWith("#")
                 ) {
-
                     return;
-
                 }
 
 
@@ -316,27 +335,26 @@ pageLinks.forEach(
                     event.shiftKey ||
                     event.altKey
                 ) {
-
                     return;
-
                 }
 
 
                 if (
-                    link.target === "_blank"
+                    link.target ===
+                    "_blank"
                 ) {
-
                     return;
-
                 }
 
 
                 event.preventDefault();
 
 
-                document.body.classList.add(
-                    "page-leaving"
-                );
+                document.body
+                    .classList
+                    .add(
+                        "page-leaving"
+                    );
 
 
                 setTimeout(
@@ -383,9 +401,7 @@ anchorLinks.forEach(
                     !targetId ||
                     targetId === "#"
                 ) {
-
                     return;
-
                 }
 
 
@@ -417,8 +433,11 @@ anchorLinks.forEach(
 
                 window.scrollTo(
                     {
-                        top: targetPosition,
-                        behavior: "smooth"
+                        top:
+                            targetPosition,
+
+                        behavior:
+                            "smooth"
                     }
                 );
 
@@ -454,7 +473,9 @@ if (
 
             let currentSection =
                 trackedSections[0]
-                    .getAttribute("id");
+                    .getAttribute(
+                        "id"
+                    );
 
 
             trackedSections.forEach(
@@ -467,15 +488,18 @@ if (
 
                     if (
                         rectangle.top <=
-                            window.innerHeight * 0.42 &&
+                            window.innerHeight *
+                                0.42 &&
                         rectangle.bottom >
-                            window.innerHeight * 0.42
+                            window.innerHeight *
+                                0.42
                     ) {
 
                         currentSection =
-                            section.getAttribute(
-                                "id"
-                            );
+                            section
+                                .getAttribute(
+                                    "id"
+                                );
 
                     }
 
@@ -504,12 +528,14 @@ if (
                 ];
 
 
-            document.body.classList.toggle(
-                "light-chapter",
-                lightSections.includes(
-                    currentSection
-                )
-            );
+            document.body
+                .classList
+                .toggle(
+                    "light-chapter",
+                    lightSections.includes(
+                        currentSection
+                    )
+                );
 
         };
 
@@ -535,10 +561,10 @@ if (
 
 
 /* =========================================
-   BOOKING PRESELECT LANGUAGE
+   BOOKING PRESELECT
 ========================================= */
 
-function preselectBookingLanguage() {
+function preselectBookingOptions() {
 
     const bookingForm =
         document.getElementById(
@@ -557,64 +583,147 @@ function preselectBookingLanguage() {
         );
 
 
+    /* LANGUAGE */
+
     const language =
-        params.get("language");
-
-
-    if (!language) {
-        return;
-    }
-
-
-    const normalizedLanguage =
-        language.toLowerCase();
-
-
-    let valueToSelect =
-        null;
-
-
-    if (
-        normalizedLanguage ===
-        "french"
-    ) {
-
-        valueToSelect =
-            "French";
-
-    }
-
-
-    if (
-        normalizedLanguage ===
-        "arabic"
-    ) {
-
-        valueToSelect =
-            "Arabic";
-
-    }
-
-
-    if (!valueToSelect) {
-        return;
-    }
-
-
-    const languageInput =
-        bookingForm.querySelector(
-            `input[name="language"][value="${valueToSelect}"]`
+        params.get(
+            "language"
         );
 
 
-    if (languageInput) {
+    if (language) {
 
-        languageInput.checked =
-            true;
+        const normalizedLanguage =
+            language.toLowerCase();
+
+
+        let languageValue =
+            null;
+
+
+        if (
+            normalizedLanguage ===
+            "french"
+        ) {
+            languageValue =
+                "French";
+        }
+
+
+        if (
+            normalizedLanguage ===
+            "arabic"
+        ) {
+            languageValue =
+                "Arabic";
+        }
+
+
+        if (languageValue) {
+
+            const languageInput =
+                bookingForm.querySelector(
+                    `input[name="language"][value="${languageValue}"]`
+                );
+
+
+            if (languageInput) {
+                languageInput.checked =
+                    true;
+            }
+
+        }
+
+    }
+
+
+    /* PACKAGE */
+
+    const packageName =
+        params.get(
+            "package"
+        );
+
+
+    const allowedPackages =
+        [
+            "intro",
+            "single",
+            "progress",
+            "commit"
+        ];
+
+
+    if (
+        packageName &&
+        allowedPackages.includes(
+            packageName.toLowerCase()
+        )
+    ) {
+
+        const packageValue =
+            packageName.toLowerCase();
+
+
+        const packageInput =
+            bookingForm.querySelector(
+                `input[name="package"][value="${packageValue}"]`
+            );
+
+
+        if (packageInput) {
+            packageInput.checked =
+                true;
+        }
 
     }
 
 }
+
+
+/* =========================================
+   PACKAGE DETAILS
+========================================= */
+
+const packageDetails = {
+
+    intro: {
+        name:
+            "Intro Session",
+        price:
+            "10€",
+        duration:
+            "30 minutes"
+    },
+
+    single: {
+        name:
+            "Single Lesson",
+        price:
+            "20€",
+        duration:
+            "1 × 60 minutes"
+    },
+
+    progress: {
+        name:
+            "Progress Package",
+        price:
+            "76€",
+        duration:
+            "4 × 60 minutes"
+    },
+
+    commit: {
+        name:
+            "Commit Package",
+        price:
+            "144€",
+        duration:
+            "8 × 60 minutes"
+    }
+
+};
 
 
 /* =========================================
@@ -634,97 +743,117 @@ const bookingFormStatus =
 
 if (lessonBookingForm) {
 
-    lessonBookingForm.addEventListener(
-        "submit",
-        (event) => {
+    lessonBookingForm
+        .addEventListener(
+            "submit",
+            (event) => {
 
-            event.preventDefault();
-
-
-            if (
-                !lessonBookingForm
-                    .checkValidity()
-            ) {
-
-                lessonBookingForm
-                    .reportValidity();
+                event.preventDefault();
 
 
                 if (
-                    bookingFormStatus
+                    !lessonBookingForm
+                        .checkValidity()
                 ) {
 
-                    bookingFormStatus
-                        .textContent =
-                        "Παρακαλώ συμπλήρωσε τα υποχρεωτικά πεδία.";
+                    lessonBookingForm
+                        .reportValidity();
+
+
+                    if (
+                        bookingFormStatus
+                    ) {
+
+                        bookingFormStatus
+                            .textContent =
+                            "Παρακαλώ συμπλήρωσε τα υποχρεωτικά πεδία.";
+
+                    }
+
+
+                    return;
 
                 }
 
 
-                return;
-
-            }
-
-
-            const formData =
-                new FormData(
-                    lessonBookingForm
-                );
+                const formData =
+                    new FormData(
+                        lessonBookingForm
+                    );
 
 
-            const language =
-                formData.get(
-                    "language"
-                ) || "-";
+                const language =
+                    formData.get(
+                        "language"
+                    ) || "-";
 
 
-            const level =
-                formData.get(
-                    "level"
-                ) || "-";
+                const packageKey =
+                    formData.get(
+                        "package"
+                    ) || "-";
 
 
-            const goal =
-                formData.get(
-                    "goal"
-                ) || "-";
+                const selectedPackage =
+                    packageDetails[
+                        packageKey
+                    ] || {
+                        name:
+                            packageKey,
+                        price:
+                            "-",
+                        duration:
+                            "-"
+                    };
 
 
-            const name =
-                formData.get(
-                    "name"
-                ) || "-";
+                const level =
+                    formData.get(
+                        "level"
+                    ) || "-";
 
 
-            const email =
-                formData.get(
-                    "email"
-                ) || "-";
+                const goal =
+                    formData.get(
+                        "goal"
+                    ) || "-";
 
 
-            const phone =
-                formData.get(
-                    "phone"
-                ) || "-";
+                const name =
+                    formData.get(
+                        "name"
+                    ) || "-";
 
 
-            const availability =
-                formData.get(
-                    "availability"
-                ) || "-";
+                const email =
+                    formData.get(
+                        "email"
+                    ) || "-";
 
 
-            const message =
-                formData.get(
-                    "message"
-                ) || "-";
+                const phone =
+                    formData.get(
+                        "phone"
+                    ) || "-";
 
 
-            const subject =
-                `Lesson Request - ${language} - ${name}`;
+                const availability =
+                    formData.get(
+                        "availability"
+                    ) || "-";
 
 
-            const body =
+                const message =
+                    formData.get(
+                        "message"
+                    ) || "-";
+
+
+                const subject =
+                    `Lesson Request - ${language} - ${selectedPackage.name} - ${name}`;
+
+
+                const body =
 `Hello Alice,
 
 I would like to ask about online ${language} lessons.
@@ -735,9 +864,13 @@ Name: ${name}
 Email: ${email}
 Phone: ${phone}
 
-LESSON DETAILS
+LESSON REQUEST
 ----------------------------
 Language: ${language}
+Plan: ${selectedPackage.name}
+Price: ${selectedPackage.price}
+Duration: ${selectedPackage.duration}
+
 Current level: ${level}
 Main goal: ${goal}
 Preferred availability: ${availability}
@@ -746,37 +879,37 @@ MESSAGE
 ----------------------------
 ${message}
 
-Sent from alice-malouhi website.`;
+Sent from Alice Malouhi website.`;
 
 
-            const mailtoUrl =
-                "mailto:malouhialice@gmail.com" +
-                "?subject=" +
-                encodeURIComponent(
-                    subject
-                ) +
-                "&body=" +
-                encodeURIComponent(
-                    body
-                );
+                const mailtoUrl =
+                    "mailto:malouhialice@gmail.com" +
+                    "?subject=" +
+                    encodeURIComponent(
+                        subject
+                    ) +
+                    "&body=" +
+                    encodeURIComponent(
+                        body
+                    );
 
 
-            if (
-                bookingFormStatus
-            ) {
+                if (
+                    bookingFormStatus
+                ) {
 
-                bookingFormStatus
-                    .textContent =
-                    "Το αίτημά σου είναι έτοιμο. Ανοίγω την εφαρμογή email...";
+                    bookingFormStatus
+                        .textContent =
+                        "Το αίτημά σου είναι έτοιμο. Ανοίγω την εφαρμογή email...";
+
+                }
+
+
+                window.location.href =
+                    mailtoUrl;
 
             }
-
-
-            window.location.href =
-                mailtoUrl;
-
-        }
-    );
+        );
 
 }
 
@@ -786,5 +919,5 @@ Sent from alice-malouhi website.`;
 ========================================= */
 
 console.log(
-    "Alice Malouhi language website loaded."
+    "Alice Malouhi language website loaded successfully."
 );

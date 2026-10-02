@@ -29,10 +29,6 @@
     ></div>
 
 
-    <!-- ========================================
-         HEADER
-    ========================================= -->
-
     <header class="site-header">
 
         <div class="container navbar">
@@ -43,48 +39,40 @@
                     href="index.html"
                     class="brand page-link"
                 >
-
-                    <span class="brand-mark">
-                        AM
-                    </span>
-
-                    <span class="brand-text">
-                        Alice Malouhi
-                    </span>
-
+                    <span class="brand-mark">AM</span>
+                    <span class="brand-text">Alice Malouhi</span>
                 </a>
 
 
-                <a
-                    href="courses.html"
-                    class="chapter-header-link page-link"
-                >
+                <div class="desktop-chapters">
 
-                    <span class="chapter-divider">
-                        /
-                    </span>
-
-                    <span>
-                        Courses
-                    </span>
-
-                </a>
+                    <a
+                        href="courses.html"
+                        class="chapter-header-link page-link"
+                    >
+                        <span class="chapter-divider">/</span>
+                        <span>Courses</span>
+                    </a>
 
 
-                <a
-                    href="about.html"
-                    class="chapter-header-link page-link"
-                >
+                    <a
+                        href="pricing.html"
+                        class="chapter-header-link page-link"
+                    >
+                        <span class="chapter-divider">/</span>
+                        <span>Pricing</span>
+                    </a>
 
-                    <span class="chapter-divider">
-                        /
-                    </span>
 
-                    <span>
-                        About Alice
-                    </span>
+                    <a
+                        href="about.html"
+                        class="chapter-header-link page-link"
+                    >
+                        <span class="chapter-divider">/</span>
+                        <span>About Alice</span>
+                    </a>
 
-                </a>
+                </div>
 
             </div>
 
@@ -92,11 +80,11 @@
             <div class="header-actions">
 
                 <a
-                    href="booking.html"
+                    href="#booking-form"
                     class="header-book-button active"
                 >
                     Book a Lesson
-                    <span>→</span>
+                    <span>↓</span>
                 </a>
 
 
@@ -147,17 +135,26 @@
 
 
                 <a
-                    href="about.html"
+                    href="pricing.html"
                     class="page-link"
                 >
                     <span>02</span>
-                    About Alice
+                    Pricing
                 </a>
 
 
                 <a href="#booking-form">
                     <span>03</span>
                     Book a Lesson
+                </a>
+
+
+                <a
+                    href="about.html"
+                    class="page-link"
+                >
+                    <span>04</span>
+                    About Alice
                 </a>
 
             </nav>
@@ -170,24 +167,15 @@
 
     <main>
 
-        <!-- ========================================
-             BOOKING HERO
-        ========================================= -->
+        <!-- HERO -->
 
         <section class="booking-hero">
 
             <div class="container">
 
                 <div class="booking-label reveal">
-
-                    <span>
-                        01
-                    </span>
-
-                    <span>
-                        LESSON REQUEST
-                    </span>
-
+                    <span>01</span>
+                    <span>LESSON REQUEST</span>
                 </div>
 
 
@@ -216,16 +204,16 @@
                     <div class="booking-intro reveal reveal-delay-2">
 
                         <p class="booking-intro-main">
-                            Πες μας λίγα πράγματα
-                            για εσένα και τον στόχο σου.
+                            Επίλεξε γλώσσα,
+                            πακέτο και στόχο.
                         </p>
 
 
                         <p>
-                            Η φόρμα χρειάζεται μόνο λίγα λεπτά.
-                            Η Alice θα λάβει τις πληροφορίες σου
-                            και θα μπορεί να επικοινωνήσει μαζί σου
-                            για το επόμενο βήμα.
+                            Συμπλήρωσε τη φόρμα
+                            και η Alice θα λάβει
+                            ένα οργανωμένο lesson request
+                            με όλες τις πληροφορίες σου.
                         </p>
 
                     </div>
@@ -238,9 +226,7 @@
 
 
 
-        <!-- ========================================
-             FORM
-        ========================================= -->
+        <!-- FORM -->
 
         <section
             class="booking-form-section"
@@ -252,13 +238,9 @@
                 <form
                     class="booking-form"
                     id="lessonBookingForm"
-                    novalidate
                 >
 
-
-                    <!-- ========================================
-                         STEP 1 LANGUAGE
-                    ========================================= -->
+                    <!-- LANGUAGE -->
 
                     <div class="form-step reveal">
 
@@ -295,9 +277,7 @@
 
                                     <span class="language-option-inner">
 
-                                        <small>
-                                            FR
-                                        </small>
+                                        <small>FR</small>
 
                                         <strong>
                                             French
@@ -327,9 +307,7 @@
 
                                     <span class="language-option-inner arabic-option">
 
-                                        <small>
-                                            AR
-                                        </small>
+                                        <small>AR</small>
 
                                         <strong>
                                             Arabic
@@ -355,14 +333,186 @@
 
 
 
-                    <!-- ========================================
-                         STEP 2 LEVEL
-                    ========================================= -->
+                    <!-- PACKAGE -->
 
                     <div class="form-step reveal">
 
                         <div class="form-step-number">
                             02
+                        </div>
+
+
+                        <div class="form-step-content">
+
+                            <div class="form-step-heading">
+
+                                <span>
+                                    LESSON PLAN
+                                </span>
+
+                                <h2>
+                                    Ποια επιλογή
+                                    σε ενδιαφέρει;
+                                </h2>
+
+                            </div>
+
+
+                            <div class="booking-package-grid">
+
+                                <label class="booking-package-option">
+
+                                    <input
+                                        type="radio"
+                                        name="package"
+                                        value="intro"
+                                        required
+                                    >
+
+                                    <span class="booking-package-inner">
+
+                                        <small>
+                                            INTRO
+                                        </small>
+
+                                        <strong>
+                                            10€
+                                        </strong>
+
+                                        <p>
+                                            30 min
+                                        </p>
+
+                                        <span class="package-check">
+                                            ✓
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+
+                                <label class="booking-package-option">
+
+                                    <input
+                                        type="radio"
+                                        name="package"
+                                        value="single"
+                                        required
+                                    >
+
+                                    <span class="booking-package-inner">
+
+                                        <small>
+                                            SINGLE
+                                        </small>
+
+                                        <strong>
+                                            20€
+                                        </strong>
+
+                                        <p>
+                                            1 × 60 min
+                                        </p>
+
+                                        <span class="package-check">
+                                            ✓
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+
+                                <label class="booking-package-option">
+
+                                    <input
+                                        type="radio"
+                                        name="package"
+                                        value="progress"
+                                        required
+                                    >
+
+                                    <span class="booking-package-inner booking-package-featured">
+
+                                        <small>
+                                            PROGRESS
+                                        </small>
+
+                                        <strong>
+                                            76€
+                                        </strong>
+
+                                        <p>
+                                            4 × 60 min
+                                        </p>
+
+                                        <em>
+                                            MOST POPULAR
+                                        </em>
+
+                                        <span class="package-check">
+                                            ✓
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+
+                                <label class="booking-package-option">
+
+                                    <input
+                                        type="radio"
+                                        name="package"
+                                        value="commit"
+                                        required
+                                    >
+
+                                    <span class="booking-package-inner">
+
+                                        <small>
+                                            COMMIT
+                                        </small>
+
+                                        <strong>
+                                            144€
+                                        </strong>
+
+                                        <p>
+                                            8 × 60 min
+                                        </p>
+
+                                        <span class="package-check">
+                                            ✓
+                                        </span>
+
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+
+                            <p class="package-form-note">
+                                Δεν είσαι σίγουρος;
+                                Μπορείς να διαλέξεις Intro
+                                και να συζητήσεις πρώτα
+                                τον στόχο σου με την Alice.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- LEVEL -->
+
+                    <div class="form-step reveal">
+
+                        <div class="form-step-number">
+                            03
                         </div>
 
 
@@ -433,14 +583,12 @@
 
 
 
-                    <!-- ========================================
-                         STEP 3 GOAL
-                    ========================================= -->
+                    <!-- GOAL -->
 
                     <div class="form-step reveal">
 
                         <div class="form-step-number">
-                            03
+                            04
                         </div>
 
 
@@ -484,6 +632,7 @@
                                         type="radio"
                                         name="goal"
                                         value="Work"
+                                        required
                                     >
 
                                     <span>
@@ -499,6 +648,7 @@
                                         type="radio"
                                         name="goal"
                                         value="Studies"
+                                        required
                                     >
 
                                     <span>
@@ -514,6 +664,7 @@
                                         type="radio"
                                         name="goal"
                                         value="Travel"
+                                        required
                                     >
 
                                     <span>
@@ -529,6 +680,7 @@
                                         type="radio"
                                         name="goal"
                                         value="Personal interest"
+                                        required
                                     >
 
                                     <span>
@@ -544,6 +696,7 @@
                                         type="radio"
                                         name="goal"
                                         value="Other"
+                                        required
                                     >
 
                                     <span>
@@ -560,14 +713,12 @@
 
 
 
-                    <!-- ========================================
-                         STEP 4 DETAILS
-                    ========================================= -->
+                    <!-- DETAILS -->
 
                     <div class="form-step reveal">
 
                         <div class="form-step-number">
-                            04
+                            05
                         </div>
 
 
@@ -600,7 +751,6 @@
                                         id="studentName"
                                         name="name"
                                         placeholder="Your name"
-                                        autocomplete="name"
                                         required
                                     >
 
@@ -618,7 +768,6 @@
                                         id="studentEmail"
                                         name="email"
                                         placeholder="you@email.com"
-                                        autocomplete="email"
                                         required
                                     >
 
@@ -636,7 +785,6 @@
                                         id="studentPhone"
                                         name="phone"
                                         placeholder="+30 ..."
-                                        autocomplete="tel"
                                     >
 
                                 </div>
@@ -665,14 +813,12 @@
 
 
 
-                    <!-- ========================================
-                         STEP 5 MESSAGE
-                    ========================================= -->
+                    <!-- MESSAGE -->
 
                     <div class="form-step reveal">
 
                         <div class="form-step-number">
-                            05
+                            06
                         </div>
 
 
@@ -685,8 +831,8 @@
                                 </span>
 
                                 <h2>
-                                    Υπάρχει κάτι άλλο
-                                    που θέλεις να γνωρίζει η Alice;
+                                    Θέλεις να προσθέσεις
+                                    κάτι ακόμη;
                                 </h2>
 
                             </div>
@@ -713,9 +859,7 @@
 
 
 
-                    <!-- ========================================
-                         SUBMIT
-                    ========================================= -->
+                    <!-- SUBMIT -->
 
                     <div class="booking-submit-area reveal">
 
@@ -737,7 +881,6 @@
                             type="submit"
                             class="booking-submit-button"
                         >
-
                             <span>
                                 Send Lesson Request
                             </span>
@@ -745,7 +888,6 @@
                             <strong>
                                 →
                             </strong>
-
                         </button>
 
                     </div>
@@ -765,9 +907,7 @@
 
 
 
-        <!-- ========================================
-             DIRECT CONTACT
-        ========================================= -->
+        <!-- DIRECT -->
 
         <section class="booking-direct-section">
 
@@ -798,34 +938,26 @@
 
                         <a href="mailto:malouhialice@gmail.com">
 
-                            <small>
-                                EMAIL
-                            </small>
+                            <small>EMAIL</small>
 
                             <strong>
                                 malouhialice@gmail.com
                             </strong>
 
-                            <span>
-                                ↗
-                            </span>
+                            <span>↗</span>
 
                         </a>
 
 
                         <a href="tel:+306980811711">
 
-                            <small>
-                                PHONE
-                            </small>
+                            <small>PHONE</small>
 
                             <strong>
                                 +30 698 081 1711
                             </strong>
 
-                            <span>
-                                ↗
-                            </span>
+                            <span>↗</span>
 
                         </a>
 
@@ -848,7 +980,6 @@
             <span>
                 © 2026 Alice Malouhi
             </span>
-
 
             <a
                 href="index.html"
