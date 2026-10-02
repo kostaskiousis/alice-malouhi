@@ -24,17 +24,23 @@ window.addEventListener(
         requestAnimationFrame(
             () => {
 
-                document.body.classList.add(
-                    "page-ready"
-                );
+                document.body
+                    .classList
+                    .add(
+                        "page-ready"
+                    );
 
             }
         );
 
 
+        createBookingCalendar();
+
         handleInitialHash();
 
         preselectBookingOptions();
+
+        setupBookingSummary();
 
     }
 );
@@ -46,7 +52,9 @@ window.addEventListener(
 
 function handleInitialHash() {
 
-    if (!window.location.hash) {
+    if (
+        !window.location.hash
+    ) {
         return;
     }
 
@@ -79,8 +87,11 @@ function handleInitialHash() {
 
             window.scrollTo(
                 {
-                    top: position,
-                    behavior: "smooth"
+                    top:
+                        position,
+
+                    behavior:
+                        "smooth"
                 }
             );
 
@@ -137,9 +148,10 @@ if (
 
 
     const menuLinks =
-        menuOverlay.querySelectorAll(
-            "a"
-        );
+        menuOverlay
+            .querySelectorAll(
+                "a"
+            );
 
 
     menuLinks.forEach(
@@ -222,7 +234,7 @@ function closeMenu() {
 
 
 /* =========================================
-   REVEAL
+   REVEAL ON SCROLL
 ========================================= */
 
 const revealElements =
@@ -238,7 +250,10 @@ if (
 
     const revealObserver =
         new IntersectionObserver(
-            (entries, observer) => {
+            (
+                entries,
+                observer
+            ) => {
 
                 entries.forEach(
                     (entry) => {
@@ -265,7 +280,8 @@ if (
 
             },
             {
-                threshold: 0.12,
+                threshold:
+                    0.12,
 
                 rootMargin:
                     "0px 0px -40px 0px"
@@ -288,9 +304,11 @@ if (
     revealElements.forEach(
         (element) => {
 
-            element.classList.add(
-                "visible"
-            );
+            element
+                .classList
+                .add(
+                    "visible"
+                );
 
         }
     );
@@ -323,7 +341,9 @@ pageLinks.forEach(
 
                 if (
                     !href ||
-                    href.startsWith("#")
+                    href.startsWith(
+                        "#"
+                    )
                 ) {
                     return;
                 }
@@ -510,11 +530,13 @@ if (
             chapterDots.forEach(
                 (dot) => {
 
-                    dot.classList.toggle(
-                        "active",
-                        dot.dataset.section ===
-                            currentSection
-                    );
+                    dot.classList
+                        .toggle(
+                            "active",
+                            dot.dataset
+                                .section ===
+                                currentSection
+                        );
 
                 }
             );
@@ -532,9 +554,10 @@ if (
                 .classList
                 .toggle(
                     "light-chapter",
-                    lightSections.includes(
-                        currentSection
-                    )
+                    lightSections
+                        .includes(
+                            currentSection
+                        )
                 );
 
         };
@@ -561,7 +584,241 @@ if (
 
 
 /* =========================================
-   BOOKING PRESELECT
+   PACKAGE DATA
+========================================= */
+
+const packageDetails = {
+
+    intro: {
+        name:
+            "Intro Session",
+
+        price:
+            "10€",
+
+        duration:
+            "30 minutes"
+    },
+
+
+    single: {
+        name:
+            "Single Lesson",
+
+        price:
+            "20€",
+
+        duration:
+            "1 × 60 minutes"
+    },
+
+
+    progress: {
+        name:
+            "Progress Package",
+
+        price:
+            "76€",
+
+        duration:
+            "4 × 60 minutes"
+    },
+
+
+    commit: {
+        name:
+            "Commit Package",
+
+        price:
+            "144€",
+
+        duration:
+            "8 × 60 minutes"
+    }
+
+};
+
+
+/* =========================================
+   CREATE BOOKING CALENDAR
+========================================= */
+
+function createBookingCalendar() {
+
+    const bookingCalendar =
+        document.getElementById(
+            "bookingCalendar"
+        );
+
+
+    if (!bookingCalendar) {
+        return;
+    }
+
+
+    bookingCalendar.innerHTML =
+        "";
+
+
+    const totalDays =
+        14;
+
+
+    const today =
+        new Date();
+
+
+    for (
+        let index = 1;
+        index <= totalDays;
+        index++
+    ) {
+
+        const date =
+            new Date(
+                today
+            );
+
+
+        date.setDate(
+            today.getDate() +
+            index
+        );
+
+
+        const isoDate =
+            formatDateForValue(
+                date
+            );
+
+
+        const dayName =
+            date.toLocaleDateString(
+                "en-GB",
+                {
+                    weekday:
+                        "short"
+                }
+            );
+
+
+        const dayNumber =
+            date.getDate();
+
+
+        const monthName =
+            date.toLocaleDateString(
+                "en-GB",
+                {
+                    month:
+                        "short"
+                }
+            );
+
+
+        const fullDate =
+            date.toLocaleDateString(
+                "el-GR",
+                {
+                    weekday:
+                        "long",
+
+                    day:
+                        "numeric",
+
+                    month:
+                        "long"
+                }
+            );
+
+
+        const label =
+            document.createElement(
+                "label"
+            );
+
+
+        label.className =
+            "calendar-option";
+
+
+        label.innerHTML =
+            `
+            <input
+                type="radio"
+                name="preferredDate"
+                value="${isoDate}"
+                data-display-date="${escapeHtml(fullDate)}"
+                required
+            >
+
+            <span class="calendar-card">
+
+                <span class="calendar-day">
+                    ${escapeHtml(dayName)}
+                </span>
+
+                <strong class="calendar-date-number">
+                    ${dayNumber}
+                </strong>
+
+                <span class="calendar-month">
+                    ${escapeHtml(monthName)}
+                </span>
+
+            </span>
+            `;
+
+
+        bookingCalendar.appendChild(
+            label
+        );
+
+    }
+
+}
+
+
+/* =========================================
+   FORMAT DATE
+========================================= */
+
+function formatDateForValue(
+    date
+) {
+
+    const year =
+        date.getFullYear();
+
+
+    const month =
+        String(
+            date.getMonth() +
+            1
+        ).padStart(
+            2,
+            "0"
+        );
+
+
+    const day =
+        String(
+            date.getDate()
+        ).padStart(
+            2,
+            "0"
+        );
+
+
+    return (
+        `${year}-${month}-${day}`
+    );
+
+}
+
+
+/* =========================================
+   PRESELECT BOOKING OPTIONS
 ========================================= */
 
 function preselectBookingOptions() {
@@ -594,7 +851,8 @@ function preselectBookingOptions() {
     if (language) {
 
         const normalizedLanguage =
-            language.toLowerCase();
+            language
+                .toLowerCase();
 
 
         let languageValue =
@@ -605,8 +863,10 @@ function preselectBookingOptions() {
             normalizedLanguage ===
             "french"
         ) {
+
             languageValue =
                 "French";
+
         }
 
 
@@ -614,22 +874,27 @@ function preselectBookingOptions() {
             normalizedLanguage ===
             "arabic"
         ) {
+
             languageValue =
                 "Arabic";
+
         }
 
 
         if (languageValue) {
 
             const languageInput =
-                bookingForm.querySelector(
-                    `input[name="language"][value="${languageValue}"]`
-                );
+                bookingForm
+                    .querySelector(
+                        `input[name="language"][value="${languageValue}"]`
+                    );
 
 
             if (languageInput) {
+
                 languageInput.checked =
                     true;
+
             }
 
         }
@@ -657,23 +922,28 @@ function preselectBookingOptions() {
     if (
         packageName &&
         allowedPackages.includes(
-            packageName.toLowerCase()
+            packageName
+                .toLowerCase()
         )
     ) {
 
         const packageValue =
-            packageName.toLowerCase();
+            packageName
+                .toLowerCase();
 
 
         const packageInput =
-            bookingForm.querySelector(
-                `input[name="package"][value="${packageValue}"]`
-            );
+            bookingForm
+                .querySelector(
+                    `input[name="package"][value="${packageValue}"]`
+                );
 
 
         if (packageInput) {
+
             packageInput.checked =
                 true;
+
         }
 
     }
@@ -682,48 +952,345 @@ function preselectBookingOptions() {
 
 
 /* =========================================
-   PACKAGE DETAILS
+   BOOKING SUMMARY
 ========================================= */
 
-const packageDetails = {
+function setupBookingSummary() {
 
-    intro: {
-        name:
-            "Intro Session",
-        price:
-            "10€",
-        duration:
-            "30 minutes"
-    },
+    const bookingForm =
+        document.getElementById(
+            "lessonBookingForm"
+        );
 
-    single: {
-        name:
-            "Single Lesson",
-        price:
-            "20€",
-        duration:
-            "1 × 60 minutes"
-    },
 
-    progress: {
-        name:
-            "Progress Package",
-        price:
-            "76€",
-        duration:
-            "4 × 60 minutes"
-    },
-
-    commit: {
-        name:
-            "Commit Package",
-        price:
-            "144€",
-        duration:
-            "8 × 60 minutes"
+    if (!bookingForm) {
+        return;
     }
 
-};
+
+    const summaryLanguage =
+        document.getElementById(
+            "summaryLanguage"
+        );
+
+    const summaryPackage =
+        document.getElementById(
+            "summaryPackage"
+        );
+
+    const summaryPrice =
+        document.getElementById(
+            "summaryPrice"
+        );
+
+    const summaryDuration =
+        document.getElementById(
+            "summaryDuration"
+        );
+
+    const summaryLevel =
+        document.getElementById(
+            "summaryLevel"
+        );
+
+    const summaryGoal =
+        document.getElementById(
+            "summaryGoal"
+        );
+
+    const summaryDate =
+        document.getElementById(
+            "summaryDate"
+        );
+
+    const summaryTime =
+        document.getElementById(
+            "summaryTime"
+        );
+
+    const summaryStudent =
+        document.getElementById(
+            "summaryStudent"
+        );
+
+    const summaryEmail =
+        document.getElementById(
+            "summaryEmail"
+        );
+
+
+    const updateSummary =
+        () => {
+
+            /* LANGUAGE */
+
+            const languageInput =
+                bookingForm
+                    .querySelector(
+                        'input[name="language"]:checked'
+                    );
+
+
+            if (
+                summaryLanguage
+            ) {
+
+                summaryLanguage
+                    .textContent =
+                    languageInput
+                        ? languageInput.value
+                        : "—";
+
+            }
+
+
+            /* PACKAGE */
+
+            const packageInput =
+                bookingForm
+                    .querySelector(
+                        'input[name="package"]:checked'
+                    );
+
+
+            if (
+                packageInput &&
+                packageDetails[
+                    packageInput.value
+                ]
+            ) {
+
+                const details =
+                    packageDetails[
+                        packageInput.value
+                    ];
+
+
+                if (
+                    summaryPackage
+                ) {
+
+                    summaryPackage
+                        .textContent =
+                        details.name;
+
+                }
+
+
+                if (
+                    summaryPrice
+                ) {
+
+                    summaryPrice
+                        .textContent =
+                        details.price;
+
+                }
+
+
+                if (
+                    summaryDuration
+                ) {
+
+                    summaryDuration
+                        .textContent =
+                        details.duration;
+
+                }
+
+            } else {
+
+                if (
+                    summaryPackage
+                ) {
+
+                    summaryPackage
+                        .textContent =
+                        "—";
+
+                }
+
+
+                if (
+                    summaryPrice
+                ) {
+
+                    summaryPrice
+                        .textContent =
+                        "—";
+
+                }
+
+
+                if (
+                    summaryDuration
+                ) {
+
+                    summaryDuration
+                        .textContent =
+                        "—";
+
+                }
+
+            }
+
+
+            /* LEVEL */
+
+            const levelSelect =
+                bookingForm
+                    .querySelector(
+                        '[name="level"]'
+                    );
+
+
+            if (
+                summaryLevel
+            ) {
+
+                summaryLevel
+                    .textContent =
+                    levelSelect &&
+                    levelSelect.value
+                        ? levelSelect.value
+                        : "—";
+
+            }
+
+
+            /* GOAL */
+
+            const goalInput =
+                bookingForm
+                    .querySelector(
+                        'input[name="goal"]:checked'
+                    );
+
+
+            if (
+                summaryGoal
+            ) {
+
+                summaryGoal
+                    .textContent =
+                    goalInput
+                        ? goalInput.value
+                        : "—";
+
+            }
+
+
+            /* DATE */
+
+            const dateInput =
+                bookingForm
+                    .querySelector(
+                        'input[name="preferredDate"]:checked'
+                    );
+
+
+            if (
+                summaryDate
+            ) {
+
+                summaryDate
+                    .textContent =
+                    dateInput
+                        ? dateInput
+                            .dataset
+                            .displayDate
+                        : "—";
+
+            }
+
+
+            /* TIME */
+
+            const timeInput =
+                bookingForm
+                    .querySelector(
+                        'input[name="preferredTime"]:checked'
+                    );
+
+
+            if (
+                summaryTime
+            ) {
+
+                summaryTime
+                    .textContent =
+                    timeInput
+                        ? timeInput.value
+                        : "—";
+
+            }
+
+
+            /* STUDENT */
+
+            const nameInput =
+                bookingForm
+                    .querySelector(
+                        '[name="name"]'
+                    );
+
+
+            const emailInput =
+                bookingForm
+                    .querySelector(
+                        '[name="email"]'
+                    );
+
+
+            if (
+                summaryStudent
+            ) {
+
+                summaryStudent
+                    .textContent =
+                    nameInput &&
+                    nameInput.value.trim()
+                        ? nameInput
+                            .value
+                            .trim()
+                        : "Your name";
+
+            }
+
+
+            if (
+                summaryEmail
+            ) {
+
+                summaryEmail
+                    .textContent =
+                    emailInput &&
+                    emailInput.value.trim()
+                        ? emailInput
+                            .value
+                            .trim()
+                        : "your@email.com";
+
+            }
+
+        };
+
+
+    bookingForm.addEventListener(
+        "change",
+        updateSummary
+    );
+
+
+    bookingForm.addEventListener(
+        "input",
+        updateSummary
+    );
+
+
+    updateSummary();
+
+}
 
 
 /* =========================================
@@ -741,7 +1308,9 @@ const bookingFormStatus =
     );
 
 
-if (lessonBookingForm) {
+if (
+    lessonBookingForm
+) {
 
     lessonBookingForm
         .addEventListener(
@@ -766,7 +1335,7 @@ if (lessonBookingForm) {
 
                         bookingFormStatus
                             .textContent =
-                            "Παρακαλώ συμπλήρωσε τα υποχρεωτικά πεδία.";
+                            "Παρακαλώ συμπλήρωσε όλα τα υποχρεωτικά πεδία πριν στείλεις το αίτημα.";
 
                     }
 
@@ -800,8 +1369,10 @@ if (lessonBookingForm) {
                     ] || {
                         name:
                             packageKey,
+
                         price:
                             "-",
+
                         duration:
                             "-"
                     };
@@ -816,6 +1387,33 @@ if (lessonBookingForm) {
                 const goal =
                     formData.get(
                         "goal"
+                    ) || "-";
+
+
+                const preferredDate =
+                    formData.get(
+                        "preferredDate"
+                    ) || "-";
+
+
+                const preferredDateInput =
+                    lessonBookingForm
+                        .querySelector(
+                            'input[name="preferredDate"]:checked'
+                        );
+
+
+                const preferredDateDisplay =
+                    preferredDateInput
+                        ? preferredDateInput
+                            .dataset
+                            .displayDate
+                        : preferredDate;
+
+
+                const preferredTime =
+                    formData.get(
+                        "preferredTime"
                     ) || "-";
 
 
@@ -837,9 +1435,9 @@ if (lessonBookingForm) {
                     ) || "-";
 
 
-                const availability =
+                const contactPreference =
                     formData.get(
-                        "availability"
+                        "contactPreference"
                     ) || "-";
 
 
@@ -856,15 +1454,16 @@ if (lessonBookingForm) {
                 const body =
 `Hello Alice,
 
-I would like to ask about online ${language} lessons.
+I would like to request an online ${language} lesson.
 
 STUDENT DETAILS
 ----------------------------
 Name: ${name}
 Email: ${email}
 Phone: ${phone}
+Preferred contact method: ${contactPreference}
 
-LESSON REQUEST
+LESSON
 ----------------------------
 Language: ${language}
 Plan: ${selectedPackage.name}
@@ -873,7 +1472,13 @@ Duration: ${selectedPackage.duration}
 
 Current level: ${level}
 Main goal: ${goal}
-Preferred availability: ${availability}
+
+PREFERRED SCHEDULE
+----------------------------
+Preferred date: ${preferredDateDisplay}
+Preferred time: ${preferredTime}
+
+Please note that the date and time are a preference and require confirmation.
 
 MESSAGE
 ----------------------------
@@ -909,6 +1514,41 @@ Sent from Alice Malouhi website.`;
                     mailtoUrl;
 
             }
+        );
+
+}
+
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value
+    )
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+        .replaceAll(
+            "'",
+            "&#039;"
         );
 
 }

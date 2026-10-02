@@ -29,6 +29,10 @@
     ></div>
 
 
+    <!-- ==================================================
+         HEADER
+    =================================================== -->
+
     <header class="site-header">
 
         <div class="container navbar">
@@ -39,8 +43,13 @@
                     href="index.html"
                     class="brand page-link"
                 >
-                    <span class="brand-mark">AM</span>
-                    <span class="brand-text">Alice Malouhi</span>
+                    <span class="brand-mark">
+                        AM
+                    </span>
+
+                    <span class="brand-text">
+                        Alice Malouhi
+                    </span>
                 </a>
 
 
@@ -50,8 +59,13 @@
                         href="courses.html"
                         class="chapter-header-link page-link"
                     >
-                        <span class="chapter-divider">/</span>
-                        <span>Courses</span>
+                        <span class="chapter-divider">
+                            /
+                        </span>
+
+                        <span>
+                            Courses
+                        </span>
                     </a>
 
 
@@ -59,8 +73,13 @@
                         href="pricing.html"
                         class="chapter-header-link page-link"
                     >
-                        <span class="chapter-divider">/</span>
-                        <span>Pricing</span>
+                        <span class="chapter-divider">
+                            /
+                        </span>
+
+                        <span>
+                            Pricing
+                        </span>
                     </a>
 
 
@@ -68,8 +87,13 @@
                         href="about.html"
                         class="chapter-header-link page-link"
                     >
-                        <span class="chapter-divider">/</span>
-                        <span>About Alice</span>
+                        <span class="chapter-divider">
+                            /
+                        </span>
+
+                        <span>
+                            About Alice
+                        </span>
                     </a>
 
                 </div>
@@ -84,7 +108,10 @@
                     class="header-book-button active"
                 >
                     Book a Lesson
-                    <span>↓</span>
+
+                    <span>
+                        ↓
+                    </span>
                 </a>
 
 
@@ -103,6 +130,8 @@
 
         </div>
 
+
+        <!-- FULLSCREEN MENU -->
 
         <div
             class="menu-overlay"
@@ -167,15 +196,24 @@
 
     <main>
 
-        <!-- HERO -->
+        <!-- ==================================================
+             BOOKING HERO
+        =================================================== -->
 
         <section class="booking-hero">
 
             <div class="container">
 
                 <div class="booking-label reveal">
-                    <span>01</span>
-                    <span>LESSON REQUEST</span>
+
+                    <span>
+                        01
+                    </span>
+
+                    <span>
+                        LESSON REQUEST
+                    </span>
+
                 </div>
 
 
@@ -205,15 +243,17 @@
 
                         <p class="booking-intro-main">
                             Επίλεξε γλώσσα,
-                            πακέτο και στόχο.
+                            πρόγραμμα και την ώρα
+                            που σε εξυπηρετεί.
                         </p>
 
 
                         <p>
-                            Συμπλήρωσε τη φόρμα
+                            Συμπλήρωσε το lesson request
                             και η Alice θα λάβει
-                            ένα οργανωμένο lesson request
-                            με όλες τις πληροφορίες σου.
+                            όλες τις πληροφορίες οργανωμένες
+                            για να επιβεβαιώσει
+                            το επόμενο βήμα μαζί σου.
                         </p>
 
                     </div>
@@ -226,7 +266,9 @@
 
 
 
-        <!-- FORM -->
+        <!-- ==================================================
+             BOOKING FORM + LIVE SUMMARY
+        =================================================== -->
 
         <section
             class="booking-form-section"
@@ -235,671 +277,1118 @@
 
             <div class="container">
 
-                <form
-                    class="booking-form"
-                    id="lessonBookingForm"
-                >
-
-                    <!-- LANGUAGE -->
-
-                    <div class="form-step reveal">
-
-                        <div class="form-step-number">
-                            01
-                        </div>
+                <div class="booking-workspace">
 
 
-                        <div class="form-step-content">
+                    <!-- ======================================
+                         FORM
+                    ======================================= -->
 
-                            <div class="form-step-heading">
+                    <form
+                        class="booking-form"
+                        id="lessonBookingForm"
+                    >
 
-                                <span>
-                                    LANGUAGE
-                                </span>
 
-                                <h2>
-                                    Τι θέλεις να μάθεις;
-                                </h2>
+                        <!-- ==================================
+                             01 LANGUAGE
+                        =================================== -->
 
+                        <div class="form-step reveal">
+
+                            <div class="form-step-number">
+                                01
                             </div>
 
 
-                            <div class="language-select-grid">
+                            <div class="form-step-content">
 
-                                <label class="language-option">
+                                <div class="form-step-heading">
 
-                                    <input
-                                        type="radio"
-                                        name="language"
-                                        value="French"
-                                        required
-                                    >
-
-                                    <span class="language-option-inner">
-
-                                        <small>FR</small>
-
-                                        <strong>
-                                            French
-                                        </strong>
-
-                                        <em>
-                                            Français
-                                        </em>
-
-                                        <span class="option-check">
-                                            ✓
-                                        </span>
-
+                                    <span>
+                                        LANGUAGE
                                     </span>
 
-                                </label>
+                                    <h2>
+                                        Τι θέλεις
+                                        να μάθεις;
+                                    </h2>
+
+                                </div>
 
 
-                                <label class="language-option">
+                                <div class="language-select-grid">
 
-                                    <input
-                                        type="radio"
-                                        name="language"
-                                        value="Arabic"
-                                        required
-                                    >
+                                    <label class="language-option">
 
-                                    <span class="language-option-inner arabic-option">
+                                        <input
+                                            type="radio"
+                                            name="language"
+                                            value="French"
+                                            required
+                                        >
 
-                                        <small>AR</small>
+                                        <span class="language-option-inner">
 
-                                        <strong>
-                                            Arabic
-                                        </strong>
+                                            <small>
+                                                FR
+                                            </small>
 
-                                        <em>
-                                            العربية
-                                        </em>
+                                            <strong>
+                                                French
+                                            </strong>
 
-                                        <span class="option-check">
-                                            ✓
+                                            <em>
+                                                Français
+                                            </em>
+
+                                            <span class="option-check">
+                                                ✓
+                                            </span>
+
                                         </span>
 
-                                    </span>
+                                    </label>
 
-                                </label>
+
+                                    <label class="language-option">
+
+                                        <input
+                                            type="radio"
+                                            name="language"
+                                            value="Arabic"
+                                            required
+                                        >
+
+                                        <span class="language-option-inner arabic-option">
+
+                                            <small>
+                                                AR
+                                            </small>
+
+                                            <strong>
+                                                Arabic
+                                            </strong>
+
+                                            <em>
+                                                العربية
+                                            </em>
+
+                                            <span class="option-check">
+                                                ✓
+                                            </span>
+
+                                        </span>
+
+                                    </label>
+
+                                </div>
 
                             </div>
 
                         </div>
 
-                    </div>
 
 
+                        <!-- ==================================
+                             02 PACKAGE
+                        =================================== -->
 
-                    <!-- PACKAGE -->
+                        <div class="form-step reveal">
 
-                    <div class="form-step reveal">
-
-                        <div class="form-step-number">
-                            02
-                        </div>
-
-
-                        <div class="form-step-content">
-
-                            <div class="form-step-heading">
-
-                                <span>
-                                    LESSON PLAN
-                                </span>
-
-                                <h2>
-                                    Ποια επιλογή
-                                    σε ενδιαφέρει;
-                                </h2>
-
+                            <div class="form-step-number">
+                                02
                             </div>
 
 
-                            <div class="booking-package-grid">
+                            <div class="form-step-content">
 
-                                <label class="booking-package-option">
+                                <div class="form-step-heading">
 
-                                    <input
-                                        type="radio"
-                                        name="package"
-                                        value="intro"
-                                        required
-                                    >
-
-                                    <span class="booking-package-inner">
-
-                                        <small>
-                                            INTRO
-                                        </small>
-
-                                        <strong>
-                                            10€
-                                        </strong>
-
-                                        <p>
-                                            30 min
-                                        </p>
-
-                                        <span class="package-check">
-                                            ✓
-                                        </span>
-
+                                    <span>
+                                        LESSON PLAN
                                     </span>
 
-                                </label>
+                                    <h2>
+                                        Ποια επιλογή
+                                        σου ταιριάζει;
+                                    </h2>
+
+                                </div>
 
 
-                                <label class="booking-package-option">
+                                <div class="booking-package-grid">
 
-                                    <input
-                                        type="radio"
-                                        name="package"
-                                        value="single"
-                                        required
-                                    >
+                                    <!-- INTRO -->
 
-                                    <span class="booking-package-inner">
+                                    <label class="booking-package-option">
 
-                                        <small>
-                                            SINGLE
-                                        </small>
+                                        <input
+                                            type="radio"
+                                            name="package"
+                                            value="intro"
+                                            required
+                                        >
 
-                                        <strong>
-                                            20€
-                                        </strong>
+                                        <span class="booking-package-inner">
 
-                                        <p>
-                                            1 × 60 min
-                                        </p>
+                                            <small>
+                                                INTRO
+                                            </small>
 
-                                        <span class="package-check">
-                                            ✓
+                                            <strong>
+                                                10€
+                                            </strong>
+
+                                            <p>
+                                                30 min
+                                            </p>
+
+                                            <span class="package-check">
+                                                ✓
+                                            </span>
+
                                         </span>
 
-                                    </span>
-
-                                </label>
+                                    </label>
 
 
-                                <label class="booking-package-option">
 
-                                    <input
-                                        type="radio"
-                                        name="package"
-                                        value="progress"
-                                        required
-                                    >
+                                    <!-- SINGLE -->
 
-                                    <span class="booking-package-inner booking-package-featured">
+                                    <label class="booking-package-option">
 
-                                        <small>
-                                            PROGRESS
-                                        </small>
+                                        <input
+                                            type="radio"
+                                            name="package"
+                                            value="single"
+                                            required
+                                        >
 
-                                        <strong>
-                                            76€
-                                        </strong>
+                                        <span class="booking-package-inner">
 
-                                        <p>
-                                            4 × 60 min
-                                        </p>
+                                            <small>
+                                                SINGLE
+                                            </small>
 
-                                        <em>
-                                            MOST POPULAR
-                                        </em>
+                                            <strong>
+                                                20€
+                                            </strong>
 
-                                        <span class="package-check">
-                                            ✓
+                                            <p>
+                                                1 × 60 min
+                                            </p>
+
+                                            <span class="package-check">
+                                                ✓
+                                            </span>
+
                                         </span>
 
-                                    </span>
-
-                                </label>
+                                    </label>
 
 
-                                <label class="booking-package-option">
 
-                                    <input
-                                        type="radio"
-                                        name="package"
-                                        value="commit"
-                                        required
-                                    >
+                                    <!-- PROGRESS -->
 
-                                    <span class="booking-package-inner">
+                                    <label class="booking-package-option">
 
-                                        <small>
-                                            COMMIT
-                                        </small>
+                                        <input
+                                            type="radio"
+                                            name="package"
+                                            value="progress"
+                                            required
+                                        >
 
-                                        <strong>
-                                            144€
-                                        </strong>
+                                        <span class="booking-package-inner booking-package-featured">
 
-                                        <p>
-                                            8 × 60 min
-                                        </p>
+                                            <small>
+                                                PROGRESS
+                                            </small>
 
-                                        <span class="package-check">
-                                            ✓
+                                            <strong>
+                                                76€
+                                            </strong>
+
+                                            <p>
+                                                4 × 60 min
+                                            </p>
+
+                                            <em>
+                                                MOST POPULAR
+                                            </em>
+
+                                            <span class="package-check">
+                                                ✓
+                                            </span>
+
                                         </span>
 
-                                    </span>
+                                    </label>
 
-                                </label>
+
+
+                                    <!-- COMMIT -->
+
+                                    <label class="booking-package-option">
+
+                                        <input
+                                            type="radio"
+                                            name="package"
+                                            value="commit"
+                                            required
+                                        >
+
+                                        <span class="booking-package-inner">
+
+                                            <small>
+                                                COMMIT
+                                            </small>
+
+                                            <strong>
+                                                144€
+                                            </strong>
+
+                                            <p>
+                                                8 × 60 min
+                                            </p>
+
+                                            <span class="package-check">
+                                                ✓
+                                            </span>
+
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <p class="package-form-note">
+                                    Αν ξεκινήσεις με Intro
+                                    και στη συνέχεια επιλέξεις
+                                    Progress ή Commit,
+                                    τα 10€ του Intro
+                                    αφαιρούνται από το πακέτο.
+                                </p>
 
                             </div>
 
-
-                            <p class="package-form-note">
-                                Δεν είσαι σίγουρος;
-                                Μπορείς να διαλέξεις Intro
-                                και να συζητήσεις πρώτα
-                                τον στόχο σου με την Alice.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- LEVEL -->
-
-                    <div class="form-step reveal">
-
-                        <div class="form-step-number">
-                            03
                         </div>
 
 
-                        <div class="form-step-content">
 
-                            <div class="form-step-heading">
+                        <!-- ==================================
+                             03 LEVEL
+                        =================================== -->
 
-                                <span>
-                                    CURRENT LEVEL
-                                </span>
+                        <div class="form-step reveal">
 
-                                <h2>
-                                    Ποιο είναι περίπου
-                                    το επίπεδό σου;
-                                </h2>
-
+                            <div class="form-step-number">
+                                03
                             </div>
 
 
-                            <div class="form-field">
+                            <div class="form-step-content">
 
-                                <label for="studentLevel">
-                                    Level
-                                </label>
+                                <div class="form-step-heading">
+
+                                    <span>
+                                        CURRENT LEVEL
+                                    </span>
+
+                                    <h2>
+                                        Ποιο είναι περίπου
+                                        το επίπεδό σου;
+                                    </h2>
+
+                                </div>
 
 
-                                <select
-                                    id="studentLevel"
-                                    name="level"
-                                    required
+                                <div class="form-field">
+
+                                    <label for="studentLevel">
+                                        Level
+                                    </label>
+
+
+                                    <select
+                                        id="studentLevel"
+                                        name="level"
+                                        required
+                                    >
+
+                                        <option value="">
+                                            Select your level
+                                        </option>
+
+                                        <option value="Complete beginner">
+                                            Complete beginner
+                                        </option>
+
+                                        <option value="Beginner">
+                                            Beginner
+                                        </option>
+
+                                        <option value="Elementary">
+                                            Elementary
+                                        </option>
+
+                                        <option value="Intermediate">
+                                            Intermediate
+                                        </option>
+
+                                        <option value="Advanced">
+                                            Advanced
+                                        </option>
+
+                                        <option value="Not sure">
+                                            Δεν είμαι σίγουρος / Not sure
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ==================================
+                             04 GOAL
+                        =================================== -->
+
+                        <div class="form-step reveal">
+
+                            <div class="form-step-number">
+                                04
+                            </div>
+
+
+                            <div class="form-step-content">
+
+                                <div class="form-step-heading">
+
+                                    <span>
+                                        YOUR GOAL
+                                    </span>
+
+                                    <h2>
+                                        Γιατί θέλεις
+                                        να μάθεις τη γλώσσα;
+                                    </h2>
+
+                                </div>
+
+
+                                <div class="goal-grid">
+
+                                    <label class="goal-option">
+
+                                        <input
+                                            type="radio"
+                                            name="goal"
+                                            value="Conversation"
+                                            required
+                                        >
+
+                                        <span>
+                                            Conversation
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="goal-option">
+
+                                        <input
+                                            type="radio"
+                                            name="goal"
+                                            value="Work"
+                                            required
+                                        >
+
+                                        <span>
+                                            Work
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="goal-option">
+
+                                        <input
+                                            type="radio"
+                                            name="goal"
+                                            value="Studies"
+                                            required
+                                        >
+
+                                        <span>
+                                            Studies
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="goal-option">
+
+                                        <input
+                                            type="radio"
+                                            name="goal"
+                                            value="Travel"
+                                            required
+                                        >
+
+                                        <span>
+                                            Travel
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="goal-option">
+
+                                        <input
+                                            type="radio"
+                                            name="goal"
+                                            value="Personal interest"
+                                            required
+                                        >
+
+                                        <span>
+                                            Personal interest
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="goal-option">
+
+                                        <input
+                                            type="radio"
+                                            name="goal"
+                                            value="Other"
+                                            required
+                                        >
+
+                                        <span>
+                                            Other
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ==================================
+                             05 DATE
+                        =================================== -->
+
+                        <div class="form-step reveal">
+
+                            <div class="form-step-number">
+                                05
+                            </div>
+
+
+                            <div class="form-step-content">
+
+                                <div class="form-step-heading">
+
+                                    <span>
+                                        PREFERRED DATE
+                                    </span>
+
+                                    <h2>
+                                        Ποια ημέρα
+                                        σε εξυπηρετεί;
+                                    </h2>
+
+                                </div>
+
+
+                                <div
+                                    class="booking-calendar"
+                                    id="bookingCalendar"
                                 >
 
-                                    <option value="">
-                                        Select your level
-                                    </option>
+                                    <p class="calendar-loading">
+                                        Loading dates...
+                                    </p>
 
-                                    <option value="Complete beginner">
-                                        Complete beginner
-                                    </option>
+                                </div>
 
-                                    <option value="Beginner">
-                                        Beginner
-                                    </option>
 
-                                    <option value="Elementary">
-                                        Elementary
-                                    </option>
-
-                                    <option value="Intermediate">
-                                        Intermediate
-                                    </option>
-
-                                    <option value="Advanced">
-                                        Advanced
-                                    </option>
-
-                                    <option value="Not sure">
-                                        Δεν είμαι σίγουρος / Not sure
-                                    </option>
-
-                                </select>
+                                <p class="availability-note">
+                                    Η ημερομηνία αποτελεί
+                                    προτίμηση και όχι ακόμη
+                                    επιβεβαιωμένο διαθέσιμο ραντεβού.
+                                </p>
 
                             </div>
 
                         </div>
 
-                    </div>
 
 
+                        <!-- ==================================
+                             06 TIME
+                        =================================== -->
 
-                    <!-- GOAL -->
+                        <div class="form-step reveal">
 
-                    <div class="form-step reveal">
+                            <div class="form-step-number">
+                                06
+                            </div>
 
-                        <div class="form-step-number">
-                            04
+
+                            <div class="form-step-content">
+
+                                <div class="form-step-heading">
+
+                                    <span>
+                                        PREFERRED TIME
+                                    </span>
+
+                                    <h2>
+                                        Ποια ώρα
+                                        σε βολεύει περισσότερο;
+                                    </h2>
+
+                                </div>
+
+
+                                <div
+                                    class="time-slots-grid"
+                                    id="bookingTimeSlots"
+                                >
+
+                                    <label class="time-slot">
+
+                                        <input
+                                            type="radio"
+                                            name="preferredTime"
+                                            value="09:00"
+                                            required
+                                        >
+
+                                        <span>
+                                            09:00
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="time-slot">
+
+                                        <input
+                                            type="radio"
+                                            name="preferredTime"
+                                            value="11:00"
+                                            required
+                                        >
+
+                                        <span>
+                                            11:00
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="time-slot">
+
+                                        <input
+                                            type="radio"
+                                            name="preferredTime"
+                                            value="13:00"
+                                            required
+                                        >
+
+                                        <span>
+                                            13:00
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="time-slot">
+
+                                        <input
+                                            type="radio"
+                                            name="preferredTime"
+                                            value="15:00"
+                                            required
+                                        >
+
+                                        <span>
+                                            15:00
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="time-slot">
+
+                                        <input
+                                            type="radio"
+                                            name="preferredTime"
+                                            value="17:00"
+                                            required
+                                        >
+
+                                        <span>
+                                            17:00
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="time-slot">
+
+                                        <input
+                                            type="radio"
+                                            name="preferredTime"
+                                            value="18:00"
+                                            required
+                                        >
+
+                                        <span>
+                                            18:00
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="time-slot">
+
+                                        <input
+                                            type="radio"
+                                            name="preferredTime"
+                                            value="19:00"
+                                            required
+                                        >
+
+                                        <span>
+                                            19:00
+                                        </span>
+
+                                    </label>
+
+
+                                    <label class="time-slot">
+
+                                        <input
+                                            type="radio"
+                                            name="preferredTime"
+                                            value="20:00"
+                                            required
+                                        >
+
+                                        <span>
+                                            20:00
+                                        </span>
+
+                                    </label>
+
+                                </div>
+
+
+                                <p class="availability-note">
+                                    Οι ώρες είναι επιλογές προτίμησης.
+                                    Η Alice θα επιβεβαιώσει
+                                    την τελική ώρα μαζί σου.
+                                </p>
+
+                            </div>
+
                         </div>
 
 
-                        <div class="form-step-content">
 
-                            <div class="form-step-heading">
+                        <!-- ==================================
+                             07 CONTACT
+                        =================================== -->
+
+                        <div class="form-step reveal">
+
+                            <div class="form-step-number">
+                                07
+                            </div>
+
+
+                            <div class="form-step-content">
+
+                                <div class="form-step-heading">
+
+                                    <span>
+                                        ABOUT YOU
+                                    </span>
+
+                                    <h2>
+                                        Πώς μπορούμε
+                                        να επικοινωνήσουμε;
+                                    </h2>
+
+                                </div>
+
+
+                                <div class="form-two-columns">
+
+                                    <div class="form-field">
+
+                                        <label for="studentName">
+                                            Name
+                                        </label>
+
+                                        <input
+                                            type="text"
+                                            id="studentName"
+                                            name="name"
+                                            placeholder="Your name"
+                                            autocomplete="name"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-field">
+
+                                        <label for="studentEmail">
+                                            Email
+                                        </label>
+
+                                        <input
+                                            type="email"
+                                            id="studentEmail"
+                                            name="email"
+                                            placeholder="you@email.com"
+                                            autocomplete="email"
+                                            required
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-field">
+
+                                        <label for="studentPhone">
+                                            Phone
+                                        </label>
+
+                                        <input
+                                            type="tel"
+                                            id="studentPhone"
+                                            name="phone"
+                                            placeholder="+30 ..."
+                                            autocomplete="tel"
+                                        >
+
+                                    </div>
+
+
+                                    <div class="form-field">
+
+                                        <label for="contactPreference">
+                                            Preferred contact
+                                        </label>
+
+                                        <select
+                                            id="contactPreference"
+                                            name="contactPreference"
+                                        >
+
+                                            <option value="Email">
+                                                Email
+                                            </option>
+
+                                            <option value="Phone">
+                                                Phone
+                                            </option>
+
+                                            <option value="Either">
+                                                Either
+                                            </option>
+
+                                        </select>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ==================================
+                             08 MESSAGE
+                        =================================== -->
+
+                        <div class="form-step reveal">
+
+                            <div class="form-step-number">
+                                08
+                            </div>
+
+
+                            <div class="form-step-content">
+
+                                <div class="form-step-heading">
+
+                                    <span>
+                                        MESSAGE
+                                    </span>
+
+                                    <h2>
+                                        Θέλεις να προσθέσεις
+                                        κάτι ακόμη;
+                                    </h2>
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="studentMessage">
+                                        Message
+                                    </label>
+
+                                    <textarea
+                                        id="studentMessage"
+                                        name="message"
+                                        rows="6"
+                                        placeholder="Tell Alice a little more about what you would like to achieve..."
+                                    ></textarea>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ==================================
+                             SUBMIT
+                        =================================== -->
+
+                        <div class="booking-submit-area reveal">
+
+                            <div class="booking-submit-copy">
 
                                 <span>
-                                    YOUR GOAL
+                                    READY?
                                 </span>
 
-                                <h2>
-                                    Γιατί θέλεις
-                                    να μάθεις τη γλώσσα;
-                                </h2>
+                                <p>
+                                    Το αίτημα δεν αποτελεί
+                                    ακόμη επιβεβαιωμένη κράτηση.
+                                    Η Alice θα επιβεβαιώσει
+                                    ημέρα και ώρα μαζί σου.
+                                </p>
 
                             </div>
 
 
-                            <div class="goal-grid">
-
-                                <label class="goal-option">
-
-                                    <input
-                                        type="radio"
-                                        name="goal"
-                                        value="Conversation"
-                                        required
-                                    >
-
-                                    <span>
-                                        Conversation
-                                    </span>
-
-                                </label>
-
-
-                                <label class="goal-option">
-
-                                    <input
-                                        type="radio"
-                                        name="goal"
-                                        value="Work"
-                                        required
-                                    >
-
-                                    <span>
-                                        Work
-                                    </span>
-
-                                </label>
-
-
-                                <label class="goal-option">
-
-                                    <input
-                                        type="radio"
-                                        name="goal"
-                                        value="Studies"
-                                        required
-                                    >
-
-                                    <span>
-                                        Studies
-                                    </span>
-
-                                </label>
-
-
-                                <label class="goal-option">
-
-                                    <input
-                                        type="radio"
-                                        name="goal"
-                                        value="Travel"
-                                        required
-                                    >
-
-                                    <span>
-                                        Travel
-                                    </span>
-
-                                </label>
-
-
-                                <label class="goal-option">
-
-                                    <input
-                                        type="radio"
-                                        name="goal"
-                                        value="Personal interest"
-                                        required
-                                    >
-
-                                    <span>
-                                        Personal interest
-                                    </span>
-
-                                </label>
-
-
-                                <label class="goal-option">
-
-                                    <input
-                                        type="radio"
-                                        name="goal"
-                                        value="Other"
-                                        required
-                                    >
-
-                                    <span>
-                                        Other
-                                    </span>
-
-                                </label>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- DETAILS -->
-
-                    <div class="form-step reveal">
-
-                        <div class="form-step-number">
-                            05
-                        </div>
-
-
-                        <div class="form-step-content">
-
-                            <div class="form-step-heading">
+                            <button
+                                type="submit"
+                                class="booking-submit-button"
+                            >
 
                                 <span>
-                                    ABOUT YOU
+                                    Send Lesson Request
                                 </span>
 
-                                <h2>
-                                    Πώς μπορούμε
-                                    να επικοινωνήσουμε;
-                                </h2>
+                                <strong>
+                                    →
+                                </strong>
 
-                            </div>
-
-
-                            <div class="form-two-columns">
-
-                                <div class="form-field">
-
-                                    <label for="studentName">
-                                        Name
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        id="studentName"
-                                        name="name"
-                                        placeholder="Your name"
-                                        required
-                                    >
-
-                                </div>
-
-
-                                <div class="form-field">
-
-                                    <label for="studentEmail">
-                                        Email
-                                    </label>
-
-                                    <input
-                                        type="email"
-                                        id="studentEmail"
-                                        name="email"
-                                        placeholder="you@email.com"
-                                        required
-                                    >
-
-                                </div>
-
-
-                                <div class="form-field">
-
-                                    <label for="studentPhone">
-                                        Phone
-                                    </label>
-
-                                    <input
-                                        type="tel"
-                                        id="studentPhone"
-                                        name="phone"
-                                        placeholder="+30 ..."
-                                    >
-
-                                </div>
-
-
-                                <div class="form-field">
-
-                                    <label for="studentAvailability">
-                                        Preferred availability
-                                    </label>
-
-                                    <input
-                                        type="text"
-                                        id="studentAvailability"
-                                        name="availability"
-                                        placeholder="e.g. weekday evenings"
-                                    >
-
-                                </div>
-
-                            </div>
+                            </button>
 
                         </div>
 
-                    </div>
+
+                        <div
+                            class="form-status"
+                            id="bookingFormStatus"
+                            role="status"
+                        ></div>
+
+                    </form>
 
 
 
-                    <!-- MESSAGE -->
+                    <!-- ======================================
+                         LIVE BOOKING SUMMARY
+                    ======================================= -->
 
-                    <div class="form-step reveal">
+                    <aside
+                        class="booking-summary-wrap reveal"
+                        aria-label="Booking summary"
+                    >
 
-                        <div class="form-step-number">
-                            06
-                        </div>
+                        <div class="booking-summary">
 
-
-                        <div class="form-step-content">
-
-                            <div class="form-step-heading">
+                            <div class="summary-header">
 
                                 <span>
-                                    MESSAGE
+                                    YOUR REQUEST
                                 </span>
 
-                                <h2>
-                                    Θέλεις να προσθέσεις
-                                    κάτι ακόμη;
-                                </h2>
+                                <strong>
+                                    Summary
+                                </strong>
 
                             </div>
 
 
-                            <div class="form-field">
+                            <div class="summary-language">
 
-                                <label for="studentMessage">
-                                    Message
-                                </label>
+                                <small>
+                                    LANGUAGE
+                                </small>
 
-                                <textarea
-                                    id="studentMessage"
-                                    name="message"
-                                    rows="6"
-                                    placeholder="Tell Alice a little more about what you would like to achieve..."
-                                ></textarea>
+                                <strong id="summaryLanguage">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-plan-block">
+
+                                <div>
+
+                                    <small>
+                                        PLAN
+                                    </small>
+
+                                    <strong id="summaryPackage">
+                                        —
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="summary-price">
+
+                                    <strong id="summaryPrice">
+                                        —
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="summary-row">
+
+                                <span>
+                                    Duration
+                                </span>
+
+                                <strong id="summaryDuration">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-row">
+
+                                <span>
+                                    Level
+                                </span>
+
+                                <strong id="summaryLevel">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-row">
+
+                                <span>
+                                    Goal
+                                </span>
+
+                                <strong id="summaryGoal">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-row">
+
+                                <span>
+                                    Preferred date
+                                </span>
+
+                                <strong id="summaryDate">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-row">
+
+                                <span>
+                                    Preferred time
+                                </span>
+
+                                <strong id="summaryTime">
+                                    —
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-student">
+
+                                <small>
+                                    STUDENT
+                                </small>
+
+                                <strong id="summaryStudent">
+                                    Your name
+                                </strong>
+
+                                <span id="summaryEmail">
+                                    your@email.com
+                                </span>
+
+                            </div>
+
+
+                            <div class="summary-notice">
+
+                                <span class="summary-notice-dot"></span>
+
+                                <p>
+                                    Date and time require
+                                    confirmation from Alice.
+                                </p>
 
                             </div>
 
                         </div>
 
-                    </div>
+                    </aside>
 
-
-
-                    <!-- SUBMIT -->
-
-                    <div class="booking-submit-area reveal">
-
-                        <div class="booking-submit-copy">
-
-                            <span>
-                                READY?
-                            </span>
-
-                            <p>
-                                Έλεγξε τα στοιχεία σου
-                                και στείλε το αίτημά σου.
-                            </p>
-
-                        </div>
-
-
-                        <button
-                            type="submit"
-                            class="booking-submit-button"
-                        >
-                            <span>
-                                Send Lesson Request
-                            </span>
-
-                            <strong>
-                                →
-                            </strong>
-                        </button>
-
-                    </div>
-
-
-                    <div
-                        class="form-status"
-                        id="bookingFormStatus"
-                        role="status"
-                    ></div>
-
-                </form>
+                </div>
 
             </div>
 
@@ -907,7 +1396,9 @@
 
 
 
-        <!-- DIRECT -->
+        <!-- ==================================================
+             DIRECT CONTACT
+        =================================================== -->
 
         <section class="booking-direct-section">
 
@@ -920,6 +1411,7 @@
                         <span class="booking-script reveal">
                             Prefer direct contact?
                         </span>
+
 
                         <h2 class="reveal">
 
@@ -938,26 +1430,34 @@
 
                         <a href="mailto:malouhialice@gmail.com">
 
-                            <small>EMAIL</small>
+                            <small>
+                                EMAIL
+                            </small>
 
                             <strong>
                                 malouhialice@gmail.com
                             </strong>
 
-                            <span>↗</span>
+                            <span>
+                                ↗
+                            </span>
 
                         </a>
 
 
                         <a href="tel:+306980811711">
 
-                            <small>PHONE</small>
+                            <small>
+                                PHONE
+                            </small>
 
                             <strong>
                                 +30 698 081 1711
                             </strong>
 
-                            <span>↗</span>
+                            <span>
+                                ↗
+                            </span>
 
                         </a>
 
@@ -973,6 +1473,10 @@
 
 
 
+    <!-- ==================================================
+         FOOTER
+    =================================================== -->
+
     <footer class="footer">
 
         <div class="container footer-inner">
@@ -980,6 +1484,7 @@
             <span>
                 © 2026 Alice Malouhi
             </span>
+
 
             <a
                 href="index.html"
