@@ -1,5 +1,10 @@
 /* =========================================
-   ELEMENTS
+   ALICE MALOUHI WEBSITE
+========================================= */
+
+
+/* =========================================
+   GLOBAL ELEMENTS
 ========================================= */
 
 const menuToggle =
@@ -7,10 +12,113 @@ const menuToggle =
         "menuToggle"
     );
 
+
 const menuOverlay =
     document.getElementById(
         "menuOverlay"
     );
+
+
+
+/* =========================================
+   PACKAGE DATA
+========================================= */
+
+const packageDetails = {
+
+    intro: {
+
+        name:
+            "Intro Session",
+
+        price:
+            10,
+
+        priceLabel:
+            "10€",
+
+        lessonCount:
+            1,
+
+        lessonDurationMinutes:
+            30,
+
+        durationLabel:
+            "30 minutes"
+
+    },
+
+
+    single: {
+
+        name:
+            "Single Lesson",
+
+        price:
+            20,
+
+        priceLabel:
+            "20€",
+
+        lessonCount:
+            1,
+
+        lessonDurationMinutes:
+            60,
+
+        durationLabel:
+            "1 × 60 minutes"
+
+    },
+
+
+    progress: {
+
+        name:
+            "Progress Package",
+
+        price:
+            76,
+
+        priceLabel:
+            "76€",
+
+        lessonCount:
+            4,
+
+        lessonDurationMinutes:
+            60,
+
+        durationLabel:
+            "4 × 60 minutes"
+
+    },
+
+
+    commit: {
+
+        name:
+            "Commit Package",
+
+        price:
+            144,
+
+        priceLabel:
+            "144€",
+
+        lessonCount:
+            8,
+
+        lessonDurationMinutes:
+            60,
+
+        durationLabel:
+            "8 × 60 minutes"
+
+    }
+
+};
+
 
 
 /* =========================================
@@ -18,10 +126,14 @@ const menuOverlay =
 ========================================= */
 
 window.addEventListener(
+
     "DOMContentLoaded",
+
     () => {
 
+
         requestAnimationFrame(
+
             () => {
 
                 document.body
@@ -31,19 +143,28 @@ window.addEventListener(
                     );
 
             }
+
         );
 
 
         createBookingCalendar();
 
+
         handleInitialHash();
+
 
         preselectBookingOptions();
 
+
         setupBookingSummary();
 
+
+        setupConfirmationPage();
+
     }
+
 );
+
 
 
 /* =========================================
@@ -52,10 +173,13 @@ window.addEventListener(
 
 function handleInitialHash() {
 
+
     if (
         !window.location.hash
     ) {
+
         return;
+
     }
 
 
@@ -66,12 +190,16 @@ function handleInitialHash() {
 
 
     if (!target) {
+
         return;
+
     }
 
 
     setTimeout(
+
         () => {
+
 
             const headerOffset =
                 100;
@@ -80,26 +208,32 @@ function handleInitialHash() {
             const position =
                 target
                     .getBoundingClientRect()
-                    .top +
-                window.scrollY -
+                    .top
+                +
+                window.scrollY
+                -
                 headerOffset;
 
 
-            window.scrollTo(
-                {
-                    top:
-                        position,
+            window.scrollTo({
 
-                    behavior:
-                        "smooth"
-                }
-            );
+                top:
+                    position,
+
+                behavior:
+                    "smooth"
+
+            });
+
 
         },
+
         450
+
     );
 
 }
+
 
 
 /* =========================================
@@ -111,9 +245,13 @@ if (
     menuOverlay
 ) {
 
+
     menuToggle.addEventListener(
+
         "click",
+
         () => {
+
 
             const menuIsOpen =
                 menuOverlay
@@ -139,12 +277,17 @@ if (
 
 
             menuToggle.setAttribute(
+
                 "aria-expanded",
+
                 menuIsOpen
+
             );
 
         }
+
     );
+
 
 
     const menuLinks =
@@ -155,33 +298,48 @@ if (
 
 
     menuLinks.forEach(
+
         (link) => {
 
+
             link.addEventListener(
+
                 "click",
+
                 () => {
 
                     closeMenu();
 
                 }
+
             );
 
         }
+
     );
 
 
+
     document.addEventListener(
+
         "keydown",
+
         (event) => {
 
+
             if (
+
                 event.key ===
-                    "Escape" &&
+                    "Escape"
+
+                &&
+
                 menuOverlay
                     .classList
                     .contains(
                         "open"
                     )
+
             ) {
 
                 closeMenu();
@@ -189,18 +347,23 @@ if (
             }
 
         }
+
     );
 
 }
 
 
+
 function closeMenu() {
+
 
     if (
         !menuToggle ||
         !menuOverlay
     ) {
+
         return;
+
     }
 
 
@@ -226,15 +389,19 @@ function closeMenu() {
 
 
     menuToggle.setAttribute(
+
         "aria-expanded",
+
         "false"
+
     );
 
 }
 
 
+
 /* =========================================
-   REVEAL ON SCROLL
+   REVEAL
 ========================================= */
 
 const revealElements =
@@ -248,19 +415,25 @@ if (
     in window
 ) {
 
+
     const revealObserver =
         new IntersectionObserver(
+
             (
                 entries,
                 observer
             ) => {
 
+
                 entries.forEach(
+
                     (entry) => {
+
 
                         if (
                             entry.isIntersecting
                         ) {
+
 
                             entry.target
                                 .classList
@@ -276,32 +449,43 @@ if (
                         }
 
                     }
+
                 );
 
             },
+
             {
+
                 threshold:
                     0.12,
 
                 rootMargin:
                     "0px 0px -40px 0px"
+
             }
+
         );
 
 
     revealElements.forEach(
+
         (element) => {
 
-            revealObserver.observe(
-                element
-            );
+            revealObserver
+                .observe(
+                    element
+                );
 
         }
+
     );
+
 
 } else {
 
+
     revealElements.forEach(
+
         (element) => {
 
             element
@@ -311,13 +495,15 @@ if (
                 );
 
         }
+
     );
 
 }
 
 
+
 /* =========================================
-   CROSS PAGE TRANSITIONS
+   PAGE TRANSITIONS
 ========================================= */
 
 const pageLinks =
@@ -327,11 +513,16 @@ const pageLinks =
 
 
 pageLinks.forEach(
+
     (link) => {
 
+
         link.addEventListener(
+
             "click",
+
             (event) => {
+
 
                 const href =
                     link.getAttribute(
@@ -345,7 +536,9 @@ pageLinks.forEach(
                         "#"
                     )
                 ) {
+
                     return;
+
                 }
 
 
@@ -355,7 +548,9 @@ pageLinks.forEach(
                     event.shiftKey ||
                     event.altKey
                 ) {
+
                     return;
+
                 }
 
 
@@ -363,7 +558,9 @@ pageLinks.forEach(
                     link.target ===
                     "_blank"
                 ) {
+
                     return;
+
                 }
 
 
@@ -378,20 +575,26 @@ pageLinks.forEach(
 
 
                 setTimeout(
+
                     () => {
 
                         window.location.href =
                             href;
 
                     },
+
                     420
+
                 );
 
             }
+
         );
 
     }
+
 );
+
 
 
 /* =========================================
@@ -405,11 +608,16 @@ const anchorLinks =
 
 
 anchorLinks.forEach(
+
     (link) => {
 
+
         link.addEventListener(
+
             "click",
+
             (event) => {
+
 
                 const targetId =
                     link.getAttribute(
@@ -421,7 +629,9 @@ anchorLinks.forEach(
                     !targetId ||
                     targetId === "#"
                 ) {
+
                     return;
+
                 }
 
 
@@ -432,40 +642,43 @@ anchorLinks.forEach(
 
 
                 if (!target) {
+
                     return;
+
                 }
 
 
                 event.preventDefault();
 
 
-                const headerOffset =
-                    100;
-
-
                 const targetPosition =
                     target
                         .getBoundingClientRect()
-                        .top +
-                    window.scrollY -
-                    headerOffset;
+                        .top
+                    +
+                    window.scrollY
+                    -
+                    100;
 
 
-                window.scrollTo(
-                    {
-                        top:
-                            targetPosition,
+                window.scrollTo({
 
-                        behavior:
-                            "smooth"
-                    }
-                );
+                    top:
+                        targetPosition,
+
+                    behavior:
+                        "smooth"
+
+                });
 
             }
+
         );
 
     }
+
 );
+
 
 
 /* =========================================
@@ -476,6 +689,7 @@ const trackedSections =
     document.querySelectorAll(
         ".tracked-section"
     );
+
 
 const chapterDots =
     document.querySelectorAll(
@@ -488,8 +702,10 @@ if (
     chapterDots.length > 0
 ) {
 
+
     const updateChapter =
         () => {
+
 
             let currentSection =
                 trackedSections[0]
@@ -499,7 +715,9 @@ if (
 
 
             trackedSections.forEach(
+
                 (section) => {
+
 
                     const rectangle =
                         section
@@ -507,13 +725,19 @@ if (
 
 
                     if (
+
                         rectangle.top <=
                             window.innerHeight *
-                                0.42 &&
+                                0.42
+
+                        &&
+
                         rectangle.bottom >
                             window.innerHeight *
                                 0.42
+
                     ) {
+
 
                         currentSection =
                             section
@@ -524,21 +748,27 @@ if (
                     }
 
                 }
+
             );
 
 
             chapterDots.forEach(
+
                 (dot) => {
+
 
                     dot.classList
                         .toggle(
+
                             "active",
-                            dot.dataset
-                                .section ===
+
+                            dot.dataset.section ===
                                 currentSection
+
                         );
 
                 }
+
             );
 
 
@@ -553,28 +783,38 @@ if (
             document.body
                 .classList
                 .toggle(
+
                     "light-chapter",
+
                     lightSections
                         .includes(
                             currentSection
                         )
+
                 );
 
         };
 
 
     window.addEventListener(
+
         "scroll",
+
         updateChapter,
+
         {
             passive: true
         }
+
     );
 
 
     window.addEventListener(
+
         "resize",
+
         updateChapter
+
     );
 
 
@@ -583,67 +823,13 @@ if (
 }
 
 
-/* =========================================
-   PACKAGE DATA
-========================================= */
-
-const packageDetails = {
-
-    intro: {
-        name:
-            "Intro Session",
-
-        price:
-            "10€",
-
-        duration:
-            "30 minutes"
-    },
-
-
-    single: {
-        name:
-            "Single Lesson",
-
-        price:
-            "20€",
-
-        duration:
-            "1 × 60 minutes"
-    },
-
-
-    progress: {
-        name:
-            "Progress Package",
-
-        price:
-            "76€",
-
-        duration:
-            "4 × 60 minutes"
-    },
-
-
-    commit: {
-        name:
-            "Commit Package",
-
-        price:
-            "144€",
-
-        duration:
-            "8 × 60 minutes"
-    }
-
-};
-
 
 /* =========================================
-   CREATE BOOKING CALENDAR
+   CREATE PREFERRED DATE CALENDAR
 ========================================= */
 
 function createBookingCalendar() {
+
 
     const bookingCalendar =
         document.getElementById(
@@ -652,7 +838,9 @@ function createBookingCalendar() {
 
 
     if (!bookingCalendar) {
+
         return;
+
     }
 
 
@@ -660,12 +848,12 @@ function createBookingCalendar() {
         "";
 
 
-    const totalDays =
-        14;
-
-
     const today =
         new Date();
+
+
+    const totalDays =
+        14;
 
 
     for (
@@ -673,6 +861,7 @@ function createBookingCalendar() {
         index <= totalDays;
         index++
     ) {
+
 
         const date =
             new Date(
@@ -686,7 +875,7 @@ function createBookingCalendar() {
         );
 
 
-        const isoDate =
+        const value =
             formatDateForValue(
                 date
             );
@@ -694,11 +883,14 @@ function createBookingCalendar() {
 
         const dayName =
             date.toLocaleDateString(
+
                 "en-GB",
+
                 {
                     weekday:
                         "short"
                 }
+
             );
 
 
@@ -706,20 +898,26 @@ function createBookingCalendar() {
             date.getDate();
 
 
-        const monthName =
+        const month =
             date.toLocaleDateString(
+
                 "en-GB",
+
                 {
                     month:
                         "short"
                 }
+
             );
 
 
-        const fullDate =
+        const displayDate =
             date.toLocaleDateString(
+
                 "el-GR",
+
                 {
+
                     weekday:
                         "long",
 
@@ -727,8 +925,13 @@ function createBookingCalendar() {
                         "numeric",
 
                     month:
-                        "long"
+                        "long",
+
+                    year:
+                        "numeric"
+
                 }
+
             );
 
 
@@ -744,48 +947,53 @@ function createBookingCalendar() {
 
         label.innerHTML =
             `
-            <input
-                type="radio"
-                name="preferredDate"
-                value="${isoDate}"
-                data-display-date="${escapeHtml(fullDate)}"
-                required
-            >
 
-            <span class="calendar-card">
+                <input
+                    type="radio"
+                    name="preferredDate"
+                    value="${escapeHtml(value)}"
+                    data-display-date="${escapeHtml(displayDate)}"
+                    required
+                >
 
-                <span class="calendar-day">
-                    ${escapeHtml(dayName)}
+                <span class="calendar-card">
+
+                    <span class="calendar-day">
+                        ${escapeHtml(dayName)}
+                    </span>
+
+                    <strong class="calendar-date-number">
+                        ${dayNumber}
+                    </strong>
+
+                    <span class="calendar-month">
+                        ${escapeHtml(month)}
+                    </span>
+
                 </span>
 
-                <strong class="calendar-date-number">
-                    ${dayNumber}
-                </strong>
-
-                <span class="calendar-month">
-                    ${escapeHtml(monthName)}
-                </span>
-
-            </span>
             `;
 
 
-        bookingCalendar.appendChild(
-            label
-        );
+        bookingCalendar
+            .appendChild(
+                label
+            );
 
     }
 
 }
 
 
+
 /* =========================================
-   FORMAT DATE
+   DATE FORMAT
 ========================================= */
 
 function formatDateForValue(
     date
 ) {
+
 
     const year =
         date.getFullYear();
@@ -793,21 +1001,22 @@ function formatDateForValue(
 
     const month =
         String(
-            date.getMonth() +
-            1
-        ).padStart(
-            2,
-            "0"
-        );
+            date.getMonth() + 1
+        )
+            .padStart(
+                2,
+                "0"
+            );
 
 
     const day =
         String(
             date.getDate()
-        ).padStart(
-            2,
-            "0"
-        );
+        )
+            .padStart(
+                2,
+                "0"
+            );
 
 
     return (
@@ -817,11 +1026,13 @@ function formatDateForValue(
 }
 
 
+
 /* =========================================
-   PRESELECT BOOKING OPTIONS
+   PRESELECT URL OPTIONS
 ========================================= */
 
 function preselectBookingOptions() {
+
 
     const bookingForm =
         document.getElementById(
@@ -830,7 +1041,9 @@ function preselectBookingOptions() {
 
 
     if (!bookingForm) {
+
         return;
+
     }
 
 
@@ -849,6 +1062,7 @@ function preselectBookingOptions() {
 
 
     if (language) {
+
 
         const normalizedLanguage =
             language
@@ -883,16 +1097,19 @@ function preselectBookingOptions() {
 
         if (languageValue) {
 
-            const languageInput =
+
+            const input =
                 bookingForm
                     .querySelector(
+
                         `input[name="language"][value="${languageValue}"]`
+
                     );
 
 
-            if (languageInput) {
+            if (input) {
 
-                languageInput.checked =
+                input.checked =
                     true;
 
             }
@@ -900,6 +1117,7 @@ function preselectBookingOptions() {
         }
 
     }
+
 
 
     /* PACKAGE */
@@ -920,28 +1138,33 @@ function preselectBookingOptions() {
 
 
     if (
+
         packageName &&
+
         allowedPackages.includes(
-            packageName
-                .toLowerCase()
+            packageName.toLowerCase()
         )
+
     ) {
+
 
         const packageValue =
             packageName
                 .toLowerCase();
 
 
-        const packageInput =
+        const input =
             bookingForm
                 .querySelector(
+
                     `input[name="package"][value="${packageValue}"]`
+
                 );
 
 
-        if (packageInput) {
+        if (input) {
 
-            packageInput.checked =
+            input.checked =
                 true;
 
         }
@@ -951,106 +1174,108 @@ function preselectBookingOptions() {
 }
 
 
+
 /* =========================================
-   BOOKING SUMMARY
+   LIVE BOOKING SUMMARY
 ========================================= */
 
 function setupBookingSummary() {
 
-    const bookingForm =
+
+    const form =
         document.getElementById(
             "lessonBookingForm"
         );
 
 
-    if (!bookingForm) {
+    if (!form) {
+
         return;
+
     }
 
 
-    const summaryLanguage =
-        document.getElementById(
-            "summaryLanguage"
-        );
+    const elements = {
 
-    const summaryPackage =
-        document.getElementById(
-            "summaryPackage"
-        );
+        language:
+            document.getElementById(
+                "summaryLanguage"
+            ),
 
-    const summaryPrice =
-        document.getElementById(
-            "summaryPrice"
-        );
+        package:
+            document.getElementById(
+                "summaryPackage"
+            ),
 
-    const summaryDuration =
-        document.getElementById(
-            "summaryDuration"
-        );
+        price:
+            document.getElementById(
+                "summaryPrice"
+            ),
 
-    const summaryLevel =
-        document.getElementById(
-            "summaryLevel"
-        );
+        duration:
+            document.getElementById(
+                "summaryDuration"
+            ),
 
-    const summaryGoal =
-        document.getElementById(
-            "summaryGoal"
-        );
+        level:
+            document.getElementById(
+                "summaryLevel"
+            ),
 
-    const summaryDate =
-        document.getElementById(
-            "summaryDate"
-        );
+        goal:
+            document.getElementById(
+                "summaryGoal"
+            ),
 
-    const summaryTime =
-        document.getElementById(
-            "summaryTime"
-        );
+        date:
+            document.getElementById(
+                "summaryDate"
+            ),
 
-    const summaryStudent =
-        document.getElementById(
-            "summaryStudent"
-        );
+        time:
+            document.getElementById(
+                "summaryTime"
+            ),
 
-    const summaryEmail =
-        document.getElementById(
-            "summaryEmail"
-        );
+        student:
+            document.getElementById(
+                "summaryStudent"
+            ),
+
+        email:
+            document.getElementById(
+                "summaryEmail"
+            )
+
+    };
 
 
-    const updateSummary =
+    const update =
         () => {
 
-            /* LANGUAGE */
 
-            const languageInput =
-                bookingForm
-                    .querySelector(
-                        'input[name="language"]:checked'
-                    );
+            const language =
+                form.querySelector(
+                    'input[name="language"]:checked'
+                );
 
 
-            if (
-                summaryLanguage
-            ) {
+            if (elements.language) {
 
-                summaryLanguage
+                elements.language
                     .textContent =
-                    languageInput
-                        ? languageInput.value
+                    language
+                        ? language.value
                         : "—";
 
             }
 
 
-            /* PACKAGE */
 
             const packageInput =
-                bookingForm
-                    .querySelector(
-                        'input[name="package"]:checked'
-                    );
+                form.querySelector(
+                    'input[name="package"]:checked'
+                );
 
 
             if (
@@ -1060,215 +1285,145 @@ function setupBookingSummary() {
                 ]
             ) {
 
+
                 const details =
                     packageDetails[
                         packageInput.value
                     ];
 
 
-                if (
-                    summaryPackage
-                ) {
-
-                    summaryPackage
-                        .textContent =
-                        details.name;
-
-                }
+                elements.package.textContent =
+                    details.name;
 
 
-                if (
-                    summaryPrice
-                ) {
-
-                    summaryPrice
-                        .textContent =
-                        details.price;
-
-                }
+                elements.price.textContent =
+                    details.priceLabel;
 
 
-                if (
-                    summaryDuration
-                ) {
+                elements.duration.textContent =
+                    details.durationLabel;
 
-                    summaryDuration
-                        .textContent =
-                        details.duration;
-
-                }
 
             } else {
 
-                if (
-                    summaryPackage
-                ) {
 
-                    summaryPackage
-                        .textContent =
-                        "—";
-
+                if (elements.package) {
+                    elements.package.textContent = "—";
                 }
 
 
-                if (
-                    summaryPrice
-                ) {
-
-                    summaryPrice
-                        .textContent =
-                        "—";
-
+                if (elements.price) {
+                    elements.price.textContent = "—";
                 }
 
 
-                if (
-                    summaryDuration
-                ) {
-
-                    summaryDuration
-                        .textContent =
-                        "—";
-
+                if (elements.duration) {
+                    elements.duration.textContent = "—";
                 }
 
             }
 
 
-            /* LEVEL */
 
-            const levelSelect =
-                bookingForm
-                    .querySelector(
-                        '[name="level"]'
-                    );
+            const level =
+                form.querySelector(
+                    '[name="level"]'
+                );
 
 
-            if (
-                summaryLevel
-            ) {
+            if (elements.level) {
 
-                summaryLevel
-                    .textContent =
-                    levelSelect &&
-                    levelSelect.value
-                        ? levelSelect.value
+                elements.level.textContent =
+                    level &&
+                    level.value
+                        ? level.value
                         : "—";
 
             }
 
 
-            /* GOAL */
 
-            const goalInput =
-                bookingForm
-                    .querySelector(
-                        'input[name="goal"]:checked'
-                    );
+            const goal =
+                form.querySelector(
+                    'input[name="goal"]:checked'
+                );
 
 
-            if (
-                summaryGoal
-            ) {
+            if (elements.goal) {
 
-                summaryGoal
-                    .textContent =
-                    goalInput
-                        ? goalInput.value
+                elements.goal.textContent =
+                    goal
+                        ? goal.value
                         : "—";
 
             }
 
 
-            /* DATE */
 
-            const dateInput =
-                bookingForm
-                    .querySelector(
-                        'input[name="preferredDate"]:checked'
-                    );
+            const date =
+                form.querySelector(
+                    'input[name="preferredDate"]:checked'
+                );
 
 
-            if (
-                summaryDate
-            ) {
+            if (elements.date) {
 
-                summaryDate
-                    .textContent =
-                    dateInput
-                        ? dateInput
-                            .dataset
-                            .displayDate
+                elements.date.textContent =
+                    date
+                        ? date.dataset.displayDate
                         : "—";
 
             }
 
 
-            /* TIME */
 
-            const timeInput =
-                bookingForm
-                    .querySelector(
-                        'input[name="preferredTime"]:checked'
-                    );
+            const time =
+                form.querySelector(
+                    'input[name="preferredTime"]:checked'
+                );
 
 
-            if (
-                summaryTime
-            ) {
+            if (elements.time) {
 
-                summaryTime
-                    .textContent =
-                    timeInput
-                        ? timeInput.value
+                elements.time.textContent =
+                    time
+                        ? time.value
                         : "—";
 
             }
 
 
-            /* STUDENT */
 
-            const nameInput =
-                bookingForm
-                    .querySelector(
-                        '[name="name"]'
-                    );
+            const name =
+                form.querySelector(
+                    '[name="name"]'
+                );
 
 
-            const emailInput =
-                bookingForm
-                    .querySelector(
-                        '[name="email"]'
-                    );
+            if (elements.student) {
 
-
-            if (
-                summaryStudent
-            ) {
-
-                summaryStudent
-                    .textContent =
-                    nameInput &&
-                    nameInput.value.trim()
-                        ? nameInput
-                            .value
-                            .trim()
+                elements.student.textContent =
+                    name &&
+                    name.value.trim()
+                        ? name.value.trim()
                         : "Your name";
 
             }
 
 
-            if (
-                summaryEmail
-            ) {
 
-                summaryEmail
-                    .textContent =
-                    emailInput &&
-                    emailInput.value.trim()
-                        ? emailInput
-                            .value
-                            .trim()
+            const email =
+                form.querySelector(
+                    '[name="email"]'
+                );
+
+
+            if (elements.email) {
+
+                elements.email.textContent =
+                    email &&
+                    email.value.trim()
+                        ? email.value.trim()
                         : "your@email.com";
 
             }
@@ -1276,31 +1431,356 @@ function setupBookingSummary() {
         };
 
 
-    bookingForm.addEventListener(
+    form.addEventListener(
         "change",
-        updateSummary
+        update
     );
 
 
-    bookingForm.addEventListener(
+    form.addEventListener(
         "input",
-        updateSummary
+        update
     );
 
 
-    updateSummary();
+    update();
 
 }
 
 
+
 /* =========================================
-   BOOKING FORM
+   GENERATE BOOKING REFERENCE
+========================================= */
+
+function generateBookingReference() {
+
+
+    const now =
+        new Date();
+
+
+    const year =
+        String(
+            now.getFullYear()
+        );
+
+
+    const month =
+        String(
+            now.getMonth() + 1
+        )
+            .padStart(
+                2,
+                "0"
+            );
+
+
+    const day =
+        String(
+            now.getDate()
+        )
+            .padStart(
+                2,
+                "0"
+            );
+
+
+    const characters =
+        "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+
+    const randomValues =
+        new Uint32Array(
+            6
+        );
+
+
+    crypto.getRandomValues(
+        randomValues
+    );
+
+
+    let randomPart =
+        "";
+
+
+    randomValues.forEach(
+
+        (value) => {
+
+
+            randomPart +=
+                characters[
+                    value %
+                    characters.length
+                ];
+
+        }
+
+    );
+
+
+    return (
+        `AM-${year}${month}${day}-${randomPart}`
+    );
+
+}
+
+
+
+/* =========================================
+   GET SUPABASE CONFIG
+========================================= */
+
+function getBookingConfig() {
+
+
+    const config =
+        window
+            .ALICE_BOOKING_CONFIG;
+
+
+    if (!config) {
+
+        throw new Error(
+            "Booking configuration is missing."
+        );
+
+    }
+
+
+    const supabaseUrl =
+        String(
+            config.supabaseUrl || ""
+        )
+            .trim()
+            .replace(
+                /\/+$/,
+                ""
+            );
+
+
+    const key =
+        String(
+            config.supabasePublishableKey || ""
+        )
+            .trim();
+
+
+    const tableName =
+        String(
+            config.tableName ||
+            "bookings"
+        )
+            .trim();
+
+
+    if (
+        !supabaseUrl ||
+        supabaseUrl.includes(
+            "YOUR_PROJECT_REF"
+        )
+    ) {
+
+        throw new Error(
+            "Supabase Project URL has not been configured."
+        );
+
+    }
+
+
+    if (
+        !key ||
+        key.includes(
+            "REPLACE_ME"
+        )
+    ) {
+
+        throw new Error(
+            "Supabase Publishable Key has not been configured."
+        );
+
+    }
+
+
+    if (
+        key.startsWith(
+            "sb_secret_"
+        )
+    ) {
+
+        throw new Error(
+            "A Supabase secret key must never be used in the browser."
+        );
+
+    }
+
+
+    return {
+
+        supabaseUrl,
+        key,
+        tableName
+
+    };
+
+}
+
+
+
+/* =========================================
+   INSERT BOOKING
+========================================= */
+
+async function insertBooking(
+    payload
+) {
+
+
+    const config =
+        getBookingConfig();
+
+
+    const endpoint =
+        `${config.supabaseUrl}/rest/v1/${encodeURIComponent(config.tableName)}`;
+
+
+    const response =
+        await fetch(
+
+            endpoint,
+
+            {
+
+                method:
+                    "POST",
+
+                headers: {
+
+                    "apikey":
+                        config.key,
+
+                    "Content-Type":
+                        "application/json",
+
+                    "Prefer":
+                        "return=minimal"
+
+                },
+
+                body:
+                    JSON.stringify(
+                        payload
+                    )
+
+            }
+
+        );
+
+
+    if (
+        !response.ok
+    ) {
+
+
+        let errorMessage =
+            "The booking could not be saved.";
+
+
+        try {
+
+
+            const errorBody =
+                await response.json();
+
+
+            if (
+                errorBody &&
+                errorBody.message
+            ) {
+
+                errorMessage =
+                    errorBody.message;
+
+            }
+
+
+        } catch {
+
+
+            /*
+                Keep generic error.
+            */
+
+        }
+
+
+        const error =
+            new Error(
+                errorMessage
+            );
+
+
+        error.status =
+            response.status;
+
+
+        throw error;
+
+    }
+
+
+    return true;
+
+}
+
+
+
+/* =========================================
+   SUBMIT BUTTON STATE
+========================================= */
+
+function setBookingLoading(
+    loading
+) {
+
+
+    const button =
+        document.getElementById(
+            "bookingSubmitButton"
+        );
+
+
+    if (!button) {
+
+        return;
+
+    }
+
+
+    button.disabled =
+        loading;
+
+
+    button.classList.toggle(
+        "loading",
+        loading
+    );
+
+}
+
+
+
+/* =========================================
+   BOOKING FORM SUBMIT
 ========================================= */
 
 const lessonBookingForm =
     document.getElementById(
         "lessonBookingForm"
     );
+
 
 const bookingFormStatus =
     document.getElementById(
@@ -1312,18 +1792,46 @@ if (
     lessonBookingForm
 ) {
 
+
     lessonBookingForm
         .addEventListener(
+
             "submit",
-            (event) => {
+
+            async (event) => {
+
 
                 event.preventDefault();
 
+
+
+                /* BOT HONEYPOT */
+
+                const honeypot =
+                    lessonBookingForm
+                        .querySelector(
+                            '[name="website"]'
+                        );
+
+
+                if (
+                    honeypot &&
+                    honeypot.value.trim()
+                ) {
+
+                    return;
+
+                }
+
+
+
+                /* HTML VALIDATION */
 
                 if (
                     !lessonBookingForm
                         .checkValidity()
                 ) {
+
 
                     lessonBookingForm
                         .reportValidity();
@@ -1333,9 +1841,15 @@ if (
                         bookingFormStatus
                     ) {
 
+
                         bookingFormStatus
                             .textContent =
-                            "Παρακαλώ συμπλήρωσε όλα τα υποχρεωτικά πεδία πριν στείλεις το αίτημα.";
+                            "Παρακαλώ συμπλήρωσε όλα τα υποχρεωτικά πεδία.";
+
+
+                        bookingFormStatus
+                            .className =
+                            "form-status error";
 
                     }
 
@@ -1345,178 +1859,598 @@ if (
                 }
 
 
-                const formData =
-                    new FormData(
-                        lessonBookingForm
-                    );
 
-
-                const language =
-                    formData.get(
-                        "language"
-                    ) || "-";
-
-
-                const packageKey =
-                    formData.get(
-                        "package"
-                    ) || "-";
-
-
-                const selectedPackage =
-                    packageDetails[
-                        packageKey
-                    ] || {
-                        name:
-                            packageKey,
-
-                        price:
-                            "-",
-
-                        duration:
-                            "-"
-                    };
-
-
-                const level =
-                    formData.get(
-                        "level"
-                    ) || "-";
-
-
-                const goal =
-                    formData.get(
-                        "goal"
-                    ) || "-";
-
-
-                const preferredDate =
-                    formData.get(
-                        "preferredDate"
-                    ) || "-";
-
-
-                const preferredDateInput =
-                    lessonBookingForm
-                        .querySelector(
-                            'input[name="preferredDate"]:checked'
-                        );
-
-
-                const preferredDateDisplay =
-                    preferredDateInput
-                        ? preferredDateInput
-                            .dataset
-                            .displayDate
-                        : preferredDate;
-
-
-                const preferredTime =
-                    formData.get(
-                        "preferredTime"
-                    ) || "-";
-
-
-                const name =
-                    formData.get(
-                        "name"
-                    ) || "-";
-
-
-                const email =
-                    formData.get(
-                        "email"
-                    ) || "-";
-
-
-                const phone =
-                    formData.get(
-                        "phone"
-                    ) || "-";
-
-
-                const contactPreference =
-                    formData.get(
-                        "contactPreference"
-                    ) || "-";
-
-
-                const message =
-                    formData.get(
-                        "message"
-                    ) || "-";
-
-
-                const subject =
-                    `Lesson Request - ${language} - ${selectedPackage.name} - ${name}`;
-
-
-                const body =
-`Hello Alice,
-
-I would like to request an online ${language} lesson.
-
-STUDENT DETAILS
-----------------------------
-Name: ${name}
-Email: ${email}
-Phone: ${phone}
-Preferred contact method: ${contactPreference}
-
-LESSON
-----------------------------
-Language: ${language}
-Plan: ${selectedPackage.name}
-Price: ${selectedPackage.price}
-Duration: ${selectedPackage.duration}
-
-Current level: ${level}
-Main goal: ${goal}
-
-PREFERRED SCHEDULE
-----------------------------
-Preferred date: ${preferredDateDisplay}
-Preferred time: ${preferredTime}
-
-Please note that the date and time are a preference and require confirmation.
-
-MESSAGE
-----------------------------
-${message}
-
-Sent from Alice Malouhi website.`;
-
-
-                const mailtoUrl =
-                    "mailto:malouhialice@gmail.com" +
-                    "?subject=" +
-                    encodeURIComponent(
-                        subject
-                    ) +
-                    "&body=" +
-                    encodeURIComponent(
-                        body
-                    );
+                setBookingLoading(
+                    true
+                );
 
 
                 if (
                     bookingFormStatus
                 ) {
 
+
                     bookingFormStatus
                         .textContent =
-                        "Το αίτημά σου είναι έτοιμο. Ανοίγω την εφαρμογή email...";
+                        "Καταχώρηση αιτήματος...";
+
+
+                    bookingFormStatus
+                        .className =
+                        "form-status";
 
                 }
 
 
-                window.location.href =
-                    mailtoUrl;
+
+                try {
+
+
+                    const formData =
+                        new FormData(
+                            lessonBookingForm
+                        );
+
+
+                    const language =
+                        formData.get(
+                            "language"
+                        );
+
+
+                    const packageKey =
+                        formData.get(
+                            "package"
+                        );
+
+
+                    const selectedPackage =
+                        packageDetails[
+                            packageKey
+                        ];
+
+
+                    if (
+                        !selectedPackage
+                    ) {
+
+                        throw new Error(
+                            "Invalid lesson package."
+                        );
+
+                    }
+
+
+
+                    const dateInput =
+                        lessonBookingForm
+                            .querySelector(
+                                'input[name="preferredDate"]:checked'
+                            );
+
+
+                    const preferredDate =
+                        formData.get(
+                            "preferredDate"
+                        );
+
+
+                    const preferredDateDisplay =
+                        dateInput
+                            ? dateInput.dataset.displayDate
+                            : preferredDate;
+
+
+
+                    const preferredTime =
+                        formData.get(
+                            "preferredTime"
+                        );
+
+
+                    const name =
+                        String(
+                            formData.get(
+                                "name"
+                            ) || ""
+                        )
+                            .trim();
+
+
+                    const email =
+                        String(
+                            formData.get(
+                                "email"
+                            ) || ""
+                        )
+                            .trim();
+
+
+                    const phoneRaw =
+                        String(
+                            formData.get(
+                                "phone"
+                            ) || ""
+                        )
+                            .trim();
+
+
+                    const messageRaw =
+                        String(
+                            formData.get(
+                                "message"
+                            ) || ""
+                        )
+                            .trim();
+
+
+                    const privacyAccepted =
+                        formData.get(
+                            "privacyAccepted"
+                        ) ===
+                        "on";
+
+
+                    if (
+                        !privacyAccepted
+                    ) {
+
+                        throw new Error(
+                            "Please accept the privacy notice."
+                        );
+
+                    }
+
+
+
+                    let bookingReference =
+                        generateBookingReference();
+
+
+                    const payload = {
+
+                        booking_reference:
+                            bookingReference,
+
+                        student_name:
+                            name,
+
+                        student_email:
+                            email,
+
+                        student_phone:
+                            phoneRaw || null,
+
+                        contact_preference:
+                            formData.get(
+                                "contactPreference"
+                            ),
+
+                        language:
+                            language,
+
+                        package_code:
+                            packageKey,
+
+                        package_name:
+                            selectedPackage.name,
+
+                        price_eur:
+                            selectedPackage.price,
+
+                        lesson_count:
+                            selectedPackage.lessonCount,
+
+                        lesson_duration_minutes:
+                            selectedPackage.lessonDurationMinutes,
+
+                        level:
+                            formData.get(
+                                "level"
+                            ),
+
+                        goal:
+                            formData.get(
+                                "goal"
+                            ),
+
+                        preferred_date:
+                            preferredDate,
+
+                        preferred_time:
+                            `${preferredTime}:00`,
+
+                        message:
+                            messageRaw || null,
+
+                        privacy_accepted:
+                            true,
+
+                        privacy_accepted_at:
+                            new Date()
+                                .toISOString(),
+
+                        status:
+                            "pending"
+
+                    };
+
+
+
+                    /*
+                        Extremely unlikely duplicate reference.
+
+                        If it happens, generate one more
+                        reference and retry once.
+                    */
+
+                    try {
+
+
+                        await insertBooking(
+                            payload
+                        );
+
+
+                    } catch (error) {
+
+
+                        if (
+                            error.status ===
+                            409
+                        ) {
+
+
+                            bookingReference =
+                                generateBookingReference();
+
+
+                            payload.booking_reference =
+                                bookingReference;
+
+
+                            await insertBooking(
+                                payload
+                            );
+
+
+                        } else {
+
+                            throw error;
+
+                        }
+
+                    }
+
+
+
+                    /* =================================
+                       DATA FOR CONFIRMATION PAGE
+
+                       sessionStorage exists only
+                       in this browser tab/session.
+                    ================================== */
+
+                    const confirmationData = {
+
+                        bookingReference:
+                            bookingReference,
+
+                        studentName:
+                            name,
+
+                        language:
+                            language,
+
+                        packageName:
+                            selectedPackage.name,
+
+                        price:
+                            selectedPackage.priceLabel,
+
+                        duration:
+                            selectedPackage.durationLabel,
+
+                        level:
+                            formData.get(
+                                "level"
+                            ),
+
+                        goal:
+                            formData.get(
+                                "goal"
+                            ),
+
+                        preferredDate:
+                            preferredDateDisplay,
+
+                        preferredTime:
+                            preferredTime,
+
+                        status:
+                            "pending"
+
+                    };
+
+
+                    sessionStorage
+                        .setItem(
+
+                            "aliceBookingConfirmation",
+
+                            JSON.stringify(
+                                confirmationData
+                            )
+
+                        );
+
+
+
+                    if (
+                        bookingFormStatus
+                    ) {
+
+
+                        bookingFormStatus
+                            .textContent =
+                            "Το αίτημα καταχωρήθηκε επιτυχώς.";
+
+
+                        bookingFormStatus
+                            .className =
+                            "form-status success";
+
+                    }
+
+
+
+                    document.body
+                        .classList
+                        .add(
+                            "page-leaving"
+                        );
+
+
+
+                    setTimeout(
+
+                        () => {
+
+
+                            window.location.href =
+                                "confirmation.html?ref=" +
+                                encodeURIComponent(
+                                    bookingReference
+                                );
+
+                        },
+
+                        450
+
+                    );
+
+
+                } catch (error) {
+
+
+                    console.error(
+                        "Booking submission failed:",
+                        error
+                    );
+
+
+                    if (
+                        bookingFormStatus
+                    ) {
+
+
+                        bookingFormStatus
+                            .textContent =
+                            "Δεν ήταν δυνατή η καταχώρηση του αιτήματος. Έλεγξε τη σύνδεση και τις ρυθμίσεις Supabase και δοκίμασε ξανά.";
+
+
+                        bookingFormStatus
+                            .className =
+                            "form-status error";
+
+                    }
+
+
+                    setBookingLoading(
+                        false
+                    );
+
+                }
 
             }
+
         );
 
 }
+
+
+
+/* =========================================
+   CONFIRMATION PAGE
+========================================= */
+
+function setupConfirmationPage() {
+
+
+    const referenceElement =
+        document.getElementById(
+            "confirmationReference"
+        );
+
+
+    if (
+        !referenceElement
+    ) {
+
+        return;
+
+    }
+
+
+    const params =
+        new URLSearchParams(
+            window.location.search
+        );
+
+
+    const referenceFromUrl =
+        params.get(
+            "ref"
+        );
+
+
+    let confirmationData =
+        null;
+
+
+    try {
+
+
+        const storedData =
+            sessionStorage
+                .getItem(
+                    "aliceBookingConfirmation"
+                );
+
+
+        if (
+            storedData
+        ) {
+
+            confirmationData =
+                JSON.parse(
+                    storedData
+                );
+
+        }
+
+
+    } catch (error) {
+
+
+        console.warn(
+            "Could not read confirmation data.",
+            error
+        );
+
+    }
+
+
+
+    const reference =
+        confirmationData
+            ?.bookingReference
+        ||
+        referenceFromUrl
+        ||
+        "—";
+
+
+    referenceElement
+        .textContent =
+        reference;
+
+
+
+    if (
+        !confirmationData
+    ) {
+
+        return;
+
+    }
+
+
+
+    const greeting =
+        document.getElementById(
+            "confirmationGreeting"
+        );
+
+
+    if (
+        greeting
+    ) {
+
+
+        greeting.textContent =
+            `Ευχαριστούμε, ${confirmationData.studentName}. Το lesson request καταχωρήθηκε επιτυχώς.`;
+
+    }
+
+
+
+    setText(
+        "confirmationLanguage",
+        confirmationData.language
+    );
+
+
+    setText(
+        "confirmationPlan",
+        confirmationData.packageName
+    );
+
+
+    setText(
+        "confirmationPrice",
+        confirmationData.price
+    );
+
+
+    setText(
+        "confirmationDuration",
+        confirmationData.duration
+    );
+
+
+    setText(
+        "confirmationDate",
+        confirmationData.preferredDate
+    );
+
+
+    setText(
+        "confirmationTime",
+        confirmationData.preferredTime
+    );
+
+}
+
+
+
+/* =========================================
+   SET TEXT HELPER
+========================================= */
+
+function setText(
+    id,
+    value
+) {
+
+
+    const element =
+        document.getElementById(
+            id
+        );
+
+
+    if (
+        element
+    ) {
+
+        element.textContent =
+            value || "—";
+
+    }
+
+}
+
 
 
 /* =========================================
@@ -1527,31 +2461,38 @@ function escapeHtml(
     value
 ) {
 
+
     return String(
         value
     )
+
         .replaceAll(
             "&",
             "&amp;"
         )
+
         .replaceAll(
             "<",
             "&lt;"
         )
+
         .replaceAll(
             ">",
             "&gt;"
         )
+
         .replaceAll(
             '"',
             "&quot;"
         )
+
         .replaceAll(
             "'",
             "&#039;"
         );
 
 }
+
 
 
 /* =========================================
