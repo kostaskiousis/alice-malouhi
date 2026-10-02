@@ -3,7 +3,11 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>Alice Malouhi</title>
 
@@ -15,7 +19,16 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+
+<body class="home-page">
+
+    <!-- PAGE TRANSITION -->
+    <div
+        class="page-transition"
+        id="pageTransition"
+        aria-hidden="true"
+    ></div>
+
 
     <!-- ========================================
          HEADER
@@ -27,7 +40,10 @@
 
             <div class="brand-area">
 
-                <a href="index.html" class="brand">
+                <a
+                    href="index.html"
+                    class="brand page-link"
+                >
 
                     <span class="brand-mark">
                         AM
@@ -39,7 +55,11 @@
 
                 </a>
 
-                <a href="about.html" class="chapter-header-link">
+
+                <a
+                    href="about.html"
+                    class="chapter-header-link page-link"
+                >
 
                     <span class="chapter-divider">
                         /
@@ -70,41 +90,69 @@
 
         <!-- FULLSCREEN MENU -->
 
-        <div class="menu-overlay" id="menuOverlay">
+        <div
+            class="menu-overlay"
+            id="menuOverlay"
+        >
+
+            <div class="menu-background-word">
+                ALICE
+            </div>
 
             <nav class="overlay-nav">
 
-                <a href="index.html">
+                <a
+                    href="index.html"
+                    class="page-link"
+                >
                     <span>00</span>
                     Home
                 </a>
 
-                <a href="about.html">
+                <a
+                    href="about.html"
+                    class="page-link"
+                >
                     <span>01</span>
                     About Alice
                 </a>
 
-                <a href="about.html#experience">
+                <a
+                    href="about.html#experience"
+                    class="page-link"
+                >
                     <span>02</span>
                     Experience
                 </a>
 
-                <a href="about.html#education">
+                <a
+                    href="about.html#education"
+                    class="page-link"
+                >
                     <span>03</span>
                     Education
                 </a>
 
-                <a href="about.html#training">
+                <a
+                    href="about.html#training"
+                    class="page-link"
+                >
                     <span>04</span>
                     Training
                 </a>
 
-                <a href="about.html#skills">
+                <a
+                    href="about.html#skills"
+                    class="page-link"
+                >
                     <span>05</span>
                     Skills
                 </a>
 
-                <a href="about.html#contact">
+                <a
+                    href="about.html#contact"
+                    class="page-link"
+                >
                     <span>06</span>
                     Contact
                 </a>
@@ -116,19 +164,19 @@
     </header>
 
 
+
     <!-- ========================================
          MAIN
     ========================================= -->
 
     <main>
 
-        <!-- ========================================
-             HOME HERO
-        ========================================= -->
-
         <section class="hero">
 
             <div class="hero-background"></div>
+
+            <div class="hero-noise"></div>
+
 
             <div class="container hero-container">
 
@@ -136,43 +184,59 @@
 
                 <div class="hero-content">
 
-                    <span class="hero-eyebrow">
+                    <span
+                        class="hero-eyebrow reveal"
+                    >
                         Interpreter · Cultural Mediator
                     </span>
 
 
-                    <h1>
+                    <h1 class="reveal reveal-delay-1">
                         Alice
+
                         <span>
                             Malouhi
                         </span>
                     </h1>
 
 
-                    <p class="hero-role">
+                    <p
+                        class="hero-role reveal reveal-delay-2"
+                    >
                         Διερμηνέας · Πολιτισμική Διαμεσολαβήτρια · Καθηγήτρια Γλωσσών
                     </p>
 
 
-                    <p class="hero-description">
+                    <p
+                        class="hero-description reveal reveal-delay-2"
+                    >
                         Γλώσσα, επικοινωνία και πολιτισμική κατανόηση
                         μέσα από μια πολυετή επαγγελματική διαδρομή
                         στην Ελλάδα και τη Συρία.
                     </p>
 
 
-                    <div class="hero-actions">
+                    <div
+                        class="hero-actions reveal reveal-delay-3"
+                    >
 
                         <a
                             href="about.html"
-                            class="button button-primary"
+                            class="button button-primary page-link"
                         >
-                            About Alice
+                            <span>
+                                About Alice
+                            </span>
+
+                            <span class="button-arrow">
+                                →
+                            </span>
                         </a>
+
 
                         <a
                             href="about.html#contact"
-                            class="button button-secondary"
+                            class="button button-secondary page-link"
                         >
                             Επικοινωνία
                         </a>
@@ -182,14 +246,21 @@
                 </div>
 
 
+
                 <!-- RIGHT -->
 
-                <div class="hero-visual">
+                <div
+                    class="hero-visual reveal reveal-delay-2"
+                >
 
                     <div class="visual-card">
 
+                        <div class="visual-glow"></div>
+
                         <div class="visual-circle circle-one"></div>
+
                         <div class="visual-circle circle-two"></div>
+
 
                         <div class="visual-content">
 
@@ -214,11 +285,12 @@
             </div>
 
 
-            <!-- NEXT -->
+
+            <!-- NEXT CHAPTER -->
 
             <a
                 href="about.html"
-                class="home-next"
+                class="home-next page-link reveal reveal-delay-3"
             >
 
                 <span>
