@@ -8,9 +8,6 @@ const menuToggle =
 const menuOverlay =
     document.getElementById("menuOverlay");
 
-const pageTransition =
-    document.getElementById("pageTransition");
-
 
 /* =========================================
    PAGE LOAD
@@ -29,6 +26,55 @@ window.addEventListener(
 
             }
         );
+
+
+        /*
+         * Αν έχουμε ανοίξει άλλη σελίδα
+         * κατευθείαν σε section,
+         * π.χ. courses.html#french,
+         * διορθώνουμε το scroll
+         * για το fixed header.
+         */
+
+        if (window.location.hash) {
+
+            const target =
+                document.querySelector(
+                    window.location.hash
+                );
+
+
+            if (target) {
+
+                setTimeout(
+                    () => {
+
+                        const headerOffset =
+                            100;
+
+
+                        const position =
+                            target
+                                .getBoundingClientRect()
+                                .top +
+                            window.scrollY -
+                            headerOffset;
+
+
+                        window.scrollTo(
+                            {
+                                top: position,
+                                behavior: "smooth"
+                            }
+                        );
+
+                    },
+                    450
+                );
+
+            }
+
+        }
 
     }
 );
@@ -226,7 +272,7 @@ if (
 
 
 /* =========================================
-   PAGE TRANSITIONS
+   CROSS PAGE TRANSITIONS
 ========================================= */
 
 const pageLinks =
@@ -252,7 +298,9 @@ pageLinks.forEach(
                     !href ||
                     href.startsWith("#")
                 ) {
+
                     return;
+
                 }
 
 
@@ -262,7 +310,18 @@ pageLinks.forEach(
                     event.shiftKey ||
                     event.altKey
                 ) {
+
                     return;
+
+                }
+
+
+                if (
+                    link.target === "_blank"
+                ) {
+
+                    return;
+
                 }
 
 
@@ -318,7 +377,9 @@ anchorLinks.forEach(
                     !targetId ||
                     targetId === "#"
                 ) {
+
                     return;
+
                 }
 
 
@@ -329,7 +390,9 @@ anchorLinks.forEach(
 
 
                 if (!target) {
+
                     return;
+
                 }
 
 
@@ -337,11 +400,12 @@ anchorLinks.forEach(
 
 
                 const headerOffset =
-                    90;
+                    100;
 
 
                 const targetPosition =
-                    target.getBoundingClientRect()
+                    target
+                        .getBoundingClientRect()
                         .top +
                     window.scrollY -
                     headerOffset;
@@ -365,7 +429,7 @@ anchorLinks.forEach(
 
 
 /* =========================================
-   ABOUT PAGE ACTIVE CHAPTER
+   ABOUT ACTIVE CHAPTER
 ========================================= */
 
 const trackedSections =
@@ -477,5 +541,5 @@ if (
 ========================================= */
 
 console.log(
-    "Alice Malouhi language academy loaded."
+    "Alice Malouhi website loaded successfully."
 );
