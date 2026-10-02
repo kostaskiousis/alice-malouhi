@@ -2,7 +2,6 @@
 <html lang="el">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta
@@ -18,18 +17,17 @@
     >
 
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 
 <body class="about-page">
 
 
-    <!-- =========================
+    <!-- ========================================
          HEADER
-    ========================== -->
+    ========================================= -->
 
-    <header class="site-header about-header">
+    <header class="site-header">
 
         <div class="container navbar">
 
@@ -72,65 +70,53 @@
                 aria-label="Άνοιγμα μενού"
                 aria-expanded="false"
             >
-
                 <span></span>
                 <span></span>
                 <span></span>
-
             </button>
 
         </div>
 
 
-        <div
-            class="menu-overlay"
-            id="menuOverlay"
-        >
+        <!-- FULLSCREEN MENU -->
+
+        <div class="menu-overlay" id="menuOverlay">
 
             <nav class="overlay-nav">
 
                 <a href="index.html">
-
-                    <span>01</span>
-
+                    <span>00</span>
                     Home
-
                 </a>
 
-
-                <a href="about.html">
-
-                    <span>02</span>
-
+                <a href="#about">
+                    <span>01</span>
                     About Alice
-
                 </a>
-
 
                 <a href="#experience">
-
-                    <span>03</span>
-
+                    <span>02</span>
                     Experience
-
                 </a>
-
 
                 <a href="#education">
-
-                    <span>04</span>
-
+                    <span>03</span>
                     Education
-
                 </a>
 
+                <a href="#training">
+                    <span>04</span>
+                    Training
+                </a>
+
+                <a href="#skills">
+                    <span>05</span>
+                    Skills
+                </a>
 
                 <a href="#contact">
-
-                    <span>05</span>
-
+                    <span>06</span>
                     Contact
-
                 </a>
 
             </nav>
@@ -144,14 +130,16 @@
     <main>
 
 
-        <!-- =========================
-             ABOUT INTRO
-        ========================== -->
+        <!-- ========================================
+             01 - ABOUT ALICE
+        ========================================= -->
 
-        <section class="about-page-hero">
+        <section
+            class="about-page-hero"
+            id="about"
+        >
 
             <div class="container">
-
 
                 <div class="page-chapter-label">
 
@@ -166,9 +154,7 @@
                 </div>
 
 
-
                 <div class="about-page-grid">
-
 
                     <div class="about-page-title">
 
@@ -183,11 +169,11 @@
                     </div>
 
 
-
                     <div class="about-page-intro">
 
                         <p>
                             Η επικοινωνία είναι
+
                             <span>
                                 κάτι περισσότερο από λέξεις.
                             </span>
@@ -198,13 +184,12 @@
                 </div>
 
 
-
                 <div class="about-separator"></div>
-
 
 
                 <div class="about-profile-grid">
 
+                    <!-- LEFT -->
 
                     <div class="profession-list">
 
@@ -223,6 +208,7 @@
                     </div>
 
 
+                    <!-- RIGHT -->
 
                     <div class="about-description">
 
@@ -235,24 +221,24 @@
                         <p>
                             Έχω εργαστεί ως πολιτισμική διαμεσολαβήτρια
                             και διερμηνέας Αραβικών–Ελληνικών,
-                            υποστηρίζοντας ανθρώπους σε διαδικασίες
-                            διεθνούς προστασίας και ασύλου.
+                            υποστηρίζοντας αιτούντες διεθνούς προστασίας
+                            και ασύλου.
                         </p>
 
 
                         <p>
-                            Η εμπειρία μου περιλαμβάνει επίσης
-                            συνοδεία σε δημόσιες υπηρεσίες
-                            και υπηρεσίες υγείας,
+                            Η εμπειρία μου περιλαμβάνει επίσης συνοδεία
+                            και υποστήριξη σε δημόσιες υπηρεσίες,
+                            νοσοκομεία και ιατρικά ραντεβού,
                             με στόχο τη διευκόλυνση της επικοινωνίας
-                            και της ένταξης.
+                            και της κοινωνικής ένταξης.
                         </p>
 
 
                         <p>
-                            Παράλληλα, έχω πολυετή εμπειρία
-                            στη διδασκαλία Αραβικής και Γαλλικής
-                            γλώσσας σε παιδιά και ενήλικες.
+                            Παράλληλα, διαθέτω πολυετή εμπειρία
+                            στη διδασκαλία Αραβικής και Γαλλικής γλώσσας
+                            σε παιδιά και ενήλικες.
                         </p>
 
                     </div>
@@ -260,7 +246,7 @@
                 </div>
 
 
-                <!-- FACTS -->
+                <!-- PROFILE FACTS -->
 
                 <div class="profile-facts">
 
@@ -318,19 +304,19 @@
 
 
 
-        <!-- =========================
-             EXPERIENCE
-        ========================== -->
+        <!-- ========================================
+             02 - EXPERIENCE
+        ========================================= -->
 
         <section
-            class="about-content-section"
+            class="experience-section"
             id="experience"
         >
 
             <div class="container">
 
 
-                <div class="page-chapter-label light-label">
+                <div class="page-chapter-label page-label-dark">
 
                     <span>
                         02
@@ -347,22 +333,27 @@
 
                     <h2>
                         Professional
+
                         <span>
                             journey.
                         </span>
                     </h2>
 
+
                     <p>
-                        Εμπειρία στη διερμηνεία,
-                        πολιτισμική διαμεσολάβηση,
-                        εκπαίδευση και διοικητική υποστήριξη.
+                        Μια επαγγελματική διαδρομή που συνδυάζει
+                        διερμηνεία, πολιτισμική διαμεσολάβηση,
+                        εκπαίδευση, μετάφραση και διοικητική εμπειρία.
                     </p>
 
                 </div>
 
 
+
                 <div class="experience-list">
 
+
+                    <!-- 01 -->
 
                     <article class="experience-row">
 
@@ -370,22 +361,27 @@
                             2016 — 2022
                         </div>
 
+
                         <div class="experience-info">
+
+                            <span class="experience-number">
+                                01
+                            </span>
 
                             <h3>
                                 Cultural Mediator &
                                 Arabic / Greek Interpreter
                             </h3>
 
-                            <span>
+                            <span class="experience-company">
                                 E.A.T.A. · Athens
                             </span>
 
                             <p>
-                                Διερμηνεία Αραβικής–Ελληνικής,
-                                πολιτισμική διαμεσολάβηση
-                                και υποστήριξη αιτούντων
-                                διεθνούς προστασίας και ασύλου.
+                                Διερμηνεία Αραβικής–Ελληνικής
+                                και πολιτισμική διαμεσολάβηση
+                                σε αιτούντες διεθνούς προστασίας
+                                και ασύλου.
                             </p>
 
                         </div>
@@ -393,6 +389,8 @@
                     </article>
 
 
+
+                    <!-- 02 -->
 
                     <article class="experience-row">
 
@@ -400,19 +398,25 @@
                             2014 — 2019
                         </div>
 
+
                         <div class="experience-info">
+
+                            <span class="experience-number">
+                                02
+                            </span>
 
                             <h3>
                                 Arabic Language Teacher
                             </h3>
 
-                            <span>
+                            <span class="experience-company">
                                 Eurognosi + Private Lessons · Athens
                             </span>
 
                             <p>
                                 Διδασκαλία Αραβικής γλώσσας
-                                σε ενήλικες και παιδιά.
+                                σε Έλληνες μαθητές,
+                                ενήλικες και παιδιά.
                             </p>
 
                         </div>
@@ -421,20 +425,27 @@
 
 
 
+                    <!-- 03 -->
+
                     <article class="experience-row">
 
                         <div class="experience-date">
                             1993 — 1998
                         </div>
 
+
                         <div class="experience-info">
+
+                            <span class="experience-number">
+                                03
+                            </span>
 
                             <h3>
                                 Executive Secretary
                             </h3>
 
-                            <span>
-                                UAE Embassy · Damascus
+                            <span class="experience-company">
+                                Embassy of the United Arab Emirates · Damascus
                             </span>
 
                             <p>
@@ -448,20 +459,62 @@
 
 
 
+                    <!-- 04 -->
+
                     <article class="experience-row">
 
                         <div class="experience-date">
                             1991 — 1999
                         </div>
 
+
                         <div class="experience-info">
+
+                            <span class="experience-number">
+                                04
+                            </span>
 
                             <h3>
                                 Reception Front Office Manager
                             </h3>
 
-                            <span>
+                            <span class="experience-company">
                                 Fardous Tower Hotel · Damascus
+                            </span>
+
+                            <p>
+                                Εμπειρία στη λειτουργία front office,
+                                στην εξυπηρέτηση επισκεπτών
+                                και στη διοικητική υποστήριξη.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- 05 -->
+
+                    <article class="experience-row">
+
+                        <div class="experience-date">
+                            1986 — 1990
+                        </div>
+
+
+                        <div class="experience-info">
+
+                            <span class="experience-number">
+                                05
+                            </span>
+
+                            <h3>
+                                Travel Agent
+                            </h3>
+
+                            <span class="experience-company">
+                                Al-Ghali Travel Agency · Damascus
                             </span>
 
                         </div>
@@ -470,25 +523,34 @@
 
 
 
+                    <!-- 06 -->
+
                     <article class="experience-row">
 
                         <div class="experience-date">
                             1985 — 1991
                         </div>
 
+
                         <div class="experience-info">
+
+                            <span class="experience-number">
+                                06
+                            </span>
 
                             <h3>
                                 French & Arabic Language Teacher
                             </h3>
 
-                            <span>
-                                Al-Shahid Primary School · Damascus
+                            <span class="experience-company">
+                                Al-Shahid Primary School of Damascus
+                                + Private Lessons
                             </span>
 
                             <p>
-                                Διδασκαλία Γαλλικών
-                                και Αραβικών σε μαθητές.
+                                Διδασκαλία Γαλλικής
+                                και Αραβικής γλώσσας
+                                σε μαθητές.
                             </p>
 
                         </div>
@@ -503,19 +565,19 @@
 
 
 
-        <!-- =========================
-             EDUCATION
-        ========================== -->
+        <!-- ========================================
+             03 - EDUCATION
+        ========================================= -->
 
         <section
-            class="education-page-section"
+            class="education-section"
             id="education"
         >
 
             <div class="container">
 
 
-                <div class="page-chapter-label">
+                <div class="page-chapter-label page-label-dark">
 
                     <span>
                         03
@@ -532,21 +594,28 @@
 
                     <h2>
                         Education
+
                         <span>
                             & knowledge.
                         </span>
                     </h2>
 
+                    <p>
+                        Ακαδημαϊκή βάση στη Γαλλική Γλώσσα,
+                        τη Φιλολογία και την Εκπαίδευση.
+                    </p>
+
                 </div>
 
 
+                <div class="education-grid">
 
-                <div class="education-page-grid">
 
+                    <!-- EDUCATION 1 -->
 
-                    <article class="edu-box">
+                    <article class="education-card">
 
-                        <span>
+                        <span class="education-year">
                             1984 — 1990
                         </span>
 
@@ -567,14 +636,17 @@
 
 
 
-                    <article class="edu-box">
+                    <!-- EDUCATION 2 -->
 
-                        <span>
+                    <article class="education-card">
+
+                        <span class="education-year">
                             1994 — 1996
                         </span>
 
                         <h3>
                             Education
+                            & Pedagogy
                         </h3>
 
                         <p>
@@ -589,27 +661,56 @@
 
 
 
-                    <article class="edu-box edu-dark">
+                    <!-- LANGUAGES -->
 
-                        <span>
+                    <article class="education-card education-dark">
+
+                        <span class="education-year">
                             LANGUAGES
                         </span>
 
-                        <div class="edu-language">
-                            Arabic
-                            <small>Native</small>
-                        </div>
 
-                        <div class="edu-language">
-                            Greek
-                        </div>
+                        <div class="language-stack">
 
-                        <div class="edu-language">
-                            French
-                        </div>
+                            <div class="language-item">
 
-                        <div class="edu-language">
-                            English
+                                <span>
+                                    Arabic
+                                </span>
+
+                                <small>
+                                    Native
+                                </small>
+
+                            </div>
+
+
+                            <div class="language-item">
+
+                                <span>
+                                    Greek
+                                </span>
+
+                            </div>
+
+
+                            <div class="language-item">
+
+                                <span>
+                                    French
+                                </span>
+
+                            </div>
+
+
+                            <div class="language-item">
+
+                                <span>
+                                    English
+                                </span>
+
+                            </div>
+
                         </div>
 
                     </article>
@@ -622,22 +723,516 @@
 
 
 
-        <!-- =========================
-             CONTACT
-        ========================== -->
+        <!-- ========================================
+             04 - TRAINING
+        ========================================= -->
 
         <section
-            class="about-contact"
+            class="training-section"
+            id="training"
+        >
+
+            <div class="container">
+
+
+                <div class="page-chapter-label page-label-dark">
+
+                    <span>
+                        04
+                    </span>
+
+                    <span>
+                        TRAINING & CERTIFICATIONS
+                    </span>
+
+                </div>
+
+
+                <div class="section-title-grid">
+
+                    <h2>
+                        Continuous
+
+                        <span>
+                            learning.
+                        </span>
+                    </h2>
+
+
+                    <p>
+                        Συνεχής κατάρτιση σε πολιτισμική διαμεσολάβηση,
+                        προστασία, υγεία, ένταξη μεταναστών
+                        και υποστήριξη ευάλωτων ομάδων.
+                    </p>
+
+                </div>
+
+
+                <div class="training-grid">
+
+
+                    <!-- TRAINING 1 -->
+
+                    <article class="training-card">
+
+                        <div class="training-top">
+
+                            <span class="training-year">
+                                2023
+                            </span>
+
+                            <span class="training-number">
+                                01
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Make Room for Empowerment
+                        </h3>
+
+
+                        <p class="training-subtitle">
+                            Anti-Trafficking, Gender & Protection
+                            in the Context of Safe Spaces
+                        </p>
+
+
+                        <div class="training-bottom">
+
+                            <span>
+                                International Rescue Committee
+                            </span>
+
+                            <small>
+                                SAFE HUT Capacity Building
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- TRAINING 2 -->
+
+                    <article class="training-card">
+
+                        <div class="training-top">
+
+                            <span class="training-year">
+                                2023
+                            </span>
+
+                            <span class="training-number">
+                                02
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Σεξουαλική Κακοποίηση Παιδιών
+                        </h3>
+
+
+                        <p class="training-subtitle">
+                            «Περιγράφοντας το Απερίγραπτο»
+                        </p>
+
+
+                        <div class="training-bottom">
+
+                            <span>
+                                ΚΜΟΠ
+                            </span>
+
+                            <small>
+                                STOP — Stop Child Abuse Through
+                                Effective Training and Augmented Reality
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- TRAINING 3 -->
+
+                    <article class="training-card training-featured">
+
+                        <div class="training-top">
+
+                            <span class="training-year">
+                                2017 — 2018
+                            </span>
+
+                            <span class="training-number">
+                                03
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Cultural Mediation
+                            & Interpretation
+                        </h3>
+
+
+                        <p class="training-subtitle">
+                            Greek Public Health System,
+                            Health Terminology,
+                            Infectious Diseases
+                            & Detection of Protection Alarms
+                        </p>
+
+
+                        <div class="training-bottom">
+
+                            <span>
+                                ACCREF · European Union
+                            </span>
+
+                            <small>
+                                21 Hours
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- TRAINING 4 -->
+
+                    <article class="training-card">
+
+                        <div class="training-top">
+
+                            <span class="training-year">
+                                2018
+                            </span>
+
+                            <span class="training-number">
+                                04
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Reception & Integration
+                            of Migrants and Refugees
+                        </h3>
+
+
+                        <p class="training-subtitle">
+                            Training Session for
+                            Local Authority Officials
+                        </p>
+
+
+                        <div class="training-bottom">
+
+                            <span>
+                                Council of Europe
+                            </span>
+
+                            <small>
+                                Athens
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- TRAINING 5 -->
+
+                    <article class="training-card">
+
+                        <div class="training-top">
+
+                            <span class="training-year">
+                                2016
+                            </span>
+
+                            <span class="training-number">
+                                05
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            REHEALTH
+                        </h3>
+
+
+                        <p class="training-subtitle">
+                            Training Course
+                            for Health Mediators
+                        </p>
+
+
+                        <div class="training-bottom">
+
+                            <span>
+                                International Organization for Migration
+                            </span>
+
+                            <small>
+                                IOM · European Union
+                            </small>
+
+                        </div>
+
+                    </article>
+
+
+
+                    <!-- TRAINING 6 -->
+
+                    <article class="training-card">
+
+                        <div class="training-top">
+
+                            <span class="training-year">
+                                2016 — 2017
+                            </span>
+
+                            <span class="training-number">
+                                06
+                            </span>
+
+                        </div>
+
+
+                        <h3>
+                            Boys on the Move
+                        </h3>
+
+
+                        <p class="training-subtitle">
+                            Life Skills Programme
+                            for Unaccompanied Male Adolescents
+                        </p>
+
+
+                        <div class="training-bottom">
+
+                            <span>
+                                United Nations Population Fund
+                            </span>
+
+                            <small>
+                                10 Sessions
+                            </small>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             05 - SKILLS
+        ========================================= -->
+
+        <section
+            class="skills-section"
+            id="skills"
+        >
+
+            <div class="container">
+
+
+                <div class="page-chapter-label">
+
+                    <span>
+                        05
+                    </span>
+
+                    <span>
+                        SKILLS
+                    </span>
+
+                </div>
+
+
+                <div class="skills-layout">
+
+
+                    <!-- LEFT -->
+
+                    <div class="skills-title">
+
+                        <h2>
+                            Human
+
+                            <span>
+                                skills.
+                            </span>
+                        </h2>
+
+
+                        <p>
+                            Επαγγελματική εμπειρία που βασίζεται
+                            όχι μόνο στη γλώσσα,
+                            αλλά και στην κατανόηση,
+                            την υπομονή,
+                            την επικοινωνία και την οργάνωση.
+                        </p>
+
+                    </div>
+
+
+                    <!-- RIGHT -->
+
+                    <div class="skills-list">
+
+
+                        <div class="skill-row">
+
+                            <span>
+                                01
+                            </span>
+
+                            <strong>
+                                Empathy
+                            </strong>
+
+                        </div>
+
+
+                        <div class="skill-row">
+
+                            <span>
+                                02
+                            </span>
+
+                            <strong>
+                                Communication
+                            </strong>
+
+                        </div>
+
+
+                        <div class="skill-row">
+
+                            <span>
+                                03
+                            </span>
+
+                            <strong>
+                                Negotiation
+                            </strong>
+
+                        </div>
+
+
+                        <div class="skill-row">
+
+                            <span>
+                                04
+                            </span>
+
+                            <strong>
+                                Organisation
+                            </strong>
+
+                        </div>
+
+
+                        <div class="skill-row">
+
+                            <span>
+                                05
+                            </span>
+
+                            <strong>
+                                Professionalism
+                            </strong>
+
+                        </div>
+
+
+                        <div class="skill-row">
+
+                            <span>
+                                06
+                            </span>
+
+                            <strong>
+                                Patience
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DIGITAL -->
+
+                <div class="digital-skills">
+
+                    <span>
+                        DIGITAL KNOWLEDGE
+                    </span>
+
+
+                    <div>
+
+                        <strong>
+                            Microsoft Word
+                        </strong>
+
+                        <strong>
+                            Microsoft Excel
+                        </strong>
+
+                        <strong>
+                            Microsoft PowerPoint
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ========================================
+             06 - CONTACT
+        ========================================= -->
+
+        <section
+            class="contact-section"
             id="contact"
         >
 
             <div class="container">
 
 
-                <div class="page-chapter-label light-label">
+                <div class="page-chapter-label">
 
                     <span>
-                        04
+                        06
                     </span>
 
                     <span>
@@ -647,18 +1242,24 @@
                 </div>
 
 
-                <div class="contact-big-grid">
+                <div class="contact-grid">
 
 
-                    <h2>
-                        Let's
-                        <span>
-                            connect.
-                        </span>
-                    </h2>
+                    <div class="contact-title">
+
+                        <h2>
+                            Let's
+
+                            <span>
+                                connect.
+                            </span>
+                        </h2>
+
+                    </div>
 
 
                     <div class="contact-links">
+
 
                         <a href="mailto:malouhialice@gmail.com">
 
@@ -710,6 +1311,10 @@
 
 
 
+    <!-- ========================================
+         FOOTER
+    ========================================= -->
+
     <footer class="footer about-footer">
 
         <div class="container footer-inner">
@@ -730,4 +1335,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>
