@@ -2,6 +2,7 @@
 <html lang="el">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -9,18 +10,34 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Courses | Alice Malouhi</title>
+    <title>
+        French & Arabic Courses | Alice Malouhi
+    </title>
 
     <meta
         name="description"
-        content="Online μαθήματα Γαλλικών και Αραβικών με την Alice Malouhi."
+        content="Online μαθήματα Γαλλικών και Αραβικών με την Alice Malouhi. Δες το περιεχόμενο των μαθημάτων και επίλεξε τη γλώσσα που θέλεις να μάθεις."
     >
 
-    <link rel="stylesheet" href="style.css">
+    <meta
+        name="robots"
+        content="index, follow"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
 </head>
 
 
 <body class="courses-page">
+
+
+    <!-- ==================================================
+         PAGE TRANSITION
+    =================================================== -->
 
     <div
         class="page-transition"
@@ -29,29 +46,55 @@
     ></div>
 
 
+
+    <!-- ==================================================
+         HEADER
+    =================================================== -->
+
     <header class="site-header">
 
         <div class="container navbar">
+
+
+            <!-- BRAND -->
 
             <div class="brand-area">
 
                 <a
                     href="index.html"
                     class="brand page-link"
+                    aria-label="Alice Malouhi Home"
                 >
-                    <span class="brand-mark">AM</span>
-                    <span class="brand-text">Alice Malouhi</span>
+
+                    <span class="brand-mark">
+                        AM
+                    </span>
+
+                    <span class="brand-text">
+                        Alice Malouhi
+                    </span>
+
                 </a>
 
+
+
+                <!-- DESKTOP NAVIGATION -->
 
                 <div class="desktop-chapters">
 
                     <a
                         href="courses.html"
-                        class="chapter-header-link active"
+                        class="chapter-header-link active page-link"
                     >
-                        <span class="chapter-divider">/</span>
-                        <span>Courses</span>
+
+                        <span class="chapter-divider">
+                            /
+                        </span>
+
+                        <span>
+                            Courses
+                        </span>
+
                     </a>
 
 
@@ -59,8 +102,15 @@
                         href="pricing.html"
                         class="chapter-header-link page-link"
                     >
-                        <span class="chapter-divider">/</span>
-                        <span>Pricing</span>
+
+                        <span class="chapter-divider">
+                            /
+                        </span>
+
+                        <span>
+                            Pricing
+                        </span>
+
                     </a>
 
 
@@ -68,8 +118,15 @@
                         href="about.html"
                         class="chapter-header-link page-link"
                     >
-                        <span class="chapter-divider">/</span>
-                        <span>About Alice</span>
+
+                        <span class="chapter-divider">
+                            /
+                        </span>
+
+                        <span>
+                            About Alice
+                        </span>
+
                     </a>
 
                 </div>
@@ -77,14 +134,22 @@
             </div>
 
 
+
+            <!-- ACTIONS -->
+
             <div class="header-actions">
 
                 <a
                     href="booking.html"
                     class="header-book-button page-link"
                 >
+
                     Book a Lesson
-                    <span>→</span>
+
+                    <span>
+                        →
+                    </span>
+
                 </a>
 
 
@@ -94,15 +159,22 @@
                     aria-label="Άνοιγμα μενού"
                     aria-expanded="false"
                 >
+
                     <span></span>
                     <span></span>
                     <span></span>
+
                 </button>
 
             </div>
 
         </div>
 
+
+
+        <!-- ==================================================
+             FULLSCREEN MENU
+        =================================================== -->
 
         <div
             class="menu-overlay"
@@ -114,32 +186,66 @@
             </div>
 
 
-            <nav class="overlay-nav">
+            <nav
+                class="overlay-nav"
+                aria-label="Main navigation"
+            >
 
                 <a
                     href="index.html"
                     class="page-link"
                 >
-                    <span>00</span>
+
+                    <span>
+                        00
+                    </span>
+
                     Home
+
                 </a>
 
 
-                <a href="#courses-intro">
-                    <span>01</span>
+                <a href="#courses-top">
+
+                    <span>
+                        01
+                    </span>
+
                     Courses
+
                 </a>
 
 
                 <a href="#french">
-                    <span>02</span>
+
+                    <span>
+                        02
+                    </span>
+
                     French
+
                 </a>
 
 
                 <a href="#arabic">
-                    <span>03</span>
+
+                    <span>
+                        03
+                    </span>
+
                     Arabic
+
+                </a>
+
+
+                <a href="#approach">
+
+                    <span>
+                        04
+                    </span>
+
+                    Approach
+
                 </a>
 
 
@@ -147,8 +253,13 @@
                     href="pricing.html"
                     class="page-link"
                 >
-                    <span>04</span>
+
+                    <span>
+                        05
+                    </span>
+
                     Pricing
+
                 </a>
 
 
@@ -156,8 +267,13 @@
                     href="booking.html"
                     class="page-link"
                 >
-                    <span>05</span>
+
+                    <span>
+                        06
+                    </span>
+
                     Book a Lesson
+
                 </a>
 
 
@@ -165,8 +281,13 @@
                     href="about.html"
                     class="page-link"
                 >
-                    <span>06</span>
+
+                    <span>
+                        07
+                    </span>
+
                     About Alice
+
                 </a>
 
             </nav>
@@ -179,28 +300,44 @@
 
     <main>
 
-        <!-- HERO -->
+
+        <!-- ==================================================
+             COURSES HERO
+        =================================================== -->
 
         <section
             class="courses-page-hero"
-            id="courses-intro"
+            id="courses-top"
         >
 
             <div class="container">
 
+
                 <div class="course-page-label reveal">
-                    <span>01</span>
-                    <span>ONLINE COURSES</span>
+
+                    <span>
+                        01
+                    </span>
+
+                    <span>
+                        ONLINE LANGUAGE LESSONS
+                    </span>
+
                 </div>
 
 
+
                 <div class="courses-page-heading">
+
+
+                    <!-- LEFT -->
 
                     <div>
 
                         <span class="courses-script reveal">
                             Learn
                         </span>
+
 
                         <h1 class="reveal reveal-delay-1">
                             Your way.
@@ -209,27 +346,48 @@
                     </div>
 
 
+
+                    <!-- RIGHT -->
+
                     <div class="courses-page-copy reveal reveal-delay-2">
 
                         <p>
-                            Δύο γλώσσες.
-                            Δύο διαφορετικές κουλτούρες.
+
+                            French or Arabic.
+
+                            <br>
+
+                            Start with the language
+                            that speaks to you.
+
                         </p>
 
+
                         <p>
-                            Τα online μαθήματα σχεδιάζονται
-                            γύρω από τον μαθητή,
-                            τις ανάγκες του
-                            και τον λόγο για τον οποίο
-                            θέλει να μάθει τη γλώσσα.
+
+                            Δύο διαφορετικές γλώσσες,
+                            δύο διαφορετικοί πολιτισμοί
+                            και μία κοινή βάση:
+                            ουσιαστική επικοινωνία
+                            και κατανόηση της γλώσσας.
+
                         </p>
 
                     </div>
 
+
                 </div>
 
 
+
+                <!-- ==================================================
+                     COURSE CHOICE
+                =================================================== -->
+
                 <div class="course-choice-grid">
+
+
+                    <!-- FRENCH -->
 
                     <a
                         href="#french"
@@ -240,10 +398,19 @@
                             01
                         </span>
 
+
                         <div>
-                            <small>FRENCH</small>
-                            <strong>Français</strong>
+
+                            <small>
+                                FRANÇAIS
+                            </small>
+
+                            <strong>
+                                French
+                            </strong>
+
                         </div>
+
 
                         <span class="choice-arrow">
                             ↓
@@ -251,6 +418,9 @@
 
                     </a>
 
+
+
+                    <!-- ARABIC -->
 
                     <a
                         href="#arabic"
@@ -261,10 +431,19 @@
                             02
                         </span>
 
+
                         <div>
-                            <small>ARABIC</small>
-                            <strong>العربية</strong>
+
+                            <small>
+                                العربية
+                            </small>
+
+                            <strong>
+                                Arabic
+                            </strong>
+
                         </div>
+
 
                         <span class="choice-arrow">
                             ↓
@@ -272,7 +451,9 @@
 
                     </a>
 
+
                 </div>
+
 
             </div>
 
@@ -280,7 +461,9 @@
 
 
 
-        <!-- FRENCH -->
+        <!-- ==================================================
+             FRENCH
+        =================================================== -->
 
         <section
             class="lesson-section french-lesson-section"
@@ -289,117 +472,208 @@
 
             <div class="container">
 
+
+                <!-- HEADING -->
+
                 <div class="lesson-heading">
+
 
                     <div>
 
                         <span class="lesson-index reveal">
-                            02 / FRENCH
+                            01 / FRENCH
                         </span>
+
 
                         <span class="lesson-script reveal">
-                            Learn
+                            Bonjour
                         </span>
 
-                        <h2 class="reveal">
+
+                        <h2 class="reveal reveal-delay-1">
                             French.
                         </h2>
 
                     </div>
 
 
-                    <div class="lesson-introduction reveal">
+
+                    <div class="lesson-introduction reveal reveal-delay-2">
 
                         <p>
-                            Μαθήματα Γαλλικών με στόχο
-                            ο μαθητής να μπορεί να κατανοεί,
-                            να χρησιμοποιεί
-                            και να αισθάνεται πιο άνετα
-                            με τη γλώσσα.
+
+                            Μαθήματα Γαλλικών
+                            με έμφαση στην επικοινωνία,
+                            στην κατανόηση
+                            και στην ουσιαστική χρήση
+                            της γλώσσας.
+
                         </p>
 
                     </div>
 
+
                 </div>
 
 
+
+                <!-- CONTENT -->
+
                 <div class="lesson-content-grid">
+
+
+                    <!-- LEFT -->
 
                     <div class="lesson-main-copy reveal">
 
                         <span class="mini-label">
-                            THE APPROACH
+                            THE LANGUAGE
                         </span>
 
+
                         <h3>
-                            Από τη θεωρία
-                            στην πραγματική επικοινωνία.
+
+                            Learn to communicate
+                            with confidence.
+
                         </h3>
 
+
                         <p>
-                            Το μάθημα προσαρμόζεται
-                            στις ανάγκες και στον στόχο
-                            του κάθε μαθητή,
-                            συνδυάζοντας γλωσσική κατανόηση
-                            και πρακτική χρήση.
+
+                            Το μάθημα μπορεί να δουλέψει
+                            πάνω στην κατανόηση,
+                            στην προφορική επικοινωνία,
+                            στο λεξιλόγιο
+                            και στη δομή της γλώσσας.
+
+                        </p>
+
+
+                        <p>
+
+                            Στόχος είναι ο μαθητής
+                            να αποκτά σταδιακά
+                            μεγαλύτερη άνεση
+                            στην κατανόηση
+                            και χρήση των Γαλλικών.
+
                         </p>
 
                     </div>
 
 
-                    <div class="lesson-features">
 
-                        <div class="lesson-feature reveal">
-                            <span>01</span>
-                            <strong>Conversation</strong>
+                    <!-- RIGHT -->
+
+                    <div class="lesson-features reveal reveal-delay-1">
+
+
+                        <article class="lesson-feature">
+
+                            <span>
+                                01
+                            </span>
+
+                            <strong>
+                                Conversation
+                            </strong>
+
                             <p>
-                                Εξάσκηση στη χρήση της γλώσσας
-                                μέσα από πραγματική επικοινωνία.
+
+                                Εξάσκηση στην προφορική
+                                επικοινωνία και στη φυσική
+                                χρήση της γλώσσας.
+
                             </p>
-                        </div>
+
+                        </article>
 
 
-                        <div class="lesson-feature reveal">
-                            <span>02</span>
-                            <strong>Vocabulary</strong>
+
+                        <article class="lesson-feature">
+
+                            <span>
+                                02
+                            </span>
+
+                            <strong>
+                                Vocabulary
+                            </strong>
+
                             <p>
+
                                 Ανάπτυξη λεξιλογίου
-                                μέσα από πρακτικά παραδείγματα.
+                                μέσα από λέξεις,
+                                εκφράσεις και πραγματικές
+                                επικοινωνιακές ανάγκες.
+
                             </p>
-                        </div>
+
+                        </article>
 
 
-                        <div class="lesson-feature reveal">
-                            <span>03</span>
-                            <strong>Grammar</strong>
+
+                        <article class="lesson-feature">
+
+                            <span>
+                                03
+                            </span>
+
+                            <strong>
+                                Grammar
+                            </strong>
+
                             <p>
-                                Κατανόηση της δομής
-                                της γαλλικής γλώσσας.
+
+                                Κατανόηση βασικών
+                                γραμματικών δομών
+                                και εφαρμογή τους
+                                μέσα στη γλώσσα.
+
                             </p>
-                        </div>
+
+                        </article>
 
 
-                        <div class="lesson-feature reveal">
-                            <span>04</span>
-                            <strong>Comprehension</strong>
+
+                        <article class="lesson-feature">
+
+                            <span>
+                                04
+                            </span>
+
+                            <strong>
+                                Comprehension
+                            </strong>
+
                             <p>
-                                Κατανόηση γραπτού
-                                και προφορικού λόγου.
+
+                                Εξάσκηση στην κατανόηση
+                                γραπτού και προφορικού λόγου.
+
                             </p>
-                        </div>
+
+                        </article>
+
 
                     </div>
+
 
                 </div>
 
 
+
+                <!-- ACTIONS -->
+
                 <div class="lesson-actions-row reveal">
+
 
                     <a
                         href="pricing.html"
                         class="lesson-secondary-link page-link"
                     >
-                        View Pricing
+                        View lesson plans
                     </a>
 
 
@@ -407,11 +681,18 @@
                         href="booking.html?language=french"
                         class="lesson-primary-link page-link"
                     >
+
                         Book French Lesson
-                        <span>→</span>
+
+                        <span>
+                            →
+                        </span>
+
                     </a>
 
+
                 </div>
+
 
             </div>
 
@@ -419,7 +700,9 @@
 
 
 
-        <!-- ARABIC -->
+        <!-- ==================================================
+             ARABIC
+        =================================================== -->
 
         <section
             class="lesson-section arabic-lesson-section"
@@ -428,121 +711,214 @@
 
             <div class="container">
 
+
+                <!-- HEADING -->
+
                 <div class="lesson-heading">
+
 
                     <div>
 
                         <span class="lesson-index lesson-index-light reveal">
-                            03 / ARABIC
+                            02 / ARABIC
                         </span>
+
 
                         <span class="lesson-script lesson-script-light reveal">
-                            Learn
+                            Marhaban
                         </span>
 
-                        <h2 class="reveal">
+
+                        <h2 class="reveal reveal-delay-1">
                             Arabic.
                         </h2>
 
-                        <div class="lesson-arabic reveal">
+
+                        <div class="lesson-arabic reveal reveal-delay-2">
                             العربية
                         </div>
 
                     </div>
 
 
-                    <div class="lesson-introduction lesson-introduction-light reveal">
+
+                    <div class="lesson-introduction lesson-introduction-light reveal reveal-delay-2">
 
                         <p>
+
                             Μαθήματα Αραβικών
-                            με άμεση επαφή με τη γλώσσα
-                            και τον πολιτισμό της,
-                            από καθηγήτρια
-                            με μητρική γλώσσα τα Αραβικά.
+                            με έμφαση στην επικοινωνία,
+                            στο λεξιλόγιο,
+                            στην ανάγνωση
+                            και στην πολιτισμική
+                            κατανόηση.
+
                         </p>
 
                     </div>
 
+
                 </div>
 
 
+
+                <!-- CONTENT -->
+
                 <div class="lesson-content-grid">
+
+
+                    <!-- LEFT -->
 
                     <div class="lesson-main-copy dark-copy reveal">
 
                         <span class="mini-label">
-                            THE APPROACH
+                            THE LANGUAGE
                         </span>
 
+
                         <h3>
-                            Μάθε τη γλώσσα
-                            μαζί με τον πολιτισμό της.
+
+                            Discover the language
+                            and the culture behind it.
+
                         </h3>
 
+
                         <p>
-                            Η γνώση της γλώσσας συνδέεται
-                            με την πραγματική χρήση,
-                            την επικοινωνία
-                            και την κατανόηση
-                            του πολιτισμικού πλαισίου.
+
+                            Η Αραβική γλώσσα
+                            συνδέεται στενά
+                            με τον πολιτισμό,
+                            την καθημερινή επικοινωνία
+                            και τον τρόπο έκφρασης.
+
+                        </p>
+
+
+                        <p>
+
+                            Το μάθημα συνδυάζει
+                            γλωσσική κατανόηση,
+                            επικοινωνία
+                            και σταδιακή εξοικείωση
+                            με την αραβική γραφή.
+
                         </p>
 
                     </div>
 
 
-                    <div class="lesson-features dark-features">
 
-                        <div class="lesson-feature reveal">
-                            <span>01</span>
-                            <strong>Communication</strong>
+                    <!-- RIGHT -->
+
+                    <div class="lesson-features dark-features reveal reveal-delay-1">
+
+
+                        <article class="lesson-feature">
+
+                            <span>
+                                01
+                            </span>
+
+                            <strong>
+                                Communication
+                            </strong>
+
                             <p>
-                                Πρακτική χρήση
-                                της αραβικής γλώσσας.
+
+                                Εξάσκηση σε χρήσιμες
+                                λέξεις, φράσεις
+                                και καθημερινή επικοινωνία.
+
                             </p>
-                        </div>
+
+                        </article>
 
 
-                        <div class="lesson-feature reveal">
-                            <span>02</span>
-                            <strong>Vocabulary</strong>
+
+                        <article class="lesson-feature">
+
+                            <span>
+                                02
+                            </span>
+
+                            <strong>
+                                Vocabulary
+                            </strong>
+
                             <p>
+
                                 Σταδιακή ανάπτυξη
-                                χρήσιμου λεξιλογίου.
+                                λεξιλογίου
+                                και καλύτερη κατανόηση
+                                της γλώσσας.
+
                             </p>
-                        </div>
+
+                        </article>
 
 
-                        <div class="lesson-feature reveal">
-                            <span>03</span>
-                            <strong>Reading</strong>
+
+                        <article class="lesson-feature">
+
+                            <span>
+                                03
+                            </span>
+
+                            <strong>
+                                Reading
+                            </strong>
+
                             <p>
+
                                 Εξοικείωση
-                                με την αραβική γραφή.
+                                με την αραβική γραφή
+                                και την ανάγνωση.
+
                             </p>
-                        </div>
+
+                        </article>
 
 
-                        <div class="lesson-feature reveal">
-                            <span>04</span>
-                            <strong>Culture</strong>
+
+                        <article class="lesson-feature">
+
+                            <span>
+                                04
+                            </span>
+
+                            <strong>
+                                Culture
+                            </strong>
+
                             <p>
+
                                 Κατανόηση της γλώσσας
-                                μέσα από τον πολιτισμό.
+                                μέσα από στοιχεία
+                                πολιτισμού και επικοινωνίας.
+
                             </p>
-                        </div>
+
+                        </article>
+
 
                     </div>
+
 
                 </div>
 
 
+
+                <!-- ACTIONS -->
+
                 <div class="lesson-actions-row dark-lesson-actions reveal">
+
 
                     <a
                         href="pricing.html"
                         class="lesson-secondary-link page-link"
                     >
-                        View Pricing
+                        View lesson plans
                     </a>
 
 
@@ -550,11 +926,18 @@
                         href="booking.html?language=arabic"
                         class="lesson-primary-link lesson-primary-light page-link"
                     >
+
                         Book Arabic Lesson
-                        <span>→</span>
+
+                        <span>
+                            →
+                        </span>
+
                     </a>
 
+
                 </div>
+
 
             </div>
 
@@ -562,82 +945,327 @@
 
 
 
-        <!-- METHOD -->
+        <!-- ==================================================
+             APPROACH
+        =================================================== -->
 
-        <section class="method-section">
+        <section
+            class="method-section"
+            id="approach"
+        >
 
             <div class="container">
 
-                <div class="course-page-label dark-course-label reveal">
-                    <span>04</span>
-                    <span>THE APPROACH</span>
+
+                <div class="home-section-label dark-course-label reveal">
+
+                    <span>
+                        03
+                    </span>
+
+                    <span>
+                        APPROACH
+                    </span>
+
                 </div>
+
 
 
                 <div class="method-heading">
 
+
                     <h2 class="reveal">
 
-                        Learning
+                        More than
 
                         <span>
-                            around you.
+                            memorisation.
+                        </span>
+
+                    </h2>
+
+
+
+                    <p class="reveal reveal-delay-1">
+
+                        Η γλώσσα δεν είναι μόνο
+                        κανόνες και λεξιλόγιο.
+
+                        Είναι επικοινωνία,
+                        τρόπος έκφρασης
+                        και σύνδεση
+                        με έναν διαφορετικό πολιτισμό.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="method-grid">
+
+
+                    <article class="method-card reveal">
+
+                        <span>
+                            01
+                        </span>
+
+                        <h3>
+                            Communication
+                        </h3>
+
+                        <p>
+
+                            Έμφαση στη χρήση
+                            της γλώσσας
+                            ως πραγματικό εργαλείο
+                            επικοινωνίας.
+
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="method-card reveal reveal-delay-1">
+
+                        <span>
+                            02
+                        </span>
+
+                        <h3>
+                            Understanding
+                        </h3>
+
+                        <p>
+
+                            Κατανόηση του τρόπου
+                            με τον οποίο λειτουργεί
+                            η γλώσσα
+                            και όχι απλή αποστήθιση.
+
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="method-card reveal reveal-delay-2">
+
+                        <span>
+                            03
+                        </span>
+
+                        <h3>
+                            Culture
+                        </h3>
+
+                        <p>
+
+                            Σύνδεση της γλώσσας
+                            με τον πολιτισμό
+                            και το πλαίσιο
+                            μέσα στο οποίο χρησιμοποιείται.
+
+                        </p>
+
+                    </article>
+
+
+
+                    <article class="method-card reveal reveal-delay-3">
+
+                        <span>
+                            04
+                        </span>
+
+                        <h3>
+                            Online
+                        </h3>
+
+                        <p>
+
+                            Τα μαθήματα
+                            πραγματοποιούνται online,
+                            ώστε η πρόσβαση
+                            να είναι εύκολη
+                            ανεξάρτητα από τοποθεσία.
+
+                        </p>
+
+                    </article>
+
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ==================================================
+             PRICING BRIDGE
+        =================================================== -->
+
+        <section class="pricing-preview-section">
+
+            <div class="container">
+
+
+                <div class="home-section-label reveal">
+
+                    <span>
+                        04
+                    </span>
+
+                    <span>
+                        LESSON PLANS
+                    </span>
+
+                </div>
+
+
+
+                <div class="home-section-heading">
+
+                    <h2 class="reveal">
+
+                        Choose your
+
+                        <span>
+                            next step.
                         </span>
 
                     </h2>
 
 
                     <p class="reveal reveal-delay-1">
-                        Κάθε μαθητής έχει διαφορετικό στόχο,
-                        διαφορετικό ρυθμό
-                        και διαφορετικό τρόπο μάθησης.
+
+                        Μπορείς να ξεκινήσεις
+                        με Intro Session
+                        ή να επιλέξεις
+                        ένα μεγαλύτερο
+                        πακέτο μαθημάτων.
+
                     </p>
 
                 </div>
 
 
-                <div class="method-grid">
 
-                    <article class="method-card reveal">
-                        <span>01</span>
-                        <h3>Personal</h3>
+                <div class="pricing-preview-grid">
+
+
+                    <article class="pricing-mini-card reveal">
+
+                        <span class="pricing-mini-name">
+                            Intro
+                        </span>
+
+                        <strong class="pricing-mini-price">
+                            10€
+                        </strong>
+
                         <p>
-                            Η προσέγγιση προσαρμόζεται
-                            στον μαθητή.
+                            30 minutes
                         </p>
+
                     </article>
 
 
-                    <article class="method-card reveal reveal-delay-1">
-                        <span>02</span>
-                        <h3>Practical</h3>
+
+                    <article class="pricing-mini-card reveal reveal-delay-1">
+
+                        <span class="pricing-mini-name">
+                            Single
+                        </span>
+
+                        <strong class="pricing-mini-price">
+                            20€
+                        </strong>
+
                         <p>
-                            Έμφαση στη χρήση της γλώσσας
-                            και όχι μόνο στη θεωρία.
+                            1 × 60 minutes
                         </p>
+
                     </article>
 
 
-                    <article class="method-card reveal reveal-delay-2">
-                        <span>03</span>
-                        <h3>Cultural</h3>
+
+                    <article class="pricing-mini-card pricing-mini-popular reveal reveal-delay-2">
+
+                        <span class="pricing-mini-badge">
+                            MOST POPULAR
+                        </span>
+
+                        <span class="pricing-mini-name">
+                            Progress
+                        </span>
+
+                        <strong class="pricing-mini-price">
+                            76€
+                        </strong>
+
                         <p>
-                            Η γλώσσα παρουσιάζεται
-                            μαζί με το πολιτισμικό της πλαίσιο.
+                            4 × 60 minutes
                         </p>
+
                     </article>
 
 
-                    <article class="method-card reveal reveal-delay-3">
-                        <span>04</span>
-                        <h3>Online</h3>
+
+                    <article class="pricing-mini-card reveal reveal-delay-3">
+
+                        <span class="pricing-mini-name">
+                            Commit
+                        </span>
+
+                        <strong class="pricing-mini-price">
+                            144€
+                        </strong>
+
                         <p>
-                            Τα μαθήματα πραγματοποιούνται
-                            διαδικτυακά.
+                            8 × 60 minutes
                         </p>
+
                     </article>
+
 
                 </div>
+
+
+
+                <div class="pricing-preview-footer reveal">
+
+                    <p>
+
+                        Αν μετά το Intro Session
+                        επιλέξεις Progress ή Commit,
+                        τα 10€ του Intro
+                        αφαιρούνται από το πακέτο.
+
+                    </p>
+
+
+                    <a
+                        href="pricing.html"
+                        class="book-primary-link page-link"
+                    >
+
+                        Explore Pricing
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+                </div>
+
 
             </div>
 
@@ -645,77 +1273,146 @@
 
 
 
-        <!-- CTA -->
+        <!-- ==================================================
+             FINAL CTA
+        =================================================== -->
 
         <section class="course-contact-section">
 
-            <div class="container">
-
-                <div class="course-page-label reveal">
-                    <span>05</span>
-                    <span>NEXT STEP</span>
-                </div>
+            <div class="container course-contact-grid">
 
 
-                <div class="course-contact-grid">
+                <!-- LEFT -->
 
-                    <div>
+                <div>
 
-                        <span class="courses-script reveal">
-                            Continue
+                    <h2 class="reveal">
+
+                        Ready to
+
+                        <span>
+                            start?
                         </span>
 
-                        <h2 class="reveal">
-
-                            Choose your
-
-                            <span>
-                                plan.
-                            </span>
-
-                        </h2>
-
-                        <p class="reveal reveal-delay-1">
-                            Δες τις διαθέσιμες επιλογές
-                            και επίλεξε το πακέτο
-                            που ταιριάζει καλύτερα στον στόχο σου.
-                        </p>
-
-                    </div>
+                    </h2>
 
 
-                    <div class="course-contact-actions reveal reveal-delay-1">
+                    <p class="reveal reveal-delay-1">
 
-                        <a
-                            href="pricing.html"
-                            class="page-link"
-                        >
-                            <small>PRICING</small>
-                            <strong>View All Plans</strong>
-                            <span>→</span>
-                        </a>
+                        Επίλεξε τη γλώσσα,
+                        το πρόγραμμα
+                        και την προτιμώμενη
+                        ημερομηνία και ώρα.
 
-
-                        <a
-                            href="booking.html"
-                            class="page-link"
-                        >
-                            <small>READY?</small>
-                            <strong>Book a Lesson</strong>
-                            <span>→</span>
-                        </a>
-
-                    </div>
+                    </p>
 
                 </div>
+
+
+
+                <!-- RIGHT -->
+
+                <div class="course-contact-actions reveal">
+
+
+                    <a
+                        href="booking.html?language=french"
+                        class="page-link"
+                    >
+
+                        <small>
+                            FRENCH
+                        </small>
+
+                        <strong>
+                            Book a French Lesson
+                        </strong>
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <a
+                        href="booking.html?language=arabic"
+                        class="page-link"
+                    >
+
+                        <small>
+                            ARABIC
+                        </small>
+
+                        <strong>
+                            Book an Arabic Lesson
+                        </strong>
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <a
+                        href="pricing.html"
+                        class="page-link"
+                    >
+
+                        <small>
+                            PRICING
+                        </small>
+
+                        <strong>
+                            Compare Lesson Plans
+                        </strong>
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+
+                    <a
+                        href="about.html"
+                        class="page-link"
+                    >
+
+                        <small>
+                            TEACHER
+                        </small>
+
+                        <strong>
+                            Meet Alice
+                        </strong>
+
+                        <span>
+                            →
+                        </span>
+
+                    </a>
+
+
+                </div>
+
 
             </div>
 
         </section>
+
 
     </main>
 
 
+
+    <!-- ==================================================
+         FOOTER
+    =================================================== -->
 
     <footer class="footer">
 
@@ -724,6 +1421,7 @@
             <span>
                 © 2026 Alice Malouhi
             </span>
+
 
             <a
                 href="index.html"
@@ -737,7 +1435,13 @@
     </footer>
 
 
+
+    <!-- ==================================================
+         JAVASCRIPT
+    =================================================== -->
+
     <script src="script.js"></script>
+
 
 </body>
 
