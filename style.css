@@ -2,7 +2,11 @@
    ALICE MALOUHI
    GLOBAL DESIGN SYSTEM
    NAVY / IVORY / GOLD
+   TYPOGRAPHY:
+   CORMORANT GARAMOND + MANROPE
 ====================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap");
 
 
 /* ======================================================
@@ -21,6 +25,7 @@ html {
 
 body {
     font-family:
+        "Manrope",
         Arial,
         Helvetica,
         sans-serif;
@@ -67,8 +72,6 @@ section {
 
 :root {
 
-    /* MAIN BRAND */
-
     --cream: #f7f4ee;
     --cream-soft: #f1ece4;
     --cream-dark: #e9e2d8;
@@ -97,6 +100,18 @@ section {
         );
 
     --container: 1240px;
+
+    --font-ui:
+        "Manrope",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    --font-editorial:
+        "Cormorant Garamond",
+        Georgia,
+        "Times New Roman",
+        serif;
 }
 
 
@@ -270,7 +285,7 @@ body.menu-open
 
     align-items: center;
 
-    gap: 26px;
+    gap: 30px;
 }
 
 .brand {
@@ -282,7 +297,7 @@ body.menu-open
 
     align-items: center;
 
-    gap: 14px;
+    gap: 15px;
 
     flex-shrink: 0;
 }
@@ -346,15 +361,25 @@ body.menu-open
         );
 }
 
+
+/* ======================================================
+   BRAND NAME
+====================================================== */
+
 .brand-text {
     color:
         var(--dark);
 
-    font-size: 20px;
+    font-family:
+        var(--font-editorial);
 
-    font-weight: 700;
+    font-size: 25px;
 
-    letter-spacing: -0.6px;
+    font-weight: 600;
+
+    line-height: 1;
+
+    letter-spacing: -0.5px;
 
     transition:
         color 0.25s ease;
@@ -416,7 +441,7 @@ body.menu-open
 
     align-items: center;
 
-    gap: 22px;
+    gap: 23px;
 
     transition:
         opacity 0.2s ease;
@@ -434,13 +459,16 @@ body.menu-open
     color:
         var(--brown-dark);
 
-    font-size: 11px;
+    font-family:
+        var(--font-ui);
 
-    font-weight: 700;
+    font-size: 10px;
+
+    font-weight: 600;
 
     text-transform: uppercase;
 
-    letter-spacing: 1.7px;
+    letter-spacing: 2.3px;
 
     transition:
         transform 0.25s ease,
@@ -461,12 +489,17 @@ body.menu-open
             17,
             24,
             39,
-            0.20
+            0.19
         );
 
-    font-size: 21px;
+    font-family:
+        var(--font-editorial);
 
-    font-weight: 300;
+    font-size: 26px;
+
+    font-weight: 400;
+
+    line-height: 1;
 }
 
 .chapter-header-link.active::after {
@@ -474,10 +507,10 @@ body.menu-open
 
     position: absolute;
 
-    left: 34px;
+    left: 37px;
     right: 0;
 
-    bottom: -9px;
+    bottom: -10px;
 
     height: 1px;
 
@@ -509,7 +542,7 @@ body.menu-open
 
     padding:
         0
-        20px;
+        21px;
 
     display: inline-flex;
 
@@ -527,9 +560,14 @@ body.menu-open
     color:
         var(--white);
 
-    font-size: 11px;
+    font-family:
+        var(--font-ui);
 
-    font-weight: 700;
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 0.1px;
 
     transition:
         background 0.25s ease,
@@ -688,9 +726,7 @@ span:nth-child(3) {
     z-index: 0;
 
     font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+        var(--font-editorial);
 
     font-size:
         clamp(
@@ -731,10 +767,7 @@ span:nth-child(3) {
 
     flex-direction: column;
 
-    margin:
-        auto;
-
-    padding: 0;
+    margin: auto;
 }
 
 .overlay-nav a {
@@ -761,18 +794,18 @@ span:nth-child(3) {
         var(--white);
 
     font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+        var(--font-editorial);
 
     font-size:
         clamp(
-            29px,
+            31px,
             4.8vw,
-            62px
+            65px
         );
 
-    line-height: 1.05;
+    font-weight: 500;
+
+    line-height: 1.02;
 
     transition:
         padding-left 0.2s ease,
@@ -801,11 +834,9 @@ span:nth-child(3) {
     min-width: 28px;
 
     font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
+        var(--font-ui);
 
-    font-size: 10px;
+    font-size: 9px;
 
     color:
         var(--brown);
@@ -835,9 +866,12 @@ span:nth-child(3) {
 
     border-radius: 100px;
 
-    font-size: 14px;
+    font-family:
+        var(--font-ui);
 
-    font-weight: 700;
+    font-size: 13px;
+
+    font-weight: 600;
 
     transition:
         transform 0.2s ease,
@@ -992,9 +1026,12 @@ span:nth-child(3) {
     color:
         var(--brown-dark);
 
-    font-size: 11px;
+    font-family:
+        var(--font-ui);
 
-    font-weight: 700;
+    font-size: 10px;
+
+    font-weight: 600;
 
     text-transform: uppercase;
 
@@ -1016,6 +1053,9 @@ span:nth-child(3) {
 
     color:
         var(--dark);
+
+    font-family:
+        var(--font-ui);
 
     font-size:
         clamp(
@@ -1046,9 +1086,9 @@ span:nth-child(3) {
     color:
         var(--muted);
 
-    font-size: 17px;
+    font-size: 16px;
 
-    line-height: 1.8;
+    line-height: 1.85;
 }
 
 .hero-actions {
@@ -1132,9 +1172,12 @@ span:nth-child(3) {
     color:
         var(--brown-dark);
 
+    font-family:
+        var(--font-ui);
+
     font-size: 8px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     letter-spacing: 2.6px;
 
@@ -1249,9 +1292,12 @@ span:nth-child(3) {
 
     margin-bottom: auto;
 
+    font-family:
+        var(--font-ui);
+
     font-size: 9px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     letter-spacing: 2px;
 }
@@ -1278,14 +1324,17 @@ span:nth-child(3) {
 .editorial-card-language > span {
     display: block;
 
-    margin-bottom: 4px;
+    margin-bottom: 5px;
 
     color:
         var(--muted);
 
-    font-size: 9px;
+    font-family:
+        var(--font-ui);
 
-    font-weight: 700;
+    font-size: 8px;
+
+    font-weight: 600;
 
     text-transform: uppercase;
 
@@ -1307,15 +1356,13 @@ span:nth-child(3) {
     display: block;
 
     font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+        var(--font-editorial);
 
-    font-size: 43px;
+    font-size: 47px;
 
-    line-height: 1;
+    line-height: 0.95;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .editorial-french-card
@@ -1349,9 +1396,12 @@ span:nth-child(3) {
         1px solid
         var(--border);
 
-    font-size: 10px;
+    font-family:
+        var(--font-ui);
 
-    font-weight: 700;
+    font-size: 9px;
+
+    font-weight: 600;
 }
 
 .editorial-arabic-card
@@ -1426,7 +1476,10 @@ span:nth-child(3) {
         1px solid
         var(--border);
 
-    font-size: 10px;
+    font-family:
+        var(--font-ui);
+
+    font-size: 9px;
 
     text-transform: uppercase;
 
@@ -1437,7 +1490,9 @@ span:nth-child(3) {
     color:
         var(--brown-dark);
 
-    font-size: 13px;
+    font-size: 12px;
+
+    font-weight: 600;
 }
 
 .home-next-arrow {
@@ -1470,9 +1525,12 @@ span:nth-child(3) {
     color:
         var(--muted);
 
-    font-size: 10px;
+    font-family:
+        var(--font-ui);
 
-    font-weight: 700;
+    font-size: 9px;
+
+    font-weight: 600;
 
     letter-spacing: 2.5px;
 }
@@ -1501,18 +1559,21 @@ span:first-child {
     color:
         var(--dark);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            50px,
+            55px,
             7vw,
-            92px
+            98px
         );
 
-    line-height: 0.94;
+    line-height: 0.88;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -5px;
+    letter-spacing: -3px;
 }
 
 .home-section-heading
@@ -1529,9 +1590,9 @@ h2 span {
     color:
         var(--muted);
 
-    font-size: 15px;
+    font-size: 14px;
 
-    line-height: 1.8;
+    line-height: 1.85;
 }
 
 
@@ -1630,9 +1691,12 @@ h2 span {
     color:
         var(--dark);
 
-    font-size: 10px;
+    font-family:
+        var(--font-ui);
 
-    font-weight: 700;
+    font-size: 9px;
+
+    font-weight: 600;
 }
 
 .arabic-course
@@ -1653,7 +1717,10 @@ h2 span {
     color:
         var(--muted);
 
-    font-size: 9px;
+    font-family:
+        var(--font-ui);
+
+    font-size: 8px;
 
     letter-spacing: 2px;
 }
@@ -1675,11 +1742,9 @@ h2 span {
 
 .course-language > span {
     font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+        var(--font-editorial);
 
-    font-size: 25px;
+    font-size: 28px;
 
     font-style: italic;
 
@@ -1694,18 +1759,21 @@ h2 span {
 }
 
 .course-language h3 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            60px,
+            67px,
             7vw,
-            92px
+            98px
         );
 
-    line-height: 0.9;
+    line-height: 0.84;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -5px;
+    letter-spacing: -3px;
 }
 
 .arabic-script {
@@ -1715,10 +1783,9 @@ h2 span {
         var(--brown-light);
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 30px;
+    font-size: 32px;
 }
 
 .course-description {
@@ -1729,9 +1796,9 @@ h2 span {
     color:
         var(--muted);
 
-    font-size: 14px;
+    font-size: 13px;
 
-    line-height: 1.8;
+    line-height: 1.85;
 }
 
 .arabic-course
@@ -1766,7 +1833,9 @@ h2 span {
 
     border-radius: 100px;
 
-    font-size: 9px;
+    font-size: 8px;
+
+    font-weight: 500;
 }
 
 .arabic-course
@@ -1797,9 +1866,9 @@ h2 span {
         1px solid
         var(--border);
 
-    font-size: 12px;
+    font-size: 11px;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .arabic-course
@@ -1853,22 +1922,29 @@ h2 span {
     color:
         var(--brown);
 
-    font-size: 9px;
+    font-size: 8px;
+
+    font-weight: 600;
 
     letter-spacing: 3px;
 }
 
 .statement-grid p {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            38px,
-            5.3vw,
-            72px
+            44px,
+            5.6vw,
+            79px
         );
 
-    line-height: 1.06;
+    font-weight: 500;
 
-    letter-spacing: -3px;
+    line-height: 0.99;
+
+    letter-spacing: -2px;
 }
 
 .statement-grid p span {
@@ -1929,16 +2005,19 @@ h2 span {
     color:
         var(--brown-dark);
 
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .step-card h3 {
     color:
         var(--dark);
 
-    font-size: 30px;
+    font-family:
+        var(--font-editorial);
 
-    line-height: 1;
+    font-size: 34px;
+
+    line-height: 0.95;
 
     font-weight: 500;
 }
@@ -1949,9 +2028,9 @@ h2 span {
     color:
         var(--muted);
 
-    font-size: 13px;
+    font-size: 12px;
 
-    line-height: 1.75;
+    line-height: 1.8;
 }
 
 
@@ -2006,9 +2085,9 @@ h2 span {
     color:
         var(--brown-dark);
 
-    font-size: 10px;
+    font-size: 9px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     letter-spacing: 2px;
 }
@@ -2018,12 +2097,11 @@ h2 span {
         var(--dark);
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 55px;
+    font-size: 61px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .pricing-mini-card p {
@@ -2032,7 +2110,7 @@ h2 span {
     color:
         var(--muted);
 
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .pricing-mini-popular {
@@ -2081,9 +2159,11 @@ h2 span {
     color:
         var(--dark);
 
-    font-size: 8px;
+    font-size: 7px;
 
     font-weight: 700;
+
+    letter-spacing: 0.7px;
 }
 
 .pricing-preview-footer {
@@ -2102,9 +2182,9 @@ h2 span {
     color:
         var(--muted);
 
-    font-size: 13px;
+    font-size: 12px;
 
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
 .book-primary-link {
@@ -2132,9 +2212,9 @@ h2 span {
     color:
         var(--white);
 
-    font-size: 13px;
+    font-size: 12px;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 
@@ -2183,9 +2263,7 @@ h2 span {
     display: block;
 
     font-family:
-        Georgia,
-        "Times New Roman",
-        serif;
+        var(--font-editorial);
 
     font-style: italic;
 }
@@ -2193,9 +2271,9 @@ h2 span {
 .teacher-script {
     font-size:
         clamp(
-            42px,
+            46px,
             5vw,
-            70px
+            74px
         );
 
     color:
@@ -2208,18 +2286,21 @@ h2 span {
 }
 
 .teacher-title h2 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            90px,
+            100px,
             12vw,
-            160px
+            170px
         );
 
-    line-height: 0.78;
+    line-height: 0.72;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -8px;
+    letter-spacing: -5px;
 
     color:
         var(--brown-light);
@@ -2236,14 +2317,21 @@ h2 span {
             0.58
         );
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 .teacher-lead {
     color:
         var(--white) !important;
 
-    font-size: 25px;
+    font-family:
+        var(--font-editorial);
+
+    font-size: 30px !important;
+
+    line-height: 1.1 !important;
 }
 
 .teacher-facts {
@@ -2282,12 +2370,11 @@ h2 span {
         var(--brown-light);
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 25px;
+    font-size: 30px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .teacher-fact span {
@@ -2299,7 +2386,7 @@ h2 span {
             0.42
         );
 
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .teacher-link {
@@ -2330,6 +2417,10 @@ h2 span {
             255,
             0.13
         );
+
+    font-size: 12px;
+
+    font-weight: 600;
 }
 
 
@@ -2364,18 +2455,21 @@ h2 span {
     color:
         var(--dark);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            60px,
+            68px,
             9vw,
-            118px
+            125px
         );
 
-    line-height: 0.86;
+    line-height: 0.8;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -6px;
+    letter-spacing: -4px;
 }
 
 .home-contact-title h2 span,
@@ -2392,7 +2486,9 @@ h2 span {
     color:
         var(--muted);
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 .home-contact-links,
@@ -2427,9 +2523,21 @@ h2 span {
     color:
         var(--muted);
 
-    font-size: 9px;
+    font-size: 8px;
+
+    font-weight: 600;
 
     letter-spacing: 2px;
+}
+
+.home-contact-links strong,
+.contact-links strong {
+    font-family:
+        var(--font-editorial);
+
+    font-size: 21px;
+
+    font-weight: 500;
 }
 
 .home-contact-links a > span,
@@ -2498,7 +2606,9 @@ h2 span {
             0.46
         );
 
-    font-size: 10px;
+    font-size: 9px;
+
+    font-weight: 600;
 
     letter-spacing: 2.5px;
 }
@@ -2525,9 +2635,9 @@ h2 span {
 .courses-script {
     font-size:
         clamp(
-            42px,
+            46px,
             5vw,
-            72px
+            78px
         );
 
     color:
@@ -2540,18 +2650,21 @@ h2 span {
 }
 
 .courses-page-heading h1 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            82px,
+            92px,
             11vw,
-            160px
+            170px
         );
 
-    line-height: 0.8;
+    line-height: 0.73;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -8px;
+    letter-spacing: -5px;
 
     color:
         var(--brown-light);
@@ -2563,12 +2676,17 @@ h2 span {
     color:
         var(--white);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            27px,
+            30px,
             3vw,
-            40px
+            44px
         );
+
+    line-height: 1.05;
 }
 
 .courses-page-copy p:last-child {
@@ -2580,7 +2698,9 @@ h2 span {
             0.54
         );
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 .course-choice-grid {
@@ -2631,7 +2751,7 @@ h2 span {
     color:
         var(--brown);
 
-    font-size: 9px;
+    font-size: 8px;
 }
 
 .course-choice small {
@@ -2647,22 +2767,21 @@ h2 span {
             0.38
         );
 
-    font-size: 9px;
+    font-size: 8px;
 }
 
 .course-choice strong {
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
     font-size:
         clamp(
-            30px,
+            34px,
             4vw,
-            50px
+            55px
         );
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .choice-arrow {
@@ -2718,7 +2837,7 @@ h2 span {
     color:
         var(--brown-dark);
 
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .lesson-index-light {
@@ -2730,10 +2849,9 @@ h2 span {
     display: block;
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 38px;
+    font-size: 42px;
 
     font-style: italic;
 
@@ -2747,18 +2865,21 @@ h2 span {
 }
 
 .lesson-heading h2 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            72px,
+            82px,
             10vw,
-            140px
+            150px
         );
 
-    line-height: 0.82;
+    line-height: 0.75;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -7px;
+    letter-spacing: -4px;
 }
 
 .lesson-arabic {
@@ -2768,19 +2889,18 @@ h2 span {
         var(--brown-light);
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 50px;
+    font-size: 54px;
 }
 
 .lesson-introduction p {
     color:
         var(--muted);
 
-    font-size: 19px;
+    font-size: 17px;
 
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
 .lesson-introduction-light p {
@@ -2828,23 +2948,28 @@ h2 span {
     color:
         var(--brown);
 
-    font-size: 9px;
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
 }
 
 .lesson-main-copy h3 {
     color:
         var(--dark);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            34px,
+            40px,
             4vw,
-            55px
+            62px
         );
 
-    line-height: 1;
+    line-height: 0.94;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .dark-copy h3 {
@@ -2858,7 +2983,9 @@ h2 span {
     color:
         var(--muted);
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 .dark-copy p {
@@ -2902,26 +3029,25 @@ h2 span {
     color:
         var(--brown-dark);
 
-    font-size: 9px;
+    font-size: 8px;
 }
 
 .lesson-feature strong {
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 22px;
+    font-size: 26px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .lesson-feature p {
     color:
         var(--muted);
 
-    font-size: 12px;
+    font-size: 11px;
 
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .dark-features {
@@ -2994,9 +3120,9 @@ h2 span {
     color:
         var(--muted);
 
-    font-size: 12px;
+    font-size: 11px;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .dark-lesson-actions
@@ -3030,6 +3156,10 @@ h2 span {
 
     color:
         var(--white);
+
+    font-size: 12px;
+
+    font-weight: 600;
 }
 
 .lesson-primary-light {
@@ -3070,18 +3200,21 @@ h2 span {
     color:
         var(--dark);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            50px,
+            57px,
             7vw,
-            90px
+            97px
         );
 
-    line-height: 0.94;
+    line-height: 0.87;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -5px;
+    letter-spacing: -3px;
 }
 
 .method-heading h2 span {
@@ -3095,7 +3228,9 @@ h2 span {
     color:
         var(--muted);
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 .method-grid {
@@ -3131,6 +3266,8 @@ h2 span {
 
     color:
         var(--brown-dark);
+
+    font-size: 9px;
 }
 
 .method-card h3 {
@@ -3138,12 +3275,11 @@ h2 span {
         var(--dark);
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 28px;
+    font-size: 32px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .method-card p {
@@ -3152,9 +3288,9 @@ h2 span {
     color:
         var(--muted);
 
-    font-size: 12px;
+    font-size: 11px;
 
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
 
@@ -3175,18 +3311,21 @@ h2 span {
 }
 
 .course-contact-grid h2 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            58px,
+            68px,
             8vw,
-            110px
+            120px
         );
 
-    line-height: 0.86;
+    line-height: 0.8;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -6px;
+    letter-spacing: -4px;
 }
 
 .course-contact-grid h2 span {
@@ -3209,7 +3348,9 @@ h2 span {
             0.60
         );
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 .course-contact-actions {
@@ -3250,9 +3391,18 @@ h2 span {
     color:
         var(--brown);
 
-    font-size: 8px;
+    font-size: 7px;
 
     letter-spacing: 2px;
+}
+
+.course-contact-actions strong {
+    font-family:
+        var(--font-editorial);
+
+    font-size: 21px;
+
+    font-weight: 500;
 }
 
 .course-contact-actions a > span {
@@ -3301,9 +3451,9 @@ h2 span {
 .pricing-script {
     font-size:
         clamp(
-            42px,
+            46px,
             5vw,
-            72px
+            77px
         );
 
     color:
@@ -3316,18 +3466,21 @@ h2 span {
 }
 
 .pricing-page-hero h1 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            75px,
+            85px,
             9.5vw,
-            140px
+            150px
         );
 
-    line-height: 0.82;
+    line-height: 0.75;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -7px;
+    letter-spacing: -4px;
 }
 
 .pricing-page-hero h1 span {
@@ -3346,19 +3499,26 @@ h2 span {
             0.55
         );
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 .pricing-hero-lead {
     color:
         var(--white) !important;
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            25px,
+            29px,
             3vw,
-            38px
+            42px
         ) !important;
+
+    line-height: 1.05 !important;
 }
 
 
@@ -3389,6 +3549,12 @@ h2 span {
     border-bottom:
         1px solid
         var(--border);
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
 }
 
 .pricing-grid {
@@ -3442,15 +3608,21 @@ h2 span {
     color:
         var(--dark);
 
-    font-size: 8px;
+    font-size: 7px;
 
     font-weight: 700;
+
+    letter-spacing: 0.8px;
 }
 
 .pricing-card-top {
     display: flex;
 
     justify-content: space-between;
+
+    font-size: 9px;
+
+    letter-spacing: 1.3px;
 }
 
 .pricing-card-title {
@@ -3459,12 +3631,11 @@ h2 span {
 
 .pricing-card-title h2 {
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 38px;
+    font-size: 44px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .pricing-card-title p {
@@ -3473,7 +3644,9 @@ h2 span {
     color:
         var(--muted);
 
-    line-height: 1.7;
+    font-size: 12px;
+
+    line-height: 1.75;
 }
 
 .pricing-card-popular
@@ -3505,12 +3678,11 @@ h2 span {
 
 .pricing-price strong {
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 58px;
+    font-size: 65px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .pricing-card-popular
@@ -3541,7 +3713,7 @@ h2 span {
     color:
         var(--muted);
 
-    font-size: 11px;
+    font-size: 10px;
 }
 
 .pricing-card-popular
@@ -3596,6 +3768,10 @@ h2 span {
 
     color:
         var(--white);
+
+    font-size: 11px;
+
+    font-weight: 600;
 }
 
 .pricing-button-light {
@@ -3648,6 +3824,10 @@ h2 span {
             255,
             0.13
         );
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
 }
 
 .page-label-dark {
@@ -3672,7 +3852,7 @@ h2 span {
 }
 
 .script-title {
-    font-size: 65px;
+    font-size: 70px;
 
     color:
         rgba(
@@ -3684,32 +3864,40 @@ h2 span {
 }
 
 .about-page-title h1 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            100px,
+            110px,
             13vw,
-            190px
+            200px
         );
 
-    line-height: 0.78;
+    line-height: 0.71;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -9px;
+    letter-spacing: -6px;
 
     color:
         var(--brown-light);
 }
 
 .about-page-intro p {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            38px,
+            44px,
             5vw,
-            70px
+            76px
         );
 
-    line-height: 1.02;
+    line-height: 0.98;
+
+    font-weight: 500;
 }
 
 .about-page-intro span {
@@ -3762,7 +3950,7 @@ h2 span {
 
     border-radius: 100px;
 
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .about-description p {
@@ -3776,6 +3964,8 @@ h2 span {
             0.60
         );
 
+    font-size: 13px;
+
     line-height: 1.85;
 }
 
@@ -3783,7 +3973,12 @@ h2 span {
     color:
         var(--white) !important;
 
-    font-size: 26px;
+    font-family:
+        var(--font-editorial);
+
+    font-size: 30px !important;
+
+    line-height: 1.25 !important;
 }
 
 
@@ -3839,17 +4034,16 @@ h2 span {
             0.42
         );
 
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .profile-fact strong {
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 46px;
+    font-size: 52px;
 
-    font-weight: 400;
+    font-weight: 500;
 
     color:
         var(--brown-light);
@@ -3887,7 +4081,7 @@ h2 span {
             0.34
         );
 
-    font-size: 9px;
+    font-size: 8px;
 }
 
 .chapter-dot.active {
@@ -3934,16 +4128,21 @@ h2 span {
 }
 
 .section-title-grid h2 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            48px,
+            55px,
             7vw,
-            90px
+            98px
         );
 
-    line-height: 0.95;
+    line-height: 0.9;
 
-    font-weight: 400;
+    font-weight: 500;
+
+    letter-spacing: -3px;
 }
 
 .section-title-grid h2 span {
@@ -3975,15 +4174,18 @@ h2 span {
     color:
         var(--brown-dark);
 
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .experience-info h3 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            26px,
+            31px,
             3vw,
-            40px
+            45px
         );
 
     font-weight: 500;
@@ -3996,6 +4198,8 @@ h2 span {
 
     color:
         var(--brown);
+
+    font-size: 12px;
 }
 
 .experience-info p {
@@ -4004,7 +4208,9 @@ h2 span {
     color:
         var(--muted);
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 
@@ -4050,11 +4256,14 @@ h2 span {
     color:
         var(--brown-dark);
 
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .education-card h3 {
-    font-size: 30px;
+    font-family:
+        var(--font-editorial);
+
+    font-size: 35px;
 
     font-weight: 500;
 }
@@ -4080,6 +4289,8 @@ h2 span {
             255,
             0.12
         );
+
+    font-size: 12px;
 }
 
 
@@ -4136,9 +4347,14 @@ h2 span {
 .training-card h3 {
     margin-top: 70px;
 
-    font-size: 35px;
+    font-family:
+        var(--font-editorial);
+
+    font-size: 40px;
 
     font-weight: 500;
+
+    line-height: 1;
 }
 
 .training-featured h3 {
@@ -4151,6 +4367,8 @@ h2 span {
 
     color:
         var(--muted);
+
+    font-size: 12px;
 }
 
 .training-featured
@@ -4172,6 +4390,8 @@ h2 span {
     border-top:
         1px solid
         var(--border);
+
+    font-size: 10px;
 }
 
 
@@ -4192,16 +4412,21 @@ h2 span {
 }
 
 .skills-title h2 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            55px,
+            65px,
             8vw,
-            105px
+            115px
         );
 
-    line-height: 0.88;
+    line-height: 0.8;
 
-    font-weight: 400;
+    font-weight: 500;
+
+    letter-spacing: -3px;
 }
 
 .skills-title h2 span {
@@ -4234,12 +4459,11 @@ h2 span {
 
 .skill-row strong {
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 30px;
+    font-size: 35px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 
@@ -4275,14 +4499,19 @@ h2 span {
 }
 
 .cv-copy h2 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            45px,
+            52px,
             6vw,
-            78px
+            86px
         );
 
-    font-weight: 400;
+    line-height: 0.9;
+
+    font-weight: 500;
 }
 
 .cv-copy h2 span {
@@ -4311,6 +4540,10 @@ h2 span {
             255,
             0.18
         );
+
+    font-size: 12px;
+
+    font-weight: 600;
 }
 
 
@@ -4391,9 +4624,9 @@ h2 span {
 .booking-script {
     font-size:
         clamp(
-            40px,
+            45px,
             5vw,
-            70px
+            76px
         );
 
     color:
@@ -4406,18 +4639,21 @@ h2 span {
 }
 
 .booking-hero h1 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            72px,
+            82px,
             9vw,
-            130px
+            140px
         );
 
-    line-height: 0.84;
+    line-height: 0.76;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -7px;
+    letter-spacing: -4px;
 }
 
 .booking-hero h1 span {
@@ -4433,14 +4669,17 @@ h2 span {
     color:
         var(--white);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            25px,
+            29px,
             3vw,
-            38px
+            42px
         );
 
-    line-height: 1.25;
+    line-height: 1.05;
 }
 
 .booking-intro p:last-child {
@@ -4452,7 +4691,9 @@ h2 span {
             0.55
         );
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 
@@ -4539,9 +4780,9 @@ h2 span {
     color:
         var(--brown-dark);
 
-    font-size: 11px;
+    font-size: 10px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     letter-spacing: 2px;
 }
@@ -4558,9 +4799,9 @@ h2 span {
     color:
         var(--brown-dark);
 
-    font-size: 9px;
+    font-size: 8px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     letter-spacing: 2px;
 }
@@ -4571,18 +4812,21 @@ h2 span {
     color:
         var(--dark);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            32px,
+            38px,
             4vw,
-            54px
+            60px
         );
 
-    line-height: 1.05;
+    line-height: 0.98;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -2px;
+    letter-spacing: -1px;
 }
 
 
@@ -4654,22 +4898,21 @@ h2 span {
     color:
         var(--brown-dark);
 
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .language-option-inner strong {
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
     font-size:
         clamp(
-            36px,
+            42px,
             4vw,
-            50px
+            56px
         );
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .language-option-inner em {
@@ -4679,10 +4922,9 @@ h2 span {
         var(--brown-dark);
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 20px;
+    font-size: 24px;
 
     font-style: normal;
 }
@@ -4787,19 +5029,18 @@ input:checked
     color:
         var(--brown-dark);
 
-    font-size: 9px;
+    font-size: 8px;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .booking-package-inner strong {
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 43px;
+    font-size: 49px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .booking-package-inner p {
@@ -4808,7 +5049,7 @@ input:checked
     color:
         var(--muted);
 
-    font-size: 11px;
+    font-size: 10px;
 }
 
 .booking-package-featured {
@@ -4882,9 +5123,9 @@ input:checked
     color:
         var(--muted);
 
-    font-size: 12px;
+    font-size: 11px;
 
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
 
@@ -4904,9 +5145,9 @@ input:checked
     color:
         var(--muted);
 
-    font-size: 10px;
+    font-size: 9px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     text-transform: uppercase;
 
@@ -4938,6 +5179,8 @@ input:checked
 
     color:
         var(--dark);
+
+    font-size: 14px;
 }
 
 .form-field input,
@@ -5009,6 +5252,10 @@ input:checked
         var(--border);
 
     cursor: pointer;
+
+    font-size: 11px;
+
+    font-weight: 500;
 }
 
 .goal-option
@@ -5069,9 +5316,9 @@ span {
     color:
         var(--muted);
 
-    font-size: 9px;
+    font-size: 8px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     text-transform: uppercase;
 }
@@ -5081,21 +5328,20 @@ span {
         var(--dark);
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 34px;
+    font-size: 39px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .calendar-month {
     color:
         var(--brown-dark);
 
-    font-size: 10px;
+    font-size: 9px;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .calendar-option
@@ -5163,10 +5409,9 @@ input:checked
     cursor: pointer;
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 18px;
+    font-size: 22px;
 }
 
 .time-slot
@@ -5195,9 +5440,9 @@ span {
     color:
         var(--muted);
 
-    font-size: 11px;
+    font-size: 10px;
 
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
 
@@ -5247,11 +5492,6 @@ span {
 
     color:
         transparent;
-
-    transition:
-        background 0.2s ease,
-        color 0.2s ease,
-        border-color 0.2s ease;
 }
 
 .privacy-checkbox
@@ -5279,16 +5519,16 @@ input:checked
 }
 
 .privacy-copy strong {
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .privacy-copy small {
     color:
         var(--muted);
 
-    font-size: 11px;
+    font-size: 10px;
 
-    line-height: 1.7;
+    line-height: 1.75;
 }
 
 
@@ -5340,19 +5580,18 @@ input:checked
     color:
         var(--brown);
 
-    font-size: 8px;
+    font-size: 7px;
 
     letter-spacing: 2px;
 }
 
 .summary-header strong {
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 34px;
+    font-size: 39px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .summary-language {
@@ -5385,7 +5624,7 @@ input:checked
             0.38
         );
 
-    font-size: 8px;
+    font-size: 7px;
 }
 
 .summary-language strong {
@@ -5393,12 +5632,11 @@ input:checked
         var(--brown-light);
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 32px;
+    font-size: 37px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .summary-plan-block {
@@ -5427,12 +5665,11 @@ input:checked
         var(--brown-light);
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 30px;
+    font-size: 35px;
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .summary-row {
@@ -5465,7 +5702,7 @@ input:checked
             0.40
         );
 
-    font-size: 9px;
+    font-size: 8px;
 }
 
 .summary-row strong {
@@ -5473,7 +5710,7 @@ input:checked
 
     text-align: right;
 
-    font-size: 11px;
+    font-size: 10px;
 }
 
 .summary-student {
@@ -5486,6 +5723,13 @@ input:checked
     display: block;
 
     margin-bottom: 5px;
+
+    font-family:
+        var(--font-editorial);
+
+    font-size: 20px;
+
+    font-weight: 500;
 }
 
 .summary-student > span {
@@ -5497,7 +5741,7 @@ input:checked
             0.46
         );
 
-    font-size: 10px;
+    font-size: 9px;
 }
 
 .summary-notice {
@@ -5539,9 +5783,9 @@ input:checked
             0.48
         );
 
-    font-size: 9px;
+    font-size: 8px;
 
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 
@@ -5569,7 +5813,7 @@ input:checked
     color:
         var(--brown-dark);
 
-    font-size: 9px;
+    font-size: 8px;
 }
 
 .booking-submit-copy p {
@@ -5578,7 +5822,9 @@ input:checked
     color:
         var(--muted);
 
-    line-height: 1.7;
+    font-size: 12px;
+
+    line-height: 1.75;
 }
 
 .booking-submit-button {
@@ -5608,7 +5854,9 @@ input:checked
 
     cursor: pointer;
 
-    font-weight: 700;
+    font-size: 12px;
+
+    font-weight: 600;
 
     transition:
         background 0.25s ease,
@@ -5628,70 +5876,6 @@ input:checked
         wait;
 
     opacity: 0.78;
-}
-
-.submit-spinner {
-    display: none;
-
-    width: 18px;
-    height: 18px;
-
-    border:
-        2px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.30
-        );
-
-    border-top-color:
-        var(--brown-light);
-
-    border-radius: 50%;
-
-    animation:
-        booking-spin
-        0.8s
-        linear
-        infinite;
-}
-
-.booking-submit-button.loading
-.submit-spinner {
-    display: block;
-}
-
-.booking-submit-button.loading
-.submit-button-arrow {
-    display: none;
-}
-
-@keyframes booking-spin {
-
-    to {
-        transform:
-            rotate(360deg);
-    }
-
-}
-
-.form-status {
-    min-height: 28px;
-
-    font-size: 13px;
-
-    line-height: 1.6;
-}
-
-.form-status.success {
-    color:
-        var(--success);
-}
-
-.form-status.error {
-    color:
-        var(--error);
 }
 
 
@@ -5716,20 +5900,25 @@ input:checked
     color:
         var(--brown-light);
 
-    font-size: 30px;
+    font-size: 34px;
 }
 
 .booking-direct-section h2 {
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            58px,
+            68px,
             8vw,
-            105px
+            115px
         );
 
-    line-height: 0.88;
+    line-height: 0.8;
 
-    font-weight: 400;
+    font-weight: 500;
+
+    letter-spacing: -4px;
 }
 
 .booking-direct-section h2 span {
@@ -5813,9 +6002,9 @@ input:checked
     color:
         var(--brown-dark);
 
-    font-size: 9px;
+    font-size: 8px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     letter-spacing: 2px;
 }
@@ -5854,9 +6043,9 @@ input:checked
 .confirmation-script {
     font-size:
         clamp(
-            42px,
+            46px,
             5vw,
-            68px
+            74px
         );
 
     color:
@@ -5867,18 +6056,21 @@ input:checked
     color:
         var(--dark);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            70px,
+            80px,
             9vw,
-            128px
+            138px
         );
 
-    line-height: 0.84;
+    line-height: 0.75;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -7px;
+    letter-spacing: -4px;
 }
 
 .confirmation-heading h1 span {
@@ -5895,14 +6087,17 @@ p:first-child {
     color:
         var(--dark);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            23px,
+            28px,
             2.8vw,
-            36px
+            41px
         );
 
-    line-height: 1.3;
+    line-height: 1.1;
 }
 
 .confirmation-intro
@@ -5910,7 +6105,9 @@ p:last-child {
     color:
         var(--muted);
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 .confirmation-reference {
@@ -5950,24 +6147,23 @@ p:last-child {
             0.40
         );
 
-    font-size: 8px;
+    font-size: 7px;
 
     letter-spacing: 2px;
 }
 
 .confirmation-reference strong {
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
     font-size:
         clamp(
-            27px,
+            31px,
             4vw,
-            46px
+            51px
         );
 
-    font-weight: 400;
+    font-weight: 500;
 
     color:
         var(--brown-light);
@@ -5980,7 +6176,7 @@ p:last-child {
 
     gap: 10px;
 
-    font-size: 10px;
+    font-size: 9px;
 
     color:
         rgba(
@@ -6039,9 +6235,9 @@ p:last-child {
     color:
         var(--brown-dark);
 
-    font-size: 8px;
+    font-size: 7px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     letter-spacing: 1.8px;
 }
@@ -6051,14 +6247,13 @@ p:last-child {
         var(--dark);
 
     font-family:
-        Georgia,
-        serif;
+        var(--font-editorial);
 
-    font-size: 24px;
+    font-size: 29px;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    line-height: 1.2;
+    line-height: 1.1;
 }
 
 .confirmation-next {
@@ -6079,9 +6274,9 @@ p:last-child {
     color:
         var(--brown-dark);
 
-    font-size: 9px;
+    font-size: 8px;
 
-    font-weight: 700;
+    font-weight: 600;
 
     letter-spacing: 2px;
 }
@@ -6092,18 +6287,21 @@ p:last-child {
     color:
         var(--dark);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            48px,
+            56px,
             7vw,
-            90px
+            98px
         );
 
-    line-height: 0.92;
+    line-height: 0.86;
 
-    font-weight: 400;
+    font-weight: 500;
 
-    letter-spacing: -5px;
+    letter-spacing: -3px;
 }
 
 .confirmation-next h2 strong {
@@ -6112,14 +6310,16 @@ p:last-child {
     color:
         var(--brown);
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .confirmation-next-copy p {
     color:
         var(--muted);
 
-    line-height: 1.8;
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 .confirmation-primary-button,
@@ -6140,9 +6340,9 @@ p:last-child {
 
     border-radius: 100px;
 
-    font-size: 12px;
+    font-size: 11px;
 
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .confirmation-primary-button {
@@ -6190,7 +6390,7 @@ p:last-child {
     color:
         var(--brown);
 
-    font-size: 9px;
+    font-size: 8px;
 
     letter-spacing: 2px;
 }
@@ -6201,14 +6401,17 @@ p:last-child {
     color:
         var(--brown-light);
 
+    font-family:
+        var(--font-editorial);
+
     font-size:
         clamp(
-            45px,
+            52px,
             6vw,
-            75px
+            82px
         );
 
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .confirmation-contact-links {
@@ -6249,7 +6452,7 @@ p:last-child {
     color:
         var(--brown);
 
-    font-size: 8px;
+    font-size: 7px;
 
     letter-spacing: 2px;
 }
@@ -6309,7 +6512,7 @@ a > span {
 
     gap: 25px;
 
-    font-size: 11px;
+    font-size: 10px;
 }
 
 
@@ -6328,7 +6531,7 @@ a > span {
     .chapter-header-link {
         gap: 8px;
 
-        font-size: 9px;
+        font-size: 8px;
     }
 
     .pricing-grid {
@@ -6477,15 +6680,12 @@ a > span {
     }
 
     .brand-text {
-        font-size: 16px;
+        font-size: 21px;
     }
 
     .header-book-button {
         display: none;
     }
-
-
-    /* MENU */
 
     .menu-overlay {
         align-items:
@@ -6519,14 +6719,11 @@ a > span {
 
         font-size:
             clamp(
-                30px,
+                34px,
                 8vw,
-                52px
+                56px
             );
     }
-
-
-    /* HERO */
 
     .language-hero {
         min-height: auto;
@@ -6587,9 +6784,6 @@ a > span {
         min-height: 230px;
     }
 
-
-    /* SECTIONS */
-
     .courses-section,
     .how-section,
     .pricing-preview-section,
@@ -6612,9 +6806,6 @@ a > span {
             0;
     }
 
-
-    /* GRIDS */
-
     .course-grid,
     .course-choice-grid,
     .education-grid,
@@ -6623,28 +6814,13 @@ a > span {
         grid-template-columns: 1fr;
     }
 
-    .steps-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .pricing-preview-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .pricing-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .method-grid {
-        grid-template-columns: 1fr;
-    }
-
+    .steps-grid,
+    .pricing-preview-grid,
+    .pricing-grid,
+    .method-grid,
     .profile-facts {
         grid-template-columns: 1fr;
     }
-
-
-    /* FORM */
 
     .form-step {
         grid-template-columns: 1fr;
@@ -6684,9 +6860,6 @@ a > span {
     .booking-submit-button {
         width: 100%;
     }
-
-
-    /* CONFIRMATION */
 
     .confirmation-section {
         min-height: auto;
@@ -6746,9 +6919,9 @@ a > span {
 
         font-size:
             clamp(
-                26px,
+                29px,
                 5vh,
-                46px
+                50px
             );
     }
 
@@ -6769,9 +6942,9 @@ a > span {
     }
 
     .brand-text {
-        font-size: 14px;
+        font-size: 19px;
 
-        letter-spacing: -0.3px;
+        letter-spacing: -0.2px;
     }
 
     .menu-toggle {
@@ -6795,16 +6968,16 @@ a > span {
 
         font-size:
             clamp(
-                27px,
+                31px,
                 9vw,
-                43px
+                47px
             );
     }
 
     .overlay-nav a span {
         min-width: 23px;
 
-        font-size: 8px;
+        font-size: 7px;
     }
 
     .menu-background-word {
@@ -6829,7 +7002,7 @@ a > span {
     }
 
     .editorial-card-language strong {
-        font-size: 38px;
+        font-size: 43px;
     }
 
     .course-card {
@@ -6881,7 +7054,7 @@ a > span {
     }
 
     .confirmation-heading h1 {
-        letter-spacing: -4px;
+        letter-spacing: -3px;
     }
 
     .pricing-preview-footer {
