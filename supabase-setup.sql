@@ -114,11 +114,7 @@ create table if not exists public.bookings
 
     constraint allowed_language
         check (
-            language
-            in (
-                'French',
-                'Arabic'
-            )
+            language = 'Arabic'
         ),
 
 
