@@ -1,28 +1,20 @@
-# Alice Malouhi — Online French & Arabic Lessons
+# Alice Malouhi — Online Arabic Lessons
 
-Premium website and online lesson-request platform for **Alice Malouhi**, focused on online French and Arabic lessons.
+Premium website and online lesson-request platform for **Alice Malouhi**, focused exclusively on online Arabic lessons.
 
-The project combines a modern editorial website with a functional booking flow, Supabase database integration and automated email delivery.
+The project combines a responsive editorial website with a functional booking flow, Supabase database integration and booking confirmation experience.
 
 ---
 
-## Overview
+## Current Service
 
-The website is designed around two main services:
+The public teaching service offered by the website is now:
 
-- French lessons
-- Arabic lessons
+- **Online Arabic Lessons**
 
-Visitors can explore the available lessons, view pricing plans, learn more about Alice's professional background and submit an online lesson request.
+French is **not** offered as a lesson option in the website or booking flow.
 
-The visual identity follows a premium editorial direction using:
-
-- Midnight Navy
-- Warm Ivory
-- Muted Gold
-- Champagne accents
-- Cormorant Garamond
-- Manrope
+Alice's professional biography remains unchanged. Her CV/background may still reference Arabic, French, Greek and English, as well as her French-language education and previous teaching/translation experience.
 
 ---
 
@@ -37,17 +29,16 @@ The visual identity follows a premium editorial direction using:
 - Fullscreen navigation menu
 - Page transitions
 - Scroll reveal animations
-- French and Arabic lesson sections
+- Dedicated Arabic lesson page
 - Pricing section
-- About Alice section
-- Contact information
+- About Alice / professional background
+- Contact section
 - Mobile-friendly layout
 
 ### Booking System
 
-Users can submit a lesson request by selecting:
+Users can submit an Arabic lesson request by selecting:
 
-- Language
 - Lesson plan
 - Current level
 - Learning goal
@@ -56,9 +47,12 @@ Users can submit a lesson request by selecting:
 - Name
 - Email
 - Phone
+- Contact preference
 - Additional message
 
-The booking flow also includes:
+The language is fixed to **Arabic** throughout the booking flow.
+
+The booking system also includes:
 
 - Dynamic booking summary
 - Unique booking reference
@@ -66,13 +60,11 @@ The booking flow also includes:
 - Pending confirmation status
 - Form validation
 - Privacy acceptance
-- Database storage
+- Supabase database storage
 
 ---
 
 ## Pricing
-
-Current lesson plans:
 
 | Plan | Duration | Price |
 |---|---:|---:|
@@ -81,7 +73,7 @@ Current lesson plans:
 | Progress | 4 × 60 minutes | €76 |
 | Commit | 8 × 60 minutes | €144 |
 
-The current website also communicates that the Intro Session cost can be deducted when continuing with an eligible lesson package.
+If a student starts with the Intro Session and then chooses the Progress or Commit package, the current website communicates that the €10 Intro cost is deducted from the package.
 
 ---
 
@@ -93,7 +85,7 @@ The current website also communicates that the Intro Session cost can be deducte
 - CSS3
 - Vanilla JavaScript
 
-No frontend framework or build system is required.
+No frontend framework or npm build step is required.
 
 ### Backend Services
 
@@ -106,65 +98,101 @@ No frontend framework or build system is required.
 
 ## Supabase Integration
 
-Supabase is currently used for storing lesson requests.
-
-The main table is:
+Supabase stores lesson requests in:
 
 ```text
-bookings
+public.bookings
 ```
 
-Each booking can contain information such as:
+The frontend now always submits:
+
+```text
+language = Arabic
+```
+
+For fresh database setup, `supabase-setup.sql` defines the language constraint as Arabic-only.
+
+For an already-created database, `arabic-only-migration.sql` can be used to change the existing language constraint.
+
+The migration intentionally stops if non-Arabic records already exist, so historical data is not silently modified or deleted.
+
+---
+
+## Booking Data
+
+A booking may contain:
 
 ```text
 booking_reference
 created_at
+student_name
+student_email
+student_phone
+contact_preference
 language
-plan
-price
-duration
-preferred_date
-preferred_time
-name
-email
-phone
+package_code
+package_name
+price_eur
+lesson_count
+lesson_duration_minutes
 level
 goal
+preferred_date
+preferred_time
 message
-status
 privacy_accepted
+privacy_accepted_at
+status
 ```
 
-New requests are stored with a pending status until the lesson is confirmed.
+The application currently uses:
 
-Row Level Security is used to control database access.
+```text
+language = Arabic
+```
+
+for every new booking request.
 
 ---
 
-## Email Integration
+## Booking Status
 
-Email delivery is handled through:
+New requests are created with:
 
 ```text
-Supabase Edge Functions
-        ↓
-Resend API
-        ↓
-Email
+status = pending
 ```
 
-The Edge Function currently used for booking-related email delivery is:
+A submitted request is **not automatically considered a confirmed lesson**.
+
+The preferred date and time must still be confirmed by Alice.
+
+---
+
+## Security
+
+The project follows these principles:
+
+- Supabase Row Level Security enabled
+- Public users can insert booking requests only
+- Public SELECT access is not required
+- Public UPDATE access is not required
+- Public DELETE access is not required
+- Private API keys are not stored in frontend code
+- Booking language is forced to Arabic in frontend JavaScript
+- Arabic-only database constraint is available
+- Honeypot field provides basic bot protection
+- Privacy acceptance is required before submission
+- Resend API credentials belong in Supabase Edge Function secrets
+
+Never place the following in frontend files:
 
 ```text
-send-booking-email
-```
-
-Sensitive credentials such as the Resend API key are stored as Supabase Edge Function secrets and must never be exposed inside frontend JavaScript.
-
-Example secret:
-
-```text
-RESEND_API_KEY
+Supabase service-role keys
+Supabase secret keys
+Resend API keys
+Database passwords
+Private server credentials
 ```
 
 ---
@@ -185,6 +213,8 @@ Alice Malouhi/
 ├── script.js
 ├── booking-config.js
 │
+├── supabase-setup.sql
+├── arabic-only-migration.sql
 ├── README.md
 │
 └── assets/
@@ -199,72 +229,156 @@ Alice Malouhi/
 
 ### `index.html`
 
-Main landing page.
+Main landing page for the Arabic lesson service.
 
-Contains:
+Includes:
 
-- Hero section
-- French / Arabic overview
-- Course previews
-- Lesson process
+- Arabic lesson hero
+- Arabic lesson preview
+- Teaching approach
 - Pricing preview
 - Alice introduction
-- Contact section
+- Booking CTA
+- Contact information
 
 ---
 
 ### `courses.html`
 
-Detailed presentation of the available French and Arabic lessons.
+Dedicated Arabic lessons page.
+
+The filename remains:
+
+```text
+courses.html
+```
+
+so existing internal links continue to work.
+
+The page now focuses exclusively on Arabic.
 
 ---
 
 ### `pricing.html`
 
-Displays the available lesson plans and prices.
+Displays the available lesson plans for Arabic lessons.
+
+Current plans:
+
+```text
+Intro Session
+Single Lesson
+Progress Package
+Commit Package
+```
 
 ---
 
 ### `about.html`
 
-Professional background and experience of Alice Malouhi.
+Professional biography of Alice Malouhi.
 
-The public website intentionally avoids displaying sensitive personal information such as a full residential address or date of birth.
+The language information and historical French-related education/work experience on this page are intentionally preserved because they are part of Alice's professional background.
+
+French references inside the biography do **not** indicate that French lessons are currently offered.
 
 ---
 
 ### `booking.html`
 
-Interactive lesson-request form.
+Arabic-only lesson request form.
 
-The page collects the information required to create a booking request and stores the request through Supabase.
+The user selects:
+
+```text
+Lesson package
+Current level
+Learning goal
+Preferred date
+Preferred time
+Contact details
+```
+
+The lesson language is fixed automatically to:
+
+```text
+Arabic
+```
 
 ---
 
 ### `confirmation.html`
 
-Displayed after a successful lesson request.
+Displayed after a successful booking request.
 
-Shows information such as:
+It can show:
 
-- Booking reference
-- Language
-- Selected plan
-- Price
-- Duration
-- Preferred date
-- Preferred time
-- Pending confirmation status
+```text
+Booking reference
+Language
+Selected plan
+Price
+Duration
+Preferred date
+Preferred time
+Pending confirmation status
+```
 
-A submitted lesson request is **not automatically considered a confirmed appointment**.
+The language is always displayed as:
 
-Final date and time are confirmed after communication with Alice.
+```text
+Arabic
+```
+
+---
+
+## Pricing Details
+
+### Intro Session
+
+```text
+Price: €10
+Duration: 30 minutes
+Lessons: 1
+```
+
+### Single Lesson
+
+```text
+Price: €20
+Duration: 60 minutes
+Lessons: 1
+```
+
+### Progress Package
+
+```text
+Price: €76
+Duration: 4 × 60 minutes
+Lessons: 4
+```
+
+### Commit Package
+
+```text
+Price: €144
+Duration: 8 × 60 minutes
+Lessons: 8
+```
+
+---
+
+## Intro Credit
+
+The website currently communicates the following rule:
+
+If a student starts with the **€10 Intro Session** and later chooses the **Progress** or **Commit** package, the €10 Intro cost is deducted from the selected package.
 
 ---
 
 ## Branding
 
-Current brand direction:
+Current visual identity:
 
 ```text
 Midnight Navy
@@ -293,7 +407,7 @@ Interface:
 Manrope
 ```
 
-Brand asset:
+Main brand asset:
 
 ```text
 assets/alice-malouhi-mark.png
@@ -303,106 +417,120 @@ assets/alice-malouhi-mark.png
 
 ## Local Development
 
-The project can run directly with a local development server.
+The project uses plain HTML, CSS and JavaScript.
 
-For example, when using VS Code with Live Server:
+It can run directly through VS Code with Live Server.
+
+Example local URL:
 
 ```text
 http://127.0.0.1:5500/
 ```
 
-No package installation, npm command or frontend build step is required.
+No package installation is required.
+
+No npm command is required.
+
+No frontend build process is required.
 
 ---
 
-## Configuration
+## Supabase Configuration
 
-Frontend Supabase configuration is separated from the main application logic.
+Browser-safe Supabase configuration is stored separately in:
+
+```text
+booking-config.js
+```
+
+Example structure:
+
+```javascript
+window.ALICE_BOOKING_CONFIG = {
+    supabaseUrl: "YOUR_SUPABASE_PROJECT_URL",
+    supabasePublishableKey: "YOUR_PUBLIC_PUBLISHABLE_KEY",
+    tableName: "bookings"
+};
+```
+
+Only public/browser-safe Supabase configuration belongs in this file.
+
+---
+
+## Database Setup
+
+For a completely new database, use:
+
+```text
+supabase-setup.sql
+```
+
+This creates the booking structure for the Arabic-only version.
+
+For the existing project database, use:
+
+```text
+arabic-only-migration.sql
+```
+
+The migration updates the language constraint without deleting historical bookings.
+
+---
+
+## Email Integration
+
+The project can use:
+
+```text
+Supabase Edge Functions
+        ↓
+Resend
+        ↓
+Booking Email
+```
+
+The booking email function is:
+
+```text
+send-booking-email
+```
+
+Private Resend credentials must remain stored as Supabase secrets.
 
 Example:
 
-```javascript
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+```text
+RESEND_API_KEY
 ```
 
-Only browser-safe/public configuration should be placed in frontend files.
-
-Never place private service keys or API secrets in:
+This value must never be placed inside:
 
 ```text
 index.html
+booking.html
 script.js
 booking-config.js
 ```
 
-Private credentials belong in secure server-side environments such as Supabase Secrets.
+---
+
+## Booking Reference
+
+Every successful request receives a reference similar to:
+
+```text
+AM-20261013-ABC123
+```
+
+The reference is stored with the booking and passed to the confirmation page.
 
 ---
 
-## Security
-
-The project follows several basic security principles:
-
-- Supabase Row Level Security
-- Restricted database policies
-- No private API keys in frontend code
-- Resend API key stored as an Edge Function secret
-- Form validation
-- Honeypot field for basic bot protection
-- Privacy acceptance before booking submission
-
-Additional security and production hardening should be reviewed before the final public launch.
-
----
-
-## Current Status
-
-The project is currently under active development.
-
-Completed:
-
-- Core website interface
-- Responsive design
-- French and Arabic course pages
-- Pricing interface
-- About section
-- Booking interface
-- Supabase database integration
-- Booking persistence
-- Confirmation page
-- Booking reference generation
-- Supabase Edge Function
-- Resend email test
-- Custom visual identity
-- Custom AM logo
-
-Current focus:
-
-- Final frontend visual refinement
-- Consistency across all pages
-- Mobile testing
-- Booking-flow refinement
-- Production preparation
-
-Future production work may include:
-
-- Final email templates
-- Domain configuration
-- Production DNS configuration
-- Additional booking administration tools
-- Availability management
-- Privacy/legal pages
-- Analytics
-- SEO improvements
-
----
-
-## Contact
+## Public Contact
 
 **Alice Malouhi**
 
-Online French & Arabic Lessons
+Online Arabic Lessons
 
 Email:
 
@@ -424,8 +552,57 @@ Athens, Greece
 
 ---
 
-## Project
+## Current Status
 
-Designed and developed as a custom website and lesson-booking experience for Alice Malouhi.
+Completed:
+
+- Arabic-only public service direction
+- Arabic-only homepage
+- Arabic-only courses page
+- Arabic-only pricing content
+- Arabic-only booking interface
+- Arabic-only booking JavaScript
+- Booking reference generation
+- Supabase booking persistence
+- Confirmation page
+- Responsive interface
+- Custom AM visual identity
+- Navy / ivory / gold design system
+- Cormorant Garamond + Manrope typography
+- About / professional biography
+- Mobile responsive design
+
+Professional biography language information remains preserved independently from the lesson service.
+
+---
+
+## Future Production Work
+
+Before final public launch, the project may still require:
+
+- Final production domain
+- Final DNS configuration
+- Production email sender domain
+- Final Resend configuration
+- Booking email template refinement
+- Availability management
+- Legal / privacy content
+- SEO metadata review
+- Analytics configuration
+- Final desktop and mobile QA
+
+---
+
+## Important Project Rule
+
+The website currently offers:
+
+```text
+ARABIC LESSONS ONLY
+```
+
+French remains visible only where historically relevant inside Alice's professional biography and CV.
+
+---
 
 © 2026 Alice Malouhi.
