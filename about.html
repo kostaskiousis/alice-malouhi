@@ -2,6 +2,7 @@
 <html lang="el">
 
 <head>
+
     <meta charset="UTF-8">
 
     <meta
@@ -9,18 +10,34 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>About Alice | Alice Malouhi</title>
+    <title>
+        About Alice | Alice Malouhi
+    </title>
 
     <meta
         name="description"
-        content="About Alice Malouhi - Language Teacher, Interpreter and Cultural Mediator."
+        content="Μάθε περισσότερα για την Alice Malouhi, τη γλωσσική, εκπαιδευτική και επαγγελματική της εμπειρία."
     >
 
-    <link rel="stylesheet" href="style.css">
+    <meta
+        name="robots"
+        content="index, follow"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
 </head>
 
 
 <body class="about-page">
+
+
+    <!-- ==================================================
+         PAGE TRANSITION
+    =================================================== -->
 
     <div
         class="page-transition"
@@ -29,15 +46,24 @@
     ></div>
 
 
+
+    <!-- ==================================================
+         HEADER
+    =================================================== -->
+
     <header class="site-header">
 
         <div class="container navbar">
+
+
+            <!-- BRAND -->
 
             <div class="brand-area">
 
                 <a
                     href="index.html"
                     class="brand page-link"
+                    aria-label="Alice Malouhi Home"
                 >
 
                     <span class="brand-mark">
@@ -51,39 +77,69 @@
                 </a>
 
 
-                <a
-                    href="courses.html"
-                    class="chapter-header-link page-link"
-                >
 
-                    <span class="chapter-divider">
-                        /
-                    </span>
+                <!-- DESKTOP NAV -->
 
-                    <span>
-                        Courses
-                    </span>
-
-                </a>
+                <div class="desktop-chapters">
 
 
-                <a
-                    href="#about"
-                    class="chapter-header-link active"
-                >
+                    <a
+                        href="courses.html"
+                        class="chapter-header-link page-link"
+                    >
 
-                    <span class="chapter-divider">
-                        /
-                    </span>
+                        <span class="chapter-divider">
+                            /
+                        </span>
 
-                    <span>
-                        About Alice
-                    </span>
+                        <span>
+                            Arabic Lessons
+                        </span>
 
-                </a>
+                    </a>
+
+
+
+                    <a
+                        href="pricing.html"
+                        class="chapter-header-link page-link"
+                    >
+
+                        <span class="chapter-divider">
+                            /
+                        </span>
+
+                        <span>
+                            Pricing
+                        </span>
+
+                    </a>
+
+
+
+                    <a
+                        href="#about"
+                        class="chapter-header-link active"
+                    >
+
+                        <span class="chapter-divider">
+                            /
+                        </span>
+
+                        <span>
+                            About Alice
+                        </span>
+
+                    </a>
+
+
+                </div>
 
             </div>
 
+
+
+            <!-- HEADER ACTIONS -->
 
             <div class="header-actions">
 
@@ -91,8 +147,13 @@
                     href="booking.html"
                     class="header-book-button page-link"
                 >
+
                     Book a Lesson
-                    <span>→</span>
+
+                    <span>
+                        →
+                    </span>
+
                 </a>
 
 
@@ -102,15 +163,22 @@
                     aria-label="Άνοιγμα μενού"
                     aria-expanded="false"
                 >
+
                     <span></span>
                     <span></span>
                     <span></span>
+
                 </button>
 
             </div>
 
         </div>
 
+
+
+        <!-- ==================================================
+             FULLSCREEN MENU
+        =================================================== -->
 
         <div
             class="menu-overlay"
@@ -122,57 +190,118 @@
             </div>
 
 
-            <nav class="overlay-nav">
+            <nav
+                class="overlay-nav"
+                aria-label="Main navigation"
+            >
+
 
                 <a
                     href="index.html"
                     class="page-link"
                 >
-                    <span>00</span>
+
+                    <span>
+                        00
+                    </span>
+
                     Home
+
                 </a>
+
 
 
                 <a
                     href="courses.html"
                     class="page-link"
                 >
-                    <span>01</span>
-                    Courses
+
+                    <span>
+                        01
+                    </span>
+
+                    Arabic Lessons
+
                 </a>
+
+
+
+                <a
+                    href="pricing.html"
+                    class="page-link"
+                >
+
+                    <span>
+                        02
+                    </span>
+
+                    Pricing
+
+                </a>
+
 
 
                 <a href="#about">
-                    <span>02</span>
+
+                    <span>
+                        03
+                    </span>
+
                     About Alice
+
                 </a>
+
 
 
                 <a href="#experience">
-                    <span>03</span>
+
+                    <span>
+                        04
+                    </span>
+
                     Experience
+
                 </a>
+
 
 
                 <a href="#education">
-                    <span>04</span>
+
+                    <span>
+                        05
+                    </span>
+
                     Education
+
                 </a>
+
 
 
                 <a href="#training">
-                    <span>05</span>
+
+                    <span>
+                        06
+                    </span>
+
                     Training
+
                 </a>
+
 
 
                 <a
                     href="booking.html"
                     class="page-link"
                 >
-                    <span>06</span>
+
+                    <span>
+                        07
+                    </span>
+
                     Book a Lesson
+
                 </a>
+
 
             </nav>
 
@@ -182,16 +311,32 @@
 
 
 
-    <nav class="chapter-indicator">
+    <!-- ==================================================
+         CHAPTER INDICATOR
+    =================================================== -->
+
+    <nav
+        class="chapter-indicator"
+        aria-label="About page sections"
+    >
+
 
         <a
             href="#about"
             class="chapter-dot active"
             data-section="about"
         >
-            <span>01</span>
-            <strong>About</strong>
+
+            <span>
+                01
+            </span>
+
+            <strong>
+                About
+            </strong>
+
         </a>
+
 
 
         <a
@@ -199,9 +344,17 @@
             class="chapter-dot"
             data-section="experience"
         >
-            <span>02</span>
-            <strong>Experience</strong>
+
+            <span>
+                02
+            </span>
+
+            <strong>
+                Experience
+            </strong>
+
         </a>
+
 
 
         <a
@@ -209,9 +362,17 @@
             class="chapter-dot"
             data-section="education"
         >
-            <span>03</span>
-            <strong>Education</strong>
+
+            <span>
+                03
+            </span>
+
+            <strong>
+                Education
+            </strong>
+
         </a>
+
 
 
         <a
@@ -219,9 +380,17 @@
             class="chapter-dot"
             data-section="training"
         >
-            <span>04</span>
-            <strong>Training</strong>
+
+            <span>
+                04
+            </span>
+
+            <strong>
+                Training
+            </strong>
+
         </a>
+
 
 
         <a
@@ -229,9 +398,17 @@
             class="chapter-dot"
             data-section="skills"
         >
-            <span>05</span>
-            <strong>Skills</strong>
+
+            <span>
+                05
+            </span>
+
+            <strong>
+                Skills
+            </strong>
+
         </a>
+
 
 
         <a
@@ -239,15 +416,28 @@
             class="chapter-dot"
             data-section="contact"
         >
-            <span>06</span>
-            <strong>Contact</strong>
+
+            <span>
+                06
+            </span>
+
+            <strong>
+                Contact
+            </strong>
+
         </a>
+
 
     </nav>
 
 
 
     <main>
+
+
+        <!-- ==================================================
+             ABOUT HERO
+        =================================================== -->
 
         <section
             class="about-page-hero tracked-section"
@@ -256,9 +446,12 @@
 
             <div class="container">
 
+
                 <div class="page-chapter-label reveal">
 
-                    <span>01</span>
+                    <span>
+                        01
+                    </span>
 
                     <span>
                         ABOUT ALICE
@@ -267,7 +460,9 @@
                 </div>
 
 
+
                 <div class="about-page-grid">
+
 
                     <div class="about-page-title reveal">
 
@@ -282,9 +477,8 @@
                     </div>
 
 
-                    <div
-                        class="about-page-intro reveal reveal-delay-1"
-                    >
+
+                    <div class="about-page-intro reveal reveal-delay-1">
 
                         <p>
 
@@ -298,13 +492,21 @@
 
                     </div>
 
+
                 </div>
+
 
 
                 <div class="about-separator"></div>
 
 
+
+                <!-- ==================================================
+                     PROFILE INTRO
+                =================================================== -->
+
                 <div class="about-profile-grid">
+
 
                     <div class="profession-list reveal">
 
@@ -323,38 +525,53 @@
                     </div>
 
 
-                    <div
-                        class="about-description reveal reveal-delay-1"
-                    >
+
+                    <div class="about-description reveal reveal-delay-1">
+
 
                         <p class="big-copy">
+
                             Η επαγγελματική μου πορεία
                             συνδυάζει γλώσσα,
                             εκπαίδευση
                             και ανθρώπινη επικοινωνία.
+
                         </p>
 
 
                         <p>
+
                             Διαθέτω πολυετή εμπειρία
                             στη διδασκαλία Αραβικής
                             και Γαλλικής γλώσσας
                             σε παιδιά και ενήλικες.
+
                         </p>
 
 
                         <p>
+
                             Παράλληλα έχω εργαστεί
                             ως πολιτισμική διαμεσολαβήτρια
-                            και διερμηνέας Αραβικών–Ελληνικών.
+                            και διερμηνέας
+                            Αραβικών–Ελληνικών.
+
                         </p>
 
+
                     </div>
+
 
                 </div>
 
 
+
+                <!-- ==================================================
+                     PROFILE FACTS
+                =================================================== -->
+
                 <div class="profile-facts">
+
 
                     <article class="profile-fact reveal">
 
@@ -369,9 +586,8 @@
                     </article>
 
 
-                    <article
-                        class="profile-fact reveal reveal-delay-1"
-                    >
+
+                    <article class="profile-fact reveal reveal-delay-1">
 
                         <span class="fact-small">
                             Languages
@@ -388,9 +604,8 @@
                     </article>
 
 
-                    <article
-                        class="profile-fact reveal reveal-delay-2"
-                    >
+
+                    <article class="profile-fact reveal reveal-delay-2">
 
                         <span class="fact-small">
                             Based in
@@ -406,13 +621,19 @@
 
                     </article>
 
+
                 </div>
+
 
             </div>
 
         </section>
 
 
+
+        <!-- ==================================================
+             EXPERIENCE
+        =================================================== -->
 
         <section
             class="experience-section tracked-section"
@@ -421,11 +642,12 @@
 
             <div class="container">
 
-                <div
-                    class="page-chapter-label page-label-dark reveal"
-                >
 
-                    <span>02</span>
+                <div class="page-chapter-label page-label-dark reveal">
+
+                    <span>
+                        02
+                    </span>
 
                     <span>
                         EXPERIENCE
@@ -434,7 +656,9 @@
                 </div>
 
 
+
                 <div class="section-title-grid">
+
 
                     <h2 class="reveal">
 
@@ -448,17 +672,26 @@
 
 
                     <p class="reveal reveal-delay-1">
-                        Εκπαίδευση, διερμηνεία,
+
+                        Εκπαίδευση,
+                        διερμηνεία,
                         πολιτισμική διαμεσολάβηση
                         και γλωσσική εμπειρία.
+
                     </p>
+
 
                 </div>
 
 
+
                 <div class="experience-list">
 
+
+                    <!-- EXPERIENCE 01 -->
+
                     <article class="experience-row reveal">
+
 
                         <div class="experience-date">
                             2016 — 2022
@@ -482,10 +715,15 @@
 
                         </div>
 
+
                     </article>
 
 
+
+                    <!-- EXPERIENCE 02 -->
+
                     <article class="experience-row reveal">
+
 
                         <div class="experience-date">
                             2014 — 2019
@@ -508,10 +746,15 @@
 
                         </div>
 
+
                     </article>
 
 
+
+                    <!-- EXPERIENCE 03 -->
+
                     <article class="experience-row reveal">
+
 
                         <div class="experience-date">
                             1993 — 1998
@@ -534,10 +777,15 @@
 
                         </div>
 
+
                     </article>
 
 
+
+                    <!-- EXPERIENCE 04 -->
+
                     <article class="experience-row reveal">
+
 
                         <div class="experience-date">
                             1991 — 1999
@@ -560,10 +808,15 @@
 
                         </div>
 
+
                     </article>
 
 
+
+                    <!-- EXPERIENCE 05 -->
+
                     <article class="experience-row reveal">
+
 
                         <div class="experience-date">
                             1985 — 1991
@@ -586,15 +839,22 @@
 
                         </div>
 
+
                     </article>
 
+
                 </div>
+
 
             </div>
 
         </section>
 
 
+
+        <!-- ==================================================
+             EDUCATION
+        =================================================== -->
 
         <section
             class="education-section tracked-section"
@@ -603,17 +863,19 @@
 
             <div class="container">
 
-                <div
-                    class="page-chapter-label page-label-dark reveal"
-                >
 
-                    <span>03</span>
+                <div class="page-chapter-label page-label-dark reveal">
+
+                    <span>
+                        03
+                    </span>
 
                     <span>
                         EDUCATION
                     </span>
 
                 </div>
+
 
 
                 <div class="section-title-grid">
@@ -631,7 +893,11 @@
                 </div>
 
 
+
                 <div class="education-grid">
+
+
+                    <!-- EDUCATION 01 -->
 
                     <article class="education-card reveal">
 
@@ -639,14 +905,17 @@
                             1984 — 1990
                         </span>
 
+
                         <h3>
                             French Language
                             & Literature
                         </h3>
 
+
                         <p>
                             Bachelor of Arts
                         </p>
+
 
                         <strong>
                             Damascus University
@@ -655,22 +924,26 @@
                     </article>
 
 
-                    <article
-                        class="education-card reveal reveal-delay-1"
-                    >
+
+                    <!-- EDUCATION 02 -->
+
+                    <article class="education-card reveal reveal-delay-1">
 
                         <span class="education-year">
                             1994 — 1996
                         </span>
+
 
                         <h3>
                             Education
                             & Pedagogy
                         </h3>
 
+
                         <p>
                             Master's Degree
                         </p>
+
 
                         <strong>
                             Damascus University
@@ -679,9 +952,10 @@
                     </article>
 
 
-                    <article
-                        class="education-card education-dark reveal reveal-delay-2"
-                    >
+
+                    <!-- LANGUAGES -->
+
+                    <article class="education-card education-dark reveal reveal-delay-2">
 
                         <span class="education-year">
                             LANGUAGES
@@ -690,34 +964,67 @@
 
                         <div class="language-stack">
 
-                            <div class="language-item">
-                                <span>Arabic</span>
-                                <small>Native</small>
-                            </div>
 
                             <div class="language-item">
-                                <span>Greek</span>
+
+                                <span>
+                                    Arabic
+                                </span>
+
+                                <small>
+                                    Native
+                                </small>
+
                             </div>
 
-                            <div class="language-item">
-                                <span>French</span>
-                            </div>
+
 
                             <div class="language-item">
-                                <span>English</span>
+
+                                <span>
+                                    Greek
+                                </span>
+
                             </div>
+
+
+
+                            <div class="language-item">
+
+                                <span>
+                                    French
+                                </span>
+
+                            </div>
+
+
+
+                            <div class="language-item">
+
+                                <span>
+                                    English
+                                </span>
+
+                            </div>
+
 
                         </div>
 
                     </article>
 
+
                 </div>
+
 
             </div>
 
         </section>
 
 
+
+        <!-- ==================================================
+             TRAINING
+        =================================================== -->
 
         <section
             class="training-section tracked-section"
@@ -726,17 +1033,19 @@
 
             <div class="container">
 
-                <div
-                    class="page-chapter-label page-label-dark reveal"
-                >
 
-                    <span>04</span>
+                <div class="page-chapter-label page-label-dark reveal">
+
+                    <span>
+                        04
+                    </span>
 
                     <span>
                         TRAINING
                     </span>
 
                 </div>
+
 
 
                 <div class="section-title-grid">
@@ -754,109 +1063,196 @@
                 </div>
 
 
+
                 <div class="training-grid">
+
+
+                    <!-- TRAINING 01 -->
 
                     <article class="training-card reveal">
 
+
                         <div class="training-top">
-                            <span class="training-year">2023</span>
-                            <span class="training-number">01</span>
+
+                            <span class="training-year">
+                                2023
+                            </span>
+
+                            <span class="training-number">
+                                01
+                            </span>
+
                         </div>
+
 
                         <h3>
                             Make Room for Empowerment
                         </h3>
 
+
                         <p class="training-subtitle">
+
                             Anti-Trafficking,
                             Gender & Protection
+
                         </p>
 
+
                         <div class="training-bottom">
+
                             <span>
                                 International Rescue Committee
                             </span>
-                            <small>SAFE HUT</small>
+
+                            <small>
+                                SAFE HUT
+                            </small>
+
                         </div>
+
 
                     </article>
 
 
+
+                    <!-- TRAINING 02 -->
+
                     <article class="training-card reveal">
 
+
                         <div class="training-top">
-                            <span class="training-year">2018</span>
-                            <span class="training-number">02</span>
+
+                            <span class="training-year">
+                                2018
+                            </span>
+
+                            <span class="training-number">
+                                02
+                            </span>
+
                         </div>
+
 
                         <h3>
                             Reception & Integration
                             of Migrants and Refugees
                         </h3>
 
+
                         <div class="training-bottom">
+
                             <span>
                                 Council of Europe
                             </span>
-                            <small>Athens</small>
+
+                            <small>
+                                Athens
+                            </small>
+
                         </div>
+
 
                     </article>
 
 
+
+                    <!-- TRAINING 03 -->
+
                     <article class="training-card training-featured reveal">
 
+
                         <div class="training-top">
-                            <span class="training-year">2017 — 2018</span>
-                            <span class="training-number">03</span>
+
+                            <span class="training-year">
+                                2017 — 2018
+                            </span>
+
+                            <span class="training-number">
+                                03
+                            </span>
+
                         </div>
+
 
                         <h3>
                             Cultural Mediation
                             & Interpretation
                         </h3>
 
+
                         <div class="training-bottom">
+
                             <span>
                                 ACCREF · European Union
                             </span>
-                            <small>21 Hours</small>
+
+                            <small>
+                                21 Hours
+                            </small>
+
                         </div>
+
 
                     </article>
 
 
+
+                    <!-- TRAINING 04 -->
+
                     <article class="training-card reveal">
 
+
                         <div class="training-top">
-                            <span class="training-year">2016</span>
-                            <span class="training-number">04</span>
+
+                            <span class="training-year">
+                                2016
+                            </span>
+
+                            <span class="training-number">
+                                04
+                            </span>
+
                         </div>
+
 
                         <h3>
                             REHEALTH
                         </h3>
 
+
                         <p class="training-subtitle">
                             Training Course for Health Mediators
                         </p>
 
+
                         <div class="training-bottom">
+
                             <span>
                                 International Organization for Migration
                             </span>
-                            <small>IOM</small>
+
+                            <small>
+                                IOM
+                            </small>
+
                         </div>
+
 
                     </article>
 
+
                 </div>
+
 
             </div>
 
         </section>
 
 
+
+        <!-- ==================================================
+             SKILLS
+        =================================================== -->
 
         <section
             class="skills-section tracked-section"
@@ -865,9 +1261,12 @@
 
             <div class="container">
 
+
                 <div class="page-chapter-label reveal">
 
-                    <span>05</span>
+                    <span>
+                        05
+                    </span>
 
                     <span>
                         SKILLS
@@ -876,7 +1275,9 @@
                 </div>
 
 
+
                 <div class="skills-layout">
+
 
                     <div class="skills-title">
 
@@ -893,41 +1294,98 @@
                     </div>
 
 
+
                     <div class="skills-list">
 
-                        <div class="skill-row reveal">
-                            <span>01</span>
-                            <strong>Empathy</strong>
-                        </div>
 
                         <div class="skill-row reveal">
-                            <span>02</span>
-                            <strong>Communication</strong>
+
+                            <span>
+                                01
+                            </span>
+
+                            <strong>
+                                Empathy
+                            </strong>
+
                         </div>
 
-                        <div class="skill-row reveal">
-                            <span>03</span>
-                            <strong>Negotiation</strong>
-                        </div>
+
 
                         <div class="skill-row reveal">
-                            <span>04</span>
-                            <strong>Organisation</strong>
+
+                            <span>
+                                02
+                            </span>
+
+                            <strong>
+                                Communication
+                            </strong>
+
                         </div>
 
-                        <div class="skill-row reveal">
-                            <span>05</span>
-                            <strong>Professionalism</strong>
-                        </div>
+
 
                         <div class="skill-row reveal">
-                            <span>06</span>
-                            <strong>Patience</strong>
+
+                            <span>
+                                03
+                            </span>
+
+                            <strong>
+                                Negotiation
+                            </strong>
+
                         </div>
+
+
+
+                        <div class="skill-row reveal">
+
+                            <span>
+                                04
+                            </span>
+
+                            <strong>
+                                Organisation
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="skill-row reveal">
+
+                            <span>
+                                05
+                            </span>
+
+                            <strong>
+                                Professionalism
+                            </strong>
+
+                        </div>
+
+
+
+                        <div class="skill-row reveal">
+
+                            <span>
+                                06
+                            </span>
+
+                            <strong>
+                                Patience
+                            </strong>
+
+                        </div>
+
 
                     </div>
 
+
                 </div>
+
 
             </div>
 
@@ -935,11 +1393,17 @@
 
 
 
+        <!-- ==================================================
+             CV
+        =================================================== -->
+
         <section class="cv-section">
 
             <div class="container">
 
+
                 <div class="cv-panel reveal">
+
 
                     <div class="cv-copy">
 
@@ -961,36 +1425,62 @@
                     </div>
 
 
+
                     <div class="cv-actions">
+
 
                         <a
                             href="assets/alice-malouhi-cv-gr.pdf"
                             class="cv-button"
                             target="_blank"
+                            rel="noopener noreferrer"
                         >
-                            <span>Ελληνικό CV</span>
-                            <strong>PDF ↗</strong>
+
+                            <span>
+                                Ελληνικό CV
+                            </span>
+
+                            <strong>
+                                PDF ↗
+                            </strong>
+
                         </a>
+
 
 
                         <a
                             href="assets/alice-malouhi-cv-en.pdf"
                             class="cv-button"
                             target="_blank"
+                            rel="noopener noreferrer"
                         >
-                            <span>English CV</span>
-                            <strong>PDF ↗</strong>
+
+                            <span>
+                                English CV
+                            </span>
+
+                            <strong>
+                                PDF ↗
+                            </strong>
+
                         </a>
+
 
                     </div>
 
+
                 </div>
+
 
             </div>
 
         </section>
 
 
+
+        <!-- ==================================================
+             CONTACT / CTA
+        =================================================== -->
 
         <section
             class="contact-section tracked-section"
@@ -999,18 +1489,23 @@
 
             <div class="container">
 
+
                 <div class="page-chapter-label reveal">
 
-                    <span>06</span>
+                    <span>
+                        06
+                    </span>
 
                     <span>
-                        START LEARNING
+                        START LEARNING ARABIC
                     </span>
 
                 </div>
 
 
+
                 <div class="contact-grid">
+
 
                     <div class="contact-title">
 
@@ -1027,44 +1522,84 @@
                     </div>
 
 
-                    <div
-                        class="contact-links reveal reveal-delay-1"
-                    >
+
+                    <div class="contact-links reveal reveal-delay-1">
+
 
                         <a
                             href="booking.html"
                             class="page-link"
                         >
-                            <small>LESSON REQUEST</small>
-                            <strong>Book a Lesson</strong>
-                            <span>→</span>
+
+                            <small>
+                                ARABIC LESSON REQUEST
+                            </small>
+
+                            <strong>
+                                Book an Arabic Lesson
+                            </strong>
+
+                            <span>
+                                →
+                            </span>
+
                         </a>
+
 
 
                         <a href="mailto:malouhialice@gmail.com">
-                            <small>EMAIL</small>
-                            <strong>malouhialice@gmail.com</strong>
-                            <span>↗</span>
+
+                            <small>
+                                EMAIL
+                            </small>
+
+                            <strong>
+                                malouhialice@gmail.com
+                            </strong>
+
+                            <span>
+                                ↗
+                            </span>
+
                         </a>
+
 
 
                         <a href="tel:+306980811711">
-                            <small>PHONE</small>
-                            <strong>+30 698 081 1711</strong>
-                            <span>↗</span>
+
+                            <small>
+                                PHONE
+                            </small>
+
+                            <strong>
+                                +30 698 081 1711
+                            </strong>
+
+                            <span>
+                                ↗
+                            </span>
+
                         </a>
+
 
                     </div>
 
+
                 </div>
+
 
             </div>
 
         </section>
 
+
     </main>
 
 
+
+    <!-- ==================================================
+         FOOTER
+    =================================================== -->
 
     <footer class="footer about-footer">
 
@@ -1086,7 +1621,13 @@
     </footer>
 
 
+
+    <!-- ==================================================
+         JAVASCRIPT
+    =================================================== -->
+
     <script src="script.js"></script>
+
 
 </body>
 

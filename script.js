@@ -1,605 +1,314 @@
-/* =========================================
-   ALICE MALOUHI WEBSITE
-========================================= */
+/* =========================================================
+   ALICE MALOUHI
+   ONLINE ARABIC LESSONS
+========================================================= */
 
 
-/* =========================================
+/* =========================================================
    GLOBAL ELEMENTS
-========================================= */
+========================================================= */
 
-const menuToggle =
-    document.getElementById(
-        "menuToggle"
-    );
+const menuToggle = document.getElementById("menuToggle");
+const menuOverlay = document.getElementById("menuOverlay");
 
 
-const menuOverlay =
-    document.getElementById(
-        "menuOverlay"
-    );
-
-
-
-/* =========================================
+/* =========================================================
    PACKAGE DATA
-========================================= */
+========================================================= */
 
 const packageDetails = {
 
     intro: {
-
-        name:
-            "Intro Session",
-
-        price:
-            10,
-
-        priceLabel:
-            "10€",
-
-        lessonCount:
-            1,
-
-        lessonDurationMinutes:
-            30,
-
-        durationLabel:
-            "30 minutes"
-
+        name: "Intro Session",
+        price: 10,
+        priceLabel: "10€",
+        lessonCount: 1,
+        lessonDurationMinutes: 30,
+        durationLabel: "30 minutes"
     },
-
 
     single: {
-
-        name:
-            "Single Lesson",
-
-        price:
-            20,
-
-        priceLabel:
-            "20€",
-
-        lessonCount:
-            1,
-
-        lessonDurationMinutes:
-            60,
-
-        durationLabel:
-            "1 × 60 minutes"
-
+        name: "Single Lesson",
+        price: 20,
+        priceLabel: "20€",
+        lessonCount: 1,
+        lessonDurationMinutes: 60,
+        durationLabel: "1 × 60 minutes"
     },
-
 
     progress: {
-
-        name:
-            "Progress Package",
-
-        price:
-            76,
-
-        priceLabel:
-            "76€",
-
-        lessonCount:
-            4,
-
-        lessonDurationMinutes:
-            60,
-
-        durationLabel:
-            "4 × 60 minutes"
-
+        name: "Progress Package",
+        price: 76,
+        priceLabel: "76€",
+        lessonCount: 4,
+        lessonDurationMinutes: 60,
+        durationLabel: "4 × 60 minutes"
     },
 
-
     commit: {
-
-        name:
-            "Commit Package",
-
-        price:
-            144,
-
-        priceLabel:
-            "144€",
-
-        lessonCount:
-            8,
-
-        lessonDurationMinutes:
-            60,
-
-        durationLabel:
-            "8 × 60 minutes"
-
+        name: "Commit Package",
+        price: 144,
+        priceLabel: "144€",
+        lessonCount: 8,
+        lessonDurationMinutes: 60,
+        durationLabel: "8 × 60 minutes"
     }
 
 };
 
 
-
-/* =========================================
+/* =========================================================
    PAGE LOAD
-========================================= */
+========================================================= */
 
-window.addEventListener(
+window.addEventListener("DOMContentLoaded", () => {
 
-    "DOMContentLoaded",
+    requestAnimationFrame(() => {
+        document.body.classList.add("page-ready");
+    });
 
-    () => {
+    createBookingCalendar();
 
+    handleInitialHash();
 
-        requestAnimationFrame(
+    preselectBookingOptions();
 
-            () => {
+    setupBookingSummary();
 
-                document.body
-                    .classList
-                    .add(
-                        "page-ready"
-                    );
+    setupConfirmationPage();
 
-            }
-
-        );
+});
 
 
-        createBookingCalendar();
-
-
-        handleInitialHash();
-
-
-        preselectBookingOptions();
-
-
-        setupBookingSummary();
-
-
-        setupConfirmationPage();
-
-    }
-
-);
-
-
-
-/* =========================================
+/* =========================================================
    INITIAL HASH
-========================================= */
+========================================================= */
 
 function handleInitialHash() {
 
-
-    if (
-        !window.location.hash
-    ) {
-
+    if (!window.location.hash) {
         return;
-
     }
 
-
-    const target =
-        document.querySelector(
-            window.location.hash
-        );
-
+    const target = document.querySelector(
+        window.location.hash
+    );
 
     if (!target) {
-
         return;
-
     }
 
+    setTimeout(() => {
 
-    setTimeout(
+        const headerOffset = 100;
 
-        () => {
+        const position =
+            target.getBoundingClientRect().top +
+            window.scrollY -
+            headerOffset;
 
+        window.scrollTo({
+            top: position,
+            behavior: "smooth"
+        });
 
-            const headerOffset =
-                100;
-
-
-            const position =
-                target
-                    .getBoundingClientRect()
-                    .top
-                +
-                window.scrollY
-                -
-                headerOffset;
-
-
-            window.scrollTo({
-
-                top:
-                    position,
-
-                behavior:
-                    "smooth"
-
-            });
-
-
-        },
-
-        450
-
-    );
+    }, 450);
 
 }
 
 
+/* =========================================================
+   FULLSCREEN MENU
+========================================================= */
 
-/* =========================================
-   MENU
-========================================= */
+if (menuToggle && menuOverlay) {
 
-if (
-    menuToggle &&
-    menuOverlay
-) {
+    menuToggle.addEventListener("click", () => {
 
+        const menuIsOpen =
+            menuOverlay.classList.toggle("open");
 
-    menuToggle.addEventListener(
+        menuToggle.classList.toggle(
+            "open",
+            menuIsOpen
+        );
 
-        "click",
+        document.body.classList.toggle(
+            "menu-open",
+            menuIsOpen
+        );
 
-        () => {
+        menuToggle.setAttribute(
+            "aria-expanded",
+            String(menuIsOpen)
+        );
 
-
-            const menuIsOpen =
-                menuOverlay
-                    .classList
-                    .toggle(
-                        "open"
-                    );
-
-
-            menuToggle
-                .classList
-                .toggle(
-                    "open"
-                );
-
-
-            document.body
-                .classList
-                .toggle(
-                    "menu-open",
-                    menuIsOpen
-                );
-
-
-            menuToggle.setAttribute(
-
-                "aria-expanded",
-
-                menuIsOpen
-
-            );
-
-        }
-
-    );
-
+    });
 
 
     const menuLinks =
-        menuOverlay
-            .querySelectorAll(
-                "a"
-            );
+        menuOverlay.querySelectorAll("a");
+
+    menuLinks.forEach((link) => {
+
+        link.addEventListener("click", () => {
+            closeMenu();
+        });
+
+    });
 
 
-    menuLinks.forEach(
+    document.addEventListener("keydown", (event) => {
 
-        (link) => {
-
-
-            link.addEventListener(
-
-                "click",
-
-                () => {
-
-                    closeMenu();
-
-                }
-
-            );
-
+        if (
+            event.key === "Escape" &&
+            menuOverlay.classList.contains("open")
+        ) {
+            closeMenu();
         }
 
-    );
-
-
-
-    document.addEventListener(
-
-        "keydown",
-
-        (event) => {
-
-
-            if (
-
-                event.key ===
-                    "Escape"
-
-                &&
-
-                menuOverlay
-                    .classList
-                    .contains(
-                        "open"
-                    )
-
-            ) {
-
-                closeMenu();
-
-            }
-
-        }
-
-    );
+    });
 
 }
-
 
 
 function closeMenu() {
 
-
-    if (
-        !menuToggle ||
-        !menuOverlay
-    ) {
-
+    if (!menuToggle || !menuOverlay) {
         return;
-
     }
 
+    menuOverlay.classList.remove("open");
 
-    menuOverlay
-        .classList
-        .remove(
-            "open"
-        );
+    menuToggle.classList.remove("open");
 
-
-    menuToggle
-        .classList
-        .remove(
-            "open"
-        );
-
-
-    document.body
-        .classList
-        .remove(
-            "menu-open"
-        );
-
+    document.body.classList.remove("menu-open");
 
     menuToggle.setAttribute(
-
         "aria-expanded",
-
         "false"
-
     );
 
 }
 
 
-
-/* =========================================
-   REVEAL
-========================================= */
+/* =========================================================
+   REVEAL ON SCROLL
+========================================================= */
 
 const revealElements =
-    document.querySelectorAll(
-        ".reveal"
-    );
+    document.querySelectorAll(".reveal");
 
 
-if (
-    "IntersectionObserver"
-    in window
-) {
-
+if ("IntersectionObserver" in window) {
 
     const revealObserver =
         new IntersectionObserver(
+            (entries, observer) => {
 
-            (
-                entries,
-                observer
-            ) => {
+                entries.forEach((entry) => {
 
+                    if (entry.isIntersecting) {
 
-                entries.forEach(
+                        entry.target.classList.add(
+                            "visible"
+                        );
 
-                    (entry) => {
-
-
-                        if (
-                            entry.isIntersecting
-                        ) {
-
-
+                        observer.unobserve(
                             entry.target
-                                .classList
-                                .add(
-                                    "visible"
-                                );
-
-
-                            observer.unobserve(
-                                entry.target
-                            );
-
-                        }
+                        );
 
                     }
 
-                );
+                });
 
             },
-
             {
-
-                threshold:
-                    0.12,
-
+                threshold: 0.12,
                 rootMargin:
                     "0px 0px -40px 0px"
-
             }
-
         );
 
 
-    revealElements.forEach(
+    revealElements.forEach((element) => {
 
-        (element) => {
+        revealObserver.observe(element);
 
-            revealObserver
-                .observe(
-                    element
-                );
-
-        }
-
-    );
-
+    });
 
 } else {
 
+    revealElements.forEach((element) => {
 
-    revealElements.forEach(
+        element.classList.add("visible");
 
-        (element) => {
-
-            element
-                .classList
-                .add(
-                    "visible"
-                );
-
-        }
-
-    );
+    });
 
 }
 
 
-
-/* =========================================
+/* =========================================================
    PAGE TRANSITIONS
-========================================= */
+========================================================= */
 
 const pageLinks =
-    document.querySelectorAll(
-        ".page-link"
-    );
+    document.querySelectorAll(".page-link");
 
 
-pageLinks.forEach(
+pageLinks.forEach((link) => {
 
-    (link) => {
+    link.addEventListener("click", (event) => {
 
-
-        link.addEventListener(
-
-            "click",
-
-            (event) => {
+        const href =
+            link.getAttribute("href");
 
 
-                const href =
-                    link.getAttribute(
-                        "href"
-                    );
+        if (
+            !href ||
+            href.startsWith("#")
+        ) {
+            return;
+        }
 
 
-                if (
-                    !href ||
-                    href.startsWith(
-                        "#"
-                    )
-                ) {
-
-                    return;
-
-                }
+        if (
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+        ) {
+            return;
+        }
 
 
-                if (
-                    event.ctrlKey ||
-                    event.metaKey ||
-                    event.shiftKey ||
-                    event.altKey
-                ) {
-
-                    return;
-
-                }
+        if (link.target === "_blank") {
+            return;
+        }
 
 
-                if (
-                    link.target ===
-                    "_blank"
-                ) {
-
-                    return;
-
-                }
+        event.preventDefault();
 
 
-                event.preventDefault();
-
-
-                document.body
-                    .classList
-                    .add(
-                        "page-leaving"
-                    );
-
-
-                setTimeout(
-
-                    () => {
-
-                        window.location.href =
-                            href;
-
-                    },
-
-                    420
-
-                );
-
-            }
-
+        document.body.classList.add(
+            "page-leaving"
         );
 
-    }
 
-);
+        setTimeout(() => {
+
+            window.location.href = href;
+
+        }, 420);
+
+    });
+
+});
 
 
-
-/* =========================================
-   SAME PAGE LINKS
-========================================= */
+/* =========================================================
+   SAME-PAGE LINKS
+========================================================= */
 
 const anchorLinks =
     document.querySelectorAll(
@@ -607,83 +316,53 @@ const anchorLinks =
     );
 
 
-anchorLinks.forEach(
+anchorLinks.forEach((link) => {
 
-    (link) => {
+    link.addEventListener("click", (event) => {
 
-
-        link.addEventListener(
-
-            "click",
-
-            (event) => {
+        const targetId =
+            link.getAttribute("href");
 
 
-                const targetId =
-                    link.getAttribute(
-                        "href"
-                    );
+        if (
+            !targetId ||
+            targetId === "#"
+        ) {
+            return;
+        }
 
 
-                if (
-                    !targetId ||
-                    targetId === "#"
-                ) {
-
-                    return;
-
-                }
+        const target =
+            document.querySelector(targetId);
 
 
-                const target =
-                    document.querySelector(
-                        targetId
-                    );
+        if (!target) {
+            return;
+        }
 
 
-                if (!target) {
-
-                    return;
-
-                }
+        event.preventDefault();
 
 
-                event.preventDefault();
+        const targetPosition =
+            target.getBoundingClientRect().top +
+            window.scrollY -
+            100;
 
 
-                const targetPosition =
-                    target
-                        .getBoundingClientRect()
-                        .top
-                    +
-                    window.scrollY
-                    -
-                    100;
+        window.scrollTo({
+            top: targetPosition,
+            behavior: "smooth"
+        });
+
+    });
+
+});
 
 
-                window.scrollTo({
-
-                    top:
-                        targetPosition,
-
-                    behavior:
-                        "smooth"
-
-                });
-
-            }
-
-        );
-
-    }
-
-);
-
-
-
-/* =========================================
-   ABOUT ACTIVE CHAPTER
-========================================= */
+/* =========================================================
+   ABOUT PAGE ACTIVE CHAPTER
+========================================================= */
 
 const trackedSections =
     document.querySelectorAll(
@@ -702,119 +381,73 @@ if (
     chapterDots.length > 0
 ) {
 
+    const updateChapter = () => {
 
-    const updateChapter =
-        () => {
-
-
-            let currentSection =
-                trackedSections[0]
-                    .getAttribute(
-                        "id"
-                    );
+        let currentSection =
+            trackedSections[0].getAttribute("id");
 
 
-            trackedSections.forEach(
+        trackedSections.forEach((section) => {
 
-                (section) => {
-
-
-                    const rectangle =
-                        section
-                            .getBoundingClientRect();
+            const rectangle =
+                section.getBoundingClientRect();
 
 
-                    if (
+            if (
+                rectangle.top <=
+                    window.innerHeight * 0.42 &&
+                rectangle.bottom >
+                    window.innerHeight * 0.42
+            ) {
 
-                        rectangle.top <=
-                            window.innerHeight *
-                                0.42
+                currentSection =
+                    section.getAttribute("id");
 
-                        &&
+            }
 
-                        rectangle.bottom >
-                            window.innerHeight *
-                                0.42
-
-                    ) {
+        });
 
 
-                        currentSection =
-                            section
-                                .getAttribute(
-                                    "id"
-                                );
+        chapterDots.forEach((dot) => {
 
-                    }
-
-                }
-
+            dot.classList.toggle(
+                "active",
+                dot.dataset.section ===
+                    currentSection
             );
 
-
-            chapterDots.forEach(
-
-                (dot) => {
+        });
 
 
-                    dot.classList
-                        .toggle(
-
-                            "active",
-
-                            dot.dataset.section ===
-                                currentSection
-
-                        );
-
-                }
-
-            );
+        const lightSections = [
+            "experience",
+            "education",
+            "training"
+        ];
 
 
-            const lightSections =
-                [
-                    "experience",
-                    "education",
-                    "training"
-                ];
+        document.body.classList.toggle(
+            "light-chapter",
+            lightSections.includes(
+                currentSection
+            )
+        );
 
-
-            document.body
-                .classList
-                .toggle(
-
-                    "light-chapter",
-
-                    lightSections
-                        .includes(
-                            currentSection
-                        )
-
-                );
-
-        };
+    };
 
 
     window.addEventListener(
-
         "scroll",
-
         updateChapter,
-
         {
             passive: true
         }
-
     );
 
 
     window.addEventListener(
-
         "resize",
-
         updateChapter
-
     );
 
 
@@ -823,13 +456,11 @@ if (
 }
 
 
-
-/* =========================================
-   CREATE PREFERRED DATE CALENDAR
-========================================= */
+/* =========================================================
+   CREATE BOOKING CALENDAR
+========================================================= */
 
 function createBookingCalendar() {
-
 
     const bookingCalendar =
         document.getElementById(
@@ -838,22 +469,16 @@ function createBookingCalendar() {
 
 
     if (!bookingCalendar) {
-
         return;
-
     }
 
 
-    bookingCalendar.innerHTML =
-        "";
+    bookingCalendar.innerHTML = "";
 
 
-    const today =
-        new Date();
+    const today = new Date();
 
-
-    const totalDays =
-        14;
+    const totalDays = 14;
 
 
     for (
@@ -862,35 +487,24 @@ function createBookingCalendar() {
         index++
     ) {
 
-
-        const date =
-            new Date(
-                today
-            );
+        const date = new Date(today);
 
 
         date.setDate(
-            today.getDate() +
-            index
+            today.getDate() + index
         );
 
 
         const value =
-            formatDateForValue(
-                date
-            );
+            formatDateForValue(date);
 
 
         const dayName =
             date.toLocaleDateString(
-
                 "en-GB",
-
                 {
-                    weekday:
-                        "short"
+                    weekday: "short"
                 }
-
             );
 
 
@@ -900,38 +514,22 @@ function createBookingCalendar() {
 
         const month =
             date.toLocaleDateString(
-
                 "en-GB",
-
                 {
-                    month:
-                        "short"
+                    month: "short"
                 }
-
             );
 
 
         const displayDate =
             date.toLocaleDateString(
-
                 "el-GR",
-
                 {
-
-                    weekday:
-                        "long",
-
-                    day:
-                        "numeric",
-
-                    month:
-                        "long",
-
-                    year:
-                        "numeric"
-
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
                 }
-
             );
 
 
@@ -945,55 +543,49 @@ function createBookingCalendar() {
             "calendar-option";
 
 
-        label.innerHTML =
-            `
+        label.innerHTML = `
 
-                <input
-                    type="radio"
-                    name="preferredDate"
-                    value="${escapeHtml(value)}"
-                    data-display-date="${escapeHtml(displayDate)}"
-                    required
-                >
+            <input
+                type="radio"
+                name="preferredDate"
+                value="${escapeHtml(value)}"
+                data-display-date="${escapeHtml(displayDate)}"
+                required
+            >
 
-                <span class="calendar-card">
+            <span class="calendar-card">
 
-                    <span class="calendar-day">
-                        ${escapeHtml(dayName)}
-                    </span>
-
-                    <strong class="calendar-date-number">
-                        ${dayNumber}
-                    </strong>
-
-                    <span class="calendar-month">
-                        ${escapeHtml(month)}
-                    </span>
-
+                <span class="calendar-day">
+                    ${escapeHtml(dayName)}
                 </span>
 
-            `;
+                <strong class="calendar-date-number">
+                    ${dayNumber}
+                </strong>
+
+                <span class="calendar-month">
+                    ${escapeHtml(month)}
+                </span>
+
+            </span>
+
+        `;
 
 
-        bookingCalendar
-            .appendChild(
-                label
-            );
+        bookingCalendar.appendChild(
+            label
+        );
 
     }
 
 }
 
 
-
-/* =========================================
+/* =========================================================
    DATE FORMAT
-========================================= */
+========================================================= */
 
-function formatDateForValue(
-    date
-) {
-
+function formatDateForValue(date) {
 
     const year =
         date.getFullYear();
@@ -1002,37 +594,31 @@ function formatDateForValue(
     const month =
         String(
             date.getMonth() + 1
-        )
-            .padStart(
-                2,
-                "0"
-            );
+        ).padStart(
+            2,
+            "0"
+        );
 
 
     const day =
         String(
             date.getDate()
-        )
-            .padStart(
-                2,
-                "0"
-            );
+        ).padStart(
+            2,
+            "0"
+        );
 
 
-    return (
-        `${year}-${month}-${day}`
-    );
+    return `${year}-${month}-${day}`;
 
 }
 
 
-
-/* =========================================
-   PRESELECT URL OPTIONS
-========================================= */
+/* =========================================================
+   PRESELECT BOOKING OPTIONS
+========================================================= */
 
 function preselectBookingOptions() {
-
 
     const bookingForm =
         document.getElementById(
@@ -1041,9 +627,7 @@ function preselectBookingOptions() {
 
 
     if (!bookingForm) {
-
         return;
-
     }
 
 
@@ -1053,120 +637,59 @@ function preselectBookingOptions() {
         );
 
 
-    /* LANGUAGE */
+    /* =====================================================
+       LANGUAGE
+       Arabic is now the ONLY available lesson language.
+    ===================================================== */
 
-    const language =
-        params.get(
-            "language"
+    const arabicInput =
+        bookingForm.querySelector(
+            'input[name="language"][value="Arabic"]'
         );
 
 
-    if (language) {
-
-
-        const normalizedLanguage =
-            language
-                .toLowerCase();
-
-
-        let languageValue =
-            null;
-
-
-        if (
-            normalizedLanguage ===
-            "french"
-        ) {
-
-            languageValue =
-                "French";
-
-        }
-
-
-        if (
-            normalizedLanguage ===
-            "arabic"
-        ) {
-
-            languageValue =
-                "Arabic";
-
-        }
-
-
-        if (languageValue) {
-
-
-            const input =
-                bookingForm
-                    .querySelector(
-
-                        `input[name="language"][value="${languageValue}"]`
-
-                    );
-
-
-            if (input) {
-
-                input.checked =
-                    true;
-
-            }
-
-        }
-
+    if (arabicInput) {
+        arabicInput.checked = true;
     }
 
 
-
-    /* PACKAGE */
+    /* =====================================================
+       PACKAGE FROM URL
+       Example:
+       booking.html?package=progress
+    ===================================================== */
 
     const packageName =
-        params.get(
-            "package"
-        );
+        params.get("package");
 
 
-    const allowedPackages =
-        [
-            "intro",
-            "single",
-            "progress",
-            "commit"
-        ];
+    const allowedPackages = [
+        "intro",
+        "single",
+        "progress",
+        "commit"
+    ];
 
 
     if (
-
         packageName &&
-
         allowedPackages.includes(
             packageName.toLowerCase()
         )
-
     ) {
 
-
         const packageValue =
-            packageName
-                .toLowerCase();
+            packageName.toLowerCase();
 
 
         const input =
-            bookingForm
-                .querySelector(
-
-                    `input[name="package"][value="${packageValue}"]`
-
-                );
+            bookingForm.querySelector(
+                `input[name="package"][value="${packageValue}"]`
+            );
 
 
         if (input) {
-
-            input.checked =
-                true;
-
+            input.checked = true;
         }
 
     }
@@ -1174,13 +697,11 @@ function preselectBookingOptions() {
 }
 
 
-
-/* =========================================
+/* =========================================================
    LIVE BOOKING SUMMARY
-========================================= */
+========================================================= */
 
 function setupBookingSummary() {
-
 
     const form =
         document.getElementById(
@@ -1189,9 +710,7 @@ function setupBookingSummary() {
 
 
     if (!form) {
-
         return;
-
     }
 
 
@@ -1250,185 +769,187 @@ function setupBookingSummary() {
     };
 
 
-    const update =
-        () => {
+    const update = () => {
+
+        /* LANGUAGE */
+
+        if (elements.language) {
+            elements.language.textContent =
+                "Arabic";
+        }
 
 
-            const language =
-                form.querySelector(
-                    'input[name="language"]:checked'
-                );
+        /* PACKAGE */
+
+        const packageInput =
+            form.querySelector(
+                'input[name="package"]:checked'
+            );
 
 
-            if (elements.language) {
+        if (
+            packageInput &&
+            packageDetails[
+                packageInput.value
+            ]
+        ) {
 
-                elements.language
-                    .textContent =
-                    language
-                        ? language.value
-                        : "—";
-
-            }
-
-
-
-            const packageInput =
-                form.querySelector(
-                    'input[name="package"]:checked'
-                );
-
-
-            if (
-                packageInput &&
+            const details =
                 packageDetails[
                     packageInput.value
-                ]
-            ) {
+                ];
 
 
-                const details =
-                    packageDetails[
-                        packageInput.value
-                    ];
-
-
+            if (elements.package) {
                 elements.package.textContent =
                     details.name;
+            }
 
 
+            if (elements.price) {
                 elements.price.textContent =
                     details.priceLabel;
+            }
 
 
+            if (elements.duration) {
                 elements.duration.textContent =
                     details.durationLabel;
+            }
 
+        } else {
 
-            } else {
-
-
-                if (elements.package) {
-                    elements.package.textContent = "—";
-                }
-
-
-                if (elements.price) {
-                    elements.price.textContent = "—";
-                }
-
-
-                if (elements.duration) {
-                    elements.duration.textContent = "—";
-                }
-
+            if (elements.package) {
+                elements.package.textContent =
+                    "—";
             }
 
 
-
-            const level =
-                form.querySelector(
-                    '[name="level"]'
-                );
-
-
-            if (elements.level) {
-
-                elements.level.textContent =
-                    level &&
-                    level.value
-                        ? level.value
-                        : "—";
-
+            if (elements.price) {
+                elements.price.textContent =
+                    "—";
             }
 
 
-
-            const goal =
-                form.querySelector(
-                    'input[name="goal"]:checked'
-                );
-
-
-            if (elements.goal) {
-
-                elements.goal.textContent =
-                    goal
-                        ? goal.value
-                        : "—";
-
+            if (elements.duration) {
+                elements.duration.textContent =
+                    "—";
             }
 
+        }
 
 
-            const date =
-                form.querySelector(
-                    'input[name="preferredDate"]:checked'
-                );
+        /* LEVEL */
+
+        const level =
+            form.querySelector(
+                '[name="level"]'
+            );
 
 
-            if (elements.date) {
+        if (elements.level) {
 
-                elements.date.textContent =
-                    date
-                        ? date.dataset.displayDate
-                        : "—";
+            elements.level.textContent =
+                level &&
+                level.value
+                    ? level.value
+                    : "—";
 
-            }
-
-
-
-            const time =
-                form.querySelector(
-                    'input[name="preferredTime"]:checked'
-                );
+        }
 
 
-            if (elements.time) {
+        /* GOAL */
 
-                elements.time.textContent =
-                    time
-                        ? time.value
-                        : "—";
-
-            }
+        const goal =
+            form.querySelector(
+                'input[name="goal"]:checked'
+            );
 
 
+        if (elements.goal) {
 
-            const name =
-                form.querySelector(
-                    '[name="name"]'
-                );
+            elements.goal.textContent =
+                goal
+                    ? goal.value
+                    : "—";
 
-
-            if (elements.student) {
-
-                elements.student.textContent =
-                    name &&
-                    name.value.trim()
-                        ? name.value.trim()
-                        : "Your name";
-
-            }
+        }
 
 
+        /* DATE */
 
-            const email =
-                form.querySelector(
-                    '[name="email"]'
-                );
+        const date =
+            form.querySelector(
+                'input[name="preferredDate"]:checked'
+            );
 
 
-            if (elements.email) {
+        if (elements.date) {
 
-                elements.email.textContent =
-                    email &&
-                    email.value.trim()
-                        ? email.value.trim()
-                        : "your@email.com";
+            elements.date.textContent =
+                date
+                    ? date.dataset.displayDate
+                    : "—";
 
-            }
+        }
 
-        };
+
+        /* TIME */
+
+        const time =
+            form.querySelector(
+                'input[name="preferredTime"]:checked'
+            );
+
+
+        if (elements.time) {
+
+            elements.time.textContent =
+                time
+                    ? time.value
+                    : "—";
+
+        }
+
+
+        /* STUDENT NAME */
+
+        const name =
+            form.querySelector(
+                '[name="name"]'
+            );
+
+
+        if (elements.student) {
+
+            elements.student.textContent =
+                name &&
+                name.value.trim()
+                    ? name.value.trim()
+                    : "Your name";
+
+        }
+
+
+        /* EMAIL */
+
+        const email =
+            form.querySelector(
+                '[name="email"]'
+            );
+
+
+        if (elements.email) {
+
+            elements.email.textContent =
+                email &&
+                email.value.trim()
+                    ? email.value.trim()
+                    : "your@email.com";
+
+        }
+
+    };
 
 
     form.addEventListener(
@@ -1448,16 +969,13 @@ function setupBookingSummary() {
 }
 
 
-
-/* =========================================
+/* =========================================================
    GENERATE BOOKING REFERENCE
-========================================= */
+========================================================= */
 
 function generateBookingReference() {
 
-
-    const now =
-        new Date();
+    const now = new Date();
 
 
     const year =
@@ -1469,21 +987,19 @@ function generateBookingReference() {
     const month =
         String(
             now.getMonth() + 1
-        )
-            .padStart(
-                2,
-                "0"
-            );
+        ).padStart(
+            2,
+            "0"
+        );
 
 
     const day =
         String(
             now.getDate()
-        )
-            .padStart(
-                2,
-                "0"
-            );
+        ).padStart(
+            2,
+            "0"
+        );
 
 
     const characters =
@@ -1491,9 +1007,7 @@ function generateBookingReference() {
 
 
     const randomValues =
-        new Uint32Array(
-            6
-        );
+        new Uint32Array(6);
 
 
     crypto.getRandomValues(
@@ -1501,24 +1015,18 @@ function generateBookingReference() {
     );
 
 
-    let randomPart =
-        "";
+    let randomPart = "";
 
 
-    randomValues.forEach(
+    randomValues.forEach((value) => {
 
-        (value) => {
+        randomPart +=
+            characters[
+                value %
+                characters.length
+            ];
 
-
-            randomPart +=
-                characters[
-                    value %
-                    characters.length
-                ];
-
-        }
-
-    );
+    });
 
 
     return (
@@ -1528,17 +1036,14 @@ function generateBookingReference() {
 }
 
 
-
-/* =========================================
-   GET SUPABASE CONFIG
-========================================= */
+/* =========================================================
+   SUPABASE CONFIGURATION
+========================================================= */
 
 function getBookingConfig() {
 
-
     const config =
-        window
-            .ALICE_BOOKING_CONFIG;
+        window.ALICE_BOOKING_CONFIG;
 
 
     if (!config) {
@@ -1564,16 +1069,14 @@ function getBookingConfig() {
     const key =
         String(
             config.supabasePublishableKey || ""
-        )
-            .trim();
+        ).trim();
 
 
     const tableName =
         String(
             config.tableName ||
             "bookings"
-        )
-            .trim();
+        ).trim();
 
 
     if (
@@ -1604,6 +1107,11 @@ function getBookingConfig() {
     }
 
 
+    /*
+        Never allow a Supabase secret key
+        inside frontend/browser JavaScript.
+    */
+
     if (
         key.startsWith(
             "sb_secret_"
@@ -1618,25 +1126,19 @@ function getBookingConfig() {
 
 
     return {
-
         supabaseUrl,
         key,
         tableName
-
     };
 
 }
 
 
+/* =========================================================
+   INSERT BOOKING INTO SUPABASE
+========================================================= */
 
-/* =========================================
-   INSERT BOOKING
-========================================= */
-
-async function insertBooking(
-    payload
-) {
-
+async function insertBooking(payload) {
 
     const config =
         getBookingConfig();
@@ -1648,16 +1150,11 @@ async function insertBooking(
 
     const response =
         await fetch(
-
             endpoint,
-
             {
-
-                method:
-                    "POST",
+                method: "POST",
 
                 headers: {
-
                     "apikey":
                         config.key,
 
@@ -1666,30 +1163,23 @@ async function insertBooking(
 
                     "Prefer":
                         "return=minimal"
-
                 },
 
                 body:
                     JSON.stringify(
                         payload
                     )
-
             }
-
         );
 
 
-    if (
-        !response.ok
-    ) {
-
+    if (!response.ok) {
 
         let errorMessage =
             "The booking could not be saved.";
 
 
         try {
-
 
             const errorBody =
                 await response.json();
@@ -1705,12 +1195,10 @@ async function insertBooking(
 
             }
 
-
         } catch {
 
-
             /*
-                Keep generic error.
+                Keep generic error message.
             */
 
         }
@@ -1736,15 +1224,11 @@ async function insertBooking(
 }
 
 
-
-/* =========================================
+/* =========================================================
    SUBMIT BUTTON STATE
-========================================= */
+========================================================= */
 
-function setBookingLoading(
-    loading
-) {
-
+function setBookingLoading(loading) {
 
     const button =
         document.getElementById(
@@ -1753,14 +1237,11 @@ function setBookingLoading(
 
 
     if (!button) {
-
         return;
-
     }
 
 
-    button.disabled =
-        loading;
+    button.disabled = loading;
 
 
     button.classList.toggle(
@@ -1771,10 +1252,9 @@ function setBookingLoading(
 }
 
 
-
-/* =========================================
-   BOOKING FORM SUBMIT
-========================================= */
+/* =========================================================
+   BOOKING FORM
+========================================================= */
 
 const lessonBookingForm =
     document.getElementById(
@@ -1788,494 +1268,453 @@ const bookingFormStatus =
     );
 
 
-if (
-    lessonBookingForm
-) {
+if (lessonBookingForm) {
+
+    lessonBookingForm.addEventListener(
+        "submit",
+        async (event) => {
+
+            event.preventDefault();
 
 
-    lessonBookingForm
-        .addEventListener(
+            /* =================================================
+               BOT / HONEYPOT
+            ================================================= */
 
-            "submit",
-
-            async (event) => {
-
-
-                event.preventDefault();
-
-
-
-                /* BOT HONEYPOT */
-
-                const honeypot =
-                    lessonBookingForm
-                        .querySelector(
-                            '[name="website"]'
-                        );
-
-
-                if (
-                    honeypot &&
-                    honeypot.value.trim()
-                ) {
-
-                    return;
-
-                }
-
-
-
-                /* HTML VALIDATION */
-
-                if (
-                    !lessonBookingForm
-                        .checkValidity()
-                ) {
-
-
-                    lessonBookingForm
-                        .reportValidity();
-
-
-                    if (
-                        bookingFormStatus
-                    ) {
-
-
-                        bookingFormStatus
-                            .textContent =
-                            "Παρακαλώ συμπλήρωσε όλα τα υποχρεωτικά πεδία.";
-
-
-                        bookingFormStatus
-                            .className =
-                            "form-status error";
-
-                    }
-
-
-                    return;
-
-                }
-
-
-
-                setBookingLoading(
-                    true
+            const honeypot =
+                lessonBookingForm.querySelector(
+                    '[name="website"]'
                 );
 
 
-                if (
-                    bookingFormStatus
-                ) {
+            if (
+                honeypot &&
+                honeypot.value.trim()
+            ) {
+                return;
+            }
 
 
-                    bookingFormStatus
-                        .textContent =
-                        "Καταχώρηση αιτήματος...";
+            /* =================================================
+               HTML VALIDATION
+            ================================================= */
+
+            if (
+                !lessonBookingForm.checkValidity()
+            ) {
+
+                lessonBookingForm.reportValidity();
 
 
-                    bookingFormStatus
-                        .className =
-                        "form-status";
+                if (bookingFormStatus) {
+
+                    bookingFormStatus.textContent =
+                        "Παρακαλώ συμπλήρωσε όλα τα υποχρεωτικά πεδία.";
+
+
+                    bookingFormStatus.className =
+                        "form-status error";
 
                 }
 
 
+                return;
+
+            }
+
+
+            setBookingLoading(true);
+
+
+            if (bookingFormStatus) {
+
+                bookingFormStatus.textContent =
+                    "Καταχώρηση αιτήματος...";
+
+
+                bookingFormStatus.className =
+                    "form-status";
+
+            }
+
+
+            try {
+
+                const formData =
+                    new FormData(
+                        lessonBookingForm
+                    );
+
+
+                /* =================================================
+                   LANGUAGE
+                   IMPORTANT:
+                   This website accepts ONLY Arabic lessons.
+                ================================================= */
+
+                const language =
+                    "Arabic";
+
+
+                /* =================================================
+                   PACKAGE
+                ================================================= */
+
+                const packageKey =
+                    formData.get(
+                        "package"
+                    );
+
+
+                const selectedPackage =
+                    packageDetails[
+                        packageKey
+                    ];
+
+
+                if (!selectedPackage) {
+
+                    throw new Error(
+                        "Invalid lesson package."
+                    );
+
+                }
+
+
+                /* =================================================
+                   DATE
+                ================================================= */
+
+                const dateInput =
+                    lessonBookingForm.querySelector(
+                        'input[name="preferredDate"]:checked'
+                    );
+
+
+                const preferredDate =
+                    formData.get(
+                        "preferredDate"
+                    );
+
+
+                const preferredDateDisplay =
+                    dateInput
+                        ? dateInput.dataset.displayDate
+                        : preferredDate;
+
+
+                /* =================================================
+                   TIME
+                ================================================= */
+
+                const preferredTime =
+                    formData.get(
+                        "preferredTime"
+                    );
+
+
+                /* =================================================
+                   STUDENT DATA
+                ================================================= */
+
+                const name =
+                    String(
+                        formData.get(
+                            "name"
+                        ) || ""
+                    ).trim();
+
+
+                const email =
+                    String(
+                        formData.get(
+                            "email"
+                        ) || ""
+                    ).trim();
+
+
+                const phoneRaw =
+                    String(
+                        formData.get(
+                            "phone"
+                        ) || ""
+                    ).trim();
+
+
+                const messageRaw =
+                    String(
+                        formData.get(
+                            "message"
+                        ) || ""
+                    ).trim();
+
+
+                const privacyAccepted =
+                    formData.get(
+                        "privacyAccepted"
+                    ) === "on";
+
+
+                if (!privacyAccepted) {
+
+                    throw new Error(
+                        "Please accept the privacy notice."
+                    );
+
+                }
+
+
+                /* =================================================
+                   BOOKING REFERENCE
+                ================================================= */
+
+                let bookingReference =
+                    generateBookingReference();
+
+
+                /* =================================================
+                   DATABASE PAYLOAD
+                ================================================= */
+
+                const payload = {
+
+                    booking_reference:
+                        bookingReference,
+
+                    student_name:
+                        name,
+
+                    student_email:
+                        email,
+
+                    student_phone:
+                        phoneRaw || null,
+
+                    contact_preference:
+                        formData.get(
+                            "contactPreference"
+                        ),
+
+                    /*
+                        Arabic is fixed here.
+                        French can no longer be submitted.
+                    */
+
+                    language:
+                        language,
+
+                    package_code:
+                        packageKey,
+
+                    package_name:
+                        selectedPackage.name,
+
+                    price_eur:
+                        selectedPackage.price,
+
+                    lesson_count:
+                        selectedPackage.lessonCount,
+
+                    lesson_duration_minutes:
+                        selectedPackage.lessonDurationMinutes,
+
+                    level:
+                        formData.get(
+                            "level"
+                        ),
+
+                    goal:
+                        formData.get(
+                            "goal"
+                        ),
+
+                    preferred_date:
+                        preferredDate,
+
+                    preferred_time:
+                        `${preferredTime}:00`,
+
+                    message:
+                        messageRaw || null,
+
+                    privacy_accepted:
+                        true,
+
+                    privacy_accepted_at:
+                        new Date().toISOString(),
+
+                    status:
+                        "pending"
+
+                };
+
+
+                /* =================================================
+                   SAVE TO SUPABASE
+
+                   409 = extremely unlikely duplicate
+                   booking reference.
+
+                   If it happens, generate a new reference
+                   and retry once.
+                ================================================= */
 
                 try {
 
+                    await insertBooking(
+                        payload
+                    );
 
-                    const formData =
-                        new FormData(
-                            lessonBookingForm
-                        );
-
-
-                    const language =
-                        formData.get(
-                            "language"
-                        );
-
-
-                    const packageKey =
-                        formData.get(
-                            "package"
-                        );
-
-
-                    const selectedPackage =
-                        packageDetails[
-                            packageKey
-                        ];
-
+                } catch (error) {
 
                     if (
-                        !selectedPackage
+                        error.status === 409
                     ) {
 
-                        throw new Error(
-                            "Invalid lesson package."
-                        );
-
-                    }
+                        bookingReference =
+                            generateBookingReference();
 
 
-
-                    const dateInput =
-                        lessonBookingForm
-                            .querySelector(
-                                'input[name="preferredDate"]:checked'
-                            );
-
-
-                    const preferredDate =
-                        formData.get(
-                            "preferredDate"
-                        );
-
-
-                    const preferredDateDisplay =
-                        dateInput
-                            ? dateInput.dataset.displayDate
-                            : preferredDate;
-
-
-
-                    const preferredTime =
-                        formData.get(
-                            "preferredTime"
-                        );
-
-
-                    const name =
-                        String(
-                            formData.get(
-                                "name"
-                            ) || ""
-                        )
-                            .trim();
-
-
-                    const email =
-                        String(
-                            formData.get(
-                                "email"
-                            ) || ""
-                        )
-                            .trim();
-
-
-                    const phoneRaw =
-                        String(
-                            formData.get(
-                                "phone"
-                            ) || ""
-                        )
-                            .trim();
-
-
-                    const messageRaw =
-                        String(
-                            formData.get(
-                                "message"
-                            ) || ""
-                        )
-                            .trim();
-
-
-                    const privacyAccepted =
-                        formData.get(
-                            "privacyAccepted"
-                        ) ===
-                        "on";
-
-
-                    if (
-                        !privacyAccepted
-                    ) {
-
-                        throw new Error(
-                            "Please accept the privacy notice."
-                        );
-
-                    }
-
-
-
-                    let bookingReference =
-                        generateBookingReference();
-
-
-                    const payload = {
-
-                        booking_reference:
-                            bookingReference,
-
-                        student_name:
-                            name,
-
-                        student_email:
-                            email,
-
-                        student_phone:
-                            phoneRaw || null,
-
-                        contact_preference:
-                            formData.get(
-                                "contactPreference"
-                            ),
-
-                        language:
-                            language,
-
-                        package_code:
-                            packageKey,
-
-                        package_name:
-                            selectedPackage.name,
-
-                        price_eur:
-                            selectedPackage.price,
-
-                        lesson_count:
-                            selectedPackage.lessonCount,
-
-                        lesson_duration_minutes:
-                            selectedPackage.lessonDurationMinutes,
-
-                        level:
-                            formData.get(
-                                "level"
-                            ),
-
-                        goal:
-                            formData.get(
-                                "goal"
-                            ),
-
-                        preferred_date:
-                            preferredDate,
-
-                        preferred_time:
-                            `${preferredTime}:00`,
-
-                        message:
-                            messageRaw || null,
-
-                        privacy_accepted:
-                            true,
-
-                        privacy_accepted_at:
-                            new Date()
-                                .toISOString(),
-
-                        status:
-                            "pending"
-
-                    };
-
-
-
-                    /*
-                        Extremely unlikely duplicate reference.
-
-                        If it happens, generate one more
-                        reference and retry once.
-                    */
-
-                    try {
+                        payload.booking_reference =
+                            bookingReference;
 
 
                         await insertBooking(
                             payload
                         );
 
+                    } else {
 
-                    } catch (error) {
-
-
-                        if (
-                            error.status ===
-                            409
-                        ) {
-
-
-                            bookingReference =
-                                generateBookingReference();
-
-
-                            payload.booking_reference =
-                                bookingReference;
-
-
-                            await insertBooking(
-                                payload
-                            );
-
-
-                        } else {
-
-                            throw error;
-
-                        }
+                        throw error;
 
                     }
-
-
-
-                    /* =================================
-                       DATA FOR CONFIRMATION PAGE
-
-                       sessionStorage exists only
-                       in this browser tab/session.
-                    ================================== */
-
-                    const confirmationData = {
-
-                        bookingReference:
-                            bookingReference,
-
-                        studentName:
-                            name,
-
-                        language:
-                            language,
-
-                        packageName:
-                            selectedPackage.name,
-
-                        price:
-                            selectedPackage.priceLabel,
-
-                        duration:
-                            selectedPackage.durationLabel,
-
-                        level:
-                            formData.get(
-                                "level"
-                            ),
-
-                        goal:
-                            formData.get(
-                                "goal"
-                            ),
-
-                        preferredDate:
-                            preferredDateDisplay,
-
-                        preferredTime:
-                            preferredTime,
-
-                        status:
-                            "pending"
-
-                    };
-
-
-                    sessionStorage
-                        .setItem(
-
-                            "aliceBookingConfirmation",
-
-                            JSON.stringify(
-                                confirmationData
-                            )
-
-                        );
-
-
-
-                    if (
-                        bookingFormStatus
-                    ) {
-
-
-                        bookingFormStatus
-                            .textContent =
-                            "Το αίτημα καταχωρήθηκε επιτυχώς.";
-
-
-                        bookingFormStatus
-                            .className =
-                            "form-status success";
-
-                    }
-
-
-
-                    document.body
-                        .classList
-                        .add(
-                            "page-leaving"
-                        );
-
-
-
-                    setTimeout(
-
-                        () => {
-
-
-                            window.location.href =
-                                "confirmation.html?ref=" +
-                                encodeURIComponent(
-                                    bookingReference
-                                );
-
-                        },
-
-                        450
-
-                    );
-
-
-                } catch (error) {
-
-
-                    console.error(
-                        "Booking submission failed:",
-                        error
-                    );
-
-
-                    if (
-                        bookingFormStatus
-                    ) {
-
-
-                        bookingFormStatus
-                            .textContent =
-                            "Δεν ήταν δυνατή η καταχώρηση του αιτήματος. Έλεγξε τη σύνδεση και τις ρυθμίσεις Supabase και δοκίμασε ξανά.";
-
-
-                        bookingFormStatus
-                            .className =
-                            "form-status error";
-
-                    }
-
-
-                    setBookingLoading(
-                        false
-                    );
 
                 }
 
+
+                /* =================================================
+                   CONFIRMATION DATA
+
+                   Stored only in this browser session.
+                ================================================= */
+
+                const confirmationData = {
+
+                    bookingReference:
+                        bookingReference,
+
+                    studentName:
+                        name,
+
+                    language:
+                        "Arabic",
+
+                    packageName:
+                        selectedPackage.name,
+
+                    price:
+                        selectedPackage.priceLabel,
+
+                    duration:
+                        selectedPackage.durationLabel,
+
+                    level:
+                        formData.get(
+                            "level"
+                        ),
+
+                    goal:
+                        formData.get(
+                            "goal"
+                        ),
+
+                    preferredDate:
+                        preferredDateDisplay,
+
+                    preferredTime:
+                        preferredTime,
+
+                    status:
+                        "pending"
+
+                };
+
+
+                sessionStorage.setItem(
+                    "aliceBookingConfirmation",
+                    JSON.stringify(
+                        confirmationData
+                    )
+                );
+
+
+                /* =================================================
+                   SUCCESS
+                ================================================= */
+
+                if (bookingFormStatus) {
+
+                    bookingFormStatus.textContent =
+                        "Το αίτημα καταχωρήθηκε επιτυχώς.";
+
+
+                    bookingFormStatus.className =
+                        "form-status success";
+
+                }
+
+
+                document.body.classList.add(
+                    "page-leaving"
+                );
+
+
+                setTimeout(() => {
+
+                    window.location.href =
+                        "confirmation.html?ref=" +
+                        encodeURIComponent(
+                            bookingReference
+                        );
+
+                }, 450);
+
+
+            } catch (error) {
+
+                console.error(
+                    "Booking submission failed:",
+                    error
+                );
+
+
+                if (bookingFormStatus) {
+
+                    bookingFormStatus.textContent =
+                        "Δεν ήταν δυνατή η καταχώρηση του αιτήματος. Έλεγξε τη σύνδεση και τις ρυθμίσεις Supabase και δοκίμασε ξανά.";
+
+
+                    bookingFormStatus.className =
+                        "form-status error";
+
+                }
+
+
+                setBookingLoading(false);
+
             }
 
-        );
+        }
+    );
 
 }
 
 
-
-/* =========================================
+/* =========================================================
    CONFIRMATION PAGE
-========================================= */
+========================================================= */
 
 function setupConfirmationPage() {
-
 
     const referenceElement =
         document.getElementById(
@@ -2283,12 +1722,8 @@ function setupConfirmationPage() {
         );
 
 
-    if (
-        !referenceElement
-    ) {
-
+    if (!referenceElement) {
         return;
-
     }
 
 
@@ -2299,28 +1734,21 @@ function setupConfirmationPage() {
 
 
     const referenceFromUrl =
-        params.get(
-            "ref"
-        );
+        params.get("ref");
 
 
-    let confirmationData =
-        null;
+    let confirmationData = null;
 
 
     try {
 
-
         const storedData =
-            sessionStorage
-                .getItem(
-                    "aliceBookingConfirmation"
-                );
+            sessionStorage.getItem(
+                "aliceBookingConfirmation"
+            );
 
 
-        if (
-            storedData
-        ) {
+        if (storedData) {
 
             confirmationData =
                 JSON.parse(
@@ -2329,9 +1757,7 @@ function setupConfirmationPage() {
 
         }
 
-
     } catch (error) {
-
 
         console.warn(
             "Could not read confirmation data.",
@@ -2341,31 +1767,37 @@ function setupConfirmationPage() {
     }
 
 
-
     const reference =
-        confirmationData
-            ?.bookingReference
-        ||
-        referenceFromUrl
-        ||
+        confirmationData?.bookingReference ||
+        referenceFromUrl ||
         "—";
 
 
-    referenceElement
-        .textContent =
+    referenceElement.textContent =
         reference;
 
 
+    /*
+        If user opened confirmation.html
+        manually or sessionStorage no longer exists,
+        we can still display the reference from URL.
+    */
 
-    if (
-        !confirmationData
-    ) {
+    if (!confirmationData) {
+
+        setText(
+            "confirmationLanguage",
+            "Arabic"
+        );
 
         return;
 
     }
 
 
+    /* =====================================================
+       GREETING
+    ===================================================== */
 
     const greeting =
         document.getElementById(
@@ -2373,21 +1805,21 @@ function setupConfirmationPage() {
         );
 
 
-    if (
-        greeting
-    ) {
-
+    if (greeting) {
 
         greeting.textContent =
-            `Ευχαριστούμε, ${confirmationData.studentName}. Το lesson request καταχωρήθηκε επιτυχώς.`;
+            `Ευχαριστούμε, ${confirmationData.studentName}. Το αίτημα για μάθημα Αραβικών καταχωρήθηκε επιτυχώς.`;
 
     }
 
 
+    /* =====================================================
+       DETAILS
+    ===================================================== */
 
     setText(
         "confirmationLanguage",
-        confirmationData.language
+        "Arabic"
     );
 
 
@@ -2423,26 +1855,17 @@ function setupConfirmationPage() {
 }
 
 
-
-/* =========================================
+/* =========================================================
    SET TEXT HELPER
-========================================= */
+========================================================= */
 
-function setText(
-    id,
-    value
-) {
-
+function setText(id, value) {
 
     const element =
-        document.getElementById(
-            id
-        );
+        document.getElementById(id);
 
 
-    if (
-        element
-    ) {
+    if (element) {
 
         element.textContent =
             value || "—";
@@ -2452,19 +1875,13 @@ function setText(
 }
 
 
+/* =========================================================
+   ESCAPE HTML HELPER
+========================================================= */
 
-/* =========================================
-   ESCAPE HTML
-========================================= */
+function escapeHtml(value) {
 
-function escapeHtml(
-    value
-) {
-
-
-    return String(
-        value
-    )
+    return String(value)
 
         .replaceAll(
             "&",
@@ -2494,11 +1911,10 @@ function escapeHtml(
 }
 
 
-
-/* =========================================
+/* =========================================================
    READY
-========================================= */
+========================================================= */
 
 console.log(
-    "Alice Malouhi language website loaded successfully."
+    "Alice Malouhi Arabic lessons website loaded successfully."
 );

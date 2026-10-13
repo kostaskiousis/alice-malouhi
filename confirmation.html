@@ -17,7 +17,7 @@
 
     <meta
         name="description"
-        content="Το lesson request σας καταχωρήθηκε."
+        content="Το αίτημα για online μάθημα Αραβικών καταχωρήθηκε επιτυχώς."
     >
 
 
@@ -38,6 +38,10 @@
 <body class="confirmation-page">
 
 
+    <!-- ==================================================
+         PAGE TRANSITION
+    =================================================== -->
+
     <div
         class="page-transition"
         id="pageTransition"
@@ -46,9 +50,9 @@
 
 
 
-    <!-- =========================================
+    <!-- ==================================================
          HEADER
-    ========================================== -->
+    =================================================== -->
 
     <header class="site-header">
 
@@ -57,14 +61,17 @@
 
             <div class="brand-area">
 
+
                 <a
                     href="index.html"
                     class="brand page-link"
+                    aria-label="Alice Malouhi Home"
                 >
 
                     <span class="brand-mark">
                         AM
                     </span>
+
 
                     <span class="brand-text">
                         Alice Malouhi
@@ -73,7 +80,9 @@
                 </a>
 
 
+
                 <div class="desktop-chapters">
+
 
                     <a
                         href="courses.html"
@@ -85,10 +94,11 @@
                         </span>
 
                         <span>
-                            Courses
+                            Arabic Lessons
                         </span>
 
                     </a>
+
 
 
                     <a
@@ -107,6 +117,7 @@
                     </a>
 
 
+
                     <a
                         href="about.html"
                         class="chapter-header-link page-link"
@@ -122,6 +133,7 @@
 
                     </a>
 
+
                 </div>
 
             </div>
@@ -129,6 +141,22 @@
 
 
             <div class="header-actions">
+
+
+                <a
+                    href="booking.html"
+                    class="header-book-button page-link"
+                >
+
+                    Book a Lesson
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+
 
                 <button
                     class="menu-toggle"
@@ -149,6 +177,10 @@
 
 
 
+        <!-- ==================================================
+             FULLSCREEN MENU
+        =================================================== -->
+
         <div
             class="menu-overlay"
             id="menuOverlay"
@@ -159,51 +191,85 @@
             </div>
 
 
-            <nav class="overlay-nav">
+            <nav
+                class="overlay-nav"
+                aria-label="Main navigation"
+            >
+
 
                 <a
                     href="index.html"
                     class="page-link"
                 >
-                    <span>00</span>
+
+                    <span>
+                        00
+                    </span>
+
                     Home
+
                 </a>
+
 
 
                 <a
                     href="courses.html"
                     class="page-link"
                 >
-                    <span>01</span>
-                    Courses
+
+                    <span>
+                        01
+                    </span>
+
+                    Arabic Lessons
+
                 </a>
+
 
 
                 <a
                     href="pricing.html"
                     class="page-link"
                 >
-                    <span>02</span>
+
+                    <span>
+                        02
+                    </span>
+
                     Pricing
+
                 </a>
+
 
 
                 <a
                     href="about.html"
                     class="page-link"
                 >
-                    <span>03</span>
+
+                    <span>
+                        03
+                    </span>
+
                     About Alice
+
                 </a>
+
 
 
                 <a
                     href="booking.html"
                     class="page-link"
                 >
-                    <span>04</span>
+
+                    <span>
+                        04
+                    </span>
+
                     Book another lesson
+
                 </a>
+
 
             </nav>
 
@@ -216,14 +282,16 @@
     <main>
 
 
-        <!-- =========================================
+        <!-- ==================================================
              CONFIRMATION
-        ========================================== -->
+        =================================================== -->
 
         <section class="confirmation-section">
 
             <div class="container">
 
+
+                <!-- STATUS -->
 
                 <div class="confirmation-status reveal">
 
@@ -239,7 +307,12 @@
 
 
 
+                <!-- ==================================================
+                     HEADING
+                =================================================== -->
+
                 <div class="confirmation-heading">
+
 
                     <div>
 
@@ -264,9 +337,11 @@
 
                     <div class="confirmation-intro reveal reveal-delay-2">
 
+
                         <p id="confirmationGreeting">
 
                             Το lesson request
+                            για μάθημα Αραβικών
                             καταχωρήθηκε επιτυχώς.
 
                         </p>
@@ -289,11 +364,12 @@
 
 
 
-                <!-- =====================================
-                     REFERENCE
-                ====================================== -->
+                <!-- ==================================================
+                     BOOKING REFERENCE
+                =================================================== -->
 
                 <div class="confirmation-reference reveal">
+
 
                     <div>
 
@@ -301,11 +377,13 @@
                             BOOKING REFERENCE
                         </small>
 
+
                         <strong id="confirmationReference">
                             —
                         </strong>
 
                     </div>
+
 
 
                     <span class="confirmation-pending">
@@ -316,19 +394,22 @@
 
                     </span>
 
+
                 </div>
 
 
 
-                <!-- =====================================
-                     DETAILS
-                ====================================== -->
+                <!-- ==================================================
+                     BOOKING DETAILS
+                =================================================== -->
 
                 <div
                     class="confirmation-details reveal"
                     id="confirmationDetails"
                 >
 
+
+                    <!-- LANGUAGE -->
 
                     <article class="confirmation-detail">
 
@@ -337,12 +418,14 @@
                         </small>
 
                         <strong id="confirmationLanguage">
-                            —
+                            Arabic
                         </strong>
 
                     </article>
 
 
+
+                    <!-- PLAN -->
 
                     <article class="confirmation-detail">
 
@@ -358,6 +441,8 @@
 
 
 
+                    <!-- PRICE -->
+
                     <article class="confirmation-detail">
 
                         <small>
@@ -371,6 +456,8 @@
                     </article>
 
 
+
+                    <!-- DURATION -->
 
                     <article class="confirmation-detail">
 
@@ -386,6 +473,8 @@
 
 
 
+                    <!-- DATE -->
+
                     <article class="confirmation-detail">
 
                         <small>
@@ -399,6 +488,8 @@
                     </article>
 
 
+
+                    <!-- TIME -->
 
                     <article class="confirmation-detail">
 
@@ -417,9 +508,9 @@
 
 
 
-                <!-- =====================================
+                <!-- ==================================================
                      NEXT STEP
-                ====================================== -->
+                =================================================== -->
 
                 <div class="confirmation-next reveal">
 
@@ -429,6 +520,7 @@
                         <span>
                             NEXT STEP
                         </span>
+
 
                         <h2>
 
@@ -446,15 +538,22 @@
 
                     <div class="confirmation-next-copy">
 
+
                         <p>
 
                             Η Alice θα ελέγξει
-                            το αίτημά σου
-                            και θα επικοινωνήσει
+                            το αίτημα για το μάθημα
+                            Αραβικών και θα επικοινωνήσει
                             μαζί σου χρησιμοποιώντας
                             τα στοιχεία που έδωσες.
 
+                            Η προτιμώμενη ημερομηνία
+                            και ώρα επιβεβαιώνονται
+                            πριν θεωρηθεί το μάθημα
+                            οριστικά προγραμματισμένο.
+
                         </p>
+
 
 
                         <a
@@ -471,12 +570,13 @@
                         </a>
 
 
+
                         <a
                             href="courses.html"
                             class="confirmation-secondary-button page-link"
                         >
 
-                            View Courses
+                            View Arabic Lessons
 
                             <span>
                                 →
@@ -484,8 +584,8 @@
 
                         </a>
 
-                    </div>
 
+                    </div>
 
                 </div>
 
@@ -496,9 +596,9 @@
 
 
 
-        <!-- =========================================
+        <!-- ==================================================
              CONTACT
-        ========================================== -->
+        =================================================== -->
 
         <section class="confirmation-contact">
 
@@ -512,6 +612,7 @@
                         <span>
                             NEED HELP?
                         </span>
+
 
                         <h2>
                             Contact Alice.
@@ -530,9 +631,11 @@
                                 EMAIL
                             </small>
 
+
                             <strong>
                                 malouhialice@gmail.com
                             </strong>
+
 
                             <span>
                                 ↗
@@ -548,9 +651,11 @@
                                 PHONE
                             </small>
 
+
                             <strong>
                                 +30 698 081 1711
                             </strong>
+
 
                             <span>
                                 ↗
@@ -573,6 +678,10 @@
 
 
 
+    <!-- ==================================================
+         FOOTER
+    =================================================== -->
+
     <footer class="footer">
 
         <div class="container footer-inner">
@@ -582,7 +691,7 @@
             </span>
 
             <span>
-                Online French & Arabic Lessons
+                Online Arabic Lessons
             </span>
 
         </div>
@@ -590,6 +699,10 @@
     </footer>
 
 
+
+    <!-- ==================================================
+         JAVASCRIPT
+    =================================================== -->
 
     <script src="script.js"></script>
 

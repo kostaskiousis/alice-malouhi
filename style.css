@@ -1,12 +1,62 @@
 /* ======================================================
    ALICE MALOUHI
-   GLOBAL DESIGN SYSTEM
+   ARABIC LESSONS
    NAVY / IVORY / GOLD
-   TYPOGRAPHY:
-   CORMORANT GARAMOND + MANROPE
 ====================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap");
+
+
+/* ======================================================
+   VARIABLES
+====================================================== */
+
+:root {
+    --cream: #f7f4ee;
+    --cream-soft: #f1ece4;
+    --cream-dark: #e9e2d8;
+
+    --dark: #111827;
+    --dark-soft: #1b2433;
+
+    --text: #181818;
+    --muted: #77736d;
+
+    --gold: #c49a5a;
+    --gold-dark: #a87937;
+    --champagne: #e3c9a6;
+
+    --white: #ffffff;
+
+    --success: #55705c;
+    --error: #9d4f48;
+
+    --border: rgba(17, 24, 39, 0.12);
+    --border-light: rgba(255, 255, 255, 0.13);
+
+    --container: 1240px;
+
+    --font-ui:
+        "Manrope",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    --font-editorial:
+        "Cormorant Garamond",
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    /*
+        Legacy variable names.
+        Κρατιούνται για συμβατότητα με υπάρχον HTML/CSS.
+    */
+
+    --brown: var(--gold);
+    --brown-dark: var(--gold-dark);
+    --brown-light: var(--champagne);
+}
 
 
 /* ======================================================
@@ -24,14 +74,16 @@ html {
 }
 
 body {
-    font-family:
-        "Manrope",
-        Arial,
-        Helvetica,
-        sans-serif;
+    min-height: 100vh;
 
-    background: #f7f4ee;
-    color: #181818;
+    background:
+        var(--cream);
+
+    color:
+        var(--text);
+
+    font-family:
+        var(--font-ui);
 
     overflow-x: hidden;
 }
@@ -47,8 +99,8 @@ a {
 
 button,
 input,
-textarea,
-select {
+select,
+textarea {
     font: inherit;
 }
 
@@ -63,55 +115,6 @@ img {
 
 section {
     scroll-margin-top: 105px;
-}
-
-
-/* ======================================================
-   VARIABLES
-====================================================== */
-
-:root {
-
-    --cream: #f7f4ee;
-    --cream-soft: #f1ece4;
-    --cream-dark: #e9e2d8;
-
-    --dark: #111827;
-    --dark-soft: #1b2433;
-
-    --text: #181818;
-    --muted: #77736d;
-
-    --brown: #c49a5a;
-    --brown-dark: #a87937;
-    --brown-light: #e3c9a6;
-
-    --white: #ffffff;
-
-    --success: #55705c;
-    --error: #9d4f48;
-
-    --border:
-        rgba(
-            17,
-            24,
-            39,
-            0.12
-        );
-
-    --container: 1240px;
-
-    --font-ui:
-        "Manrope",
-        Arial,
-        Helvetica,
-        sans-serif;
-
-    --font-editorial:
-        "Cormorant Garamond",
-        Georgia,
-        "Times New Roman",
-        serif;
 }
 
 
@@ -201,15 +204,15 @@ body.page-leaving
 }
 
 .reveal-delay-1 {
-    transition-delay: 0.10s;
+    transition-delay: 0.1s;
 }
 
 .reveal-delay-2 {
-    transition-delay: 0.20s;
+    transition-delay: 0.2s;
 }
 
 .reveal-delay-3 {
-    transition-delay: 0.30s;
+    transition-delay: 0.3s;
 }
 
 
@@ -262,8 +265,7 @@ body.menu-open
     -webkit-backdrop-filter:
         none;
 
-    border-bottom:
-        0;
+    border-bottom: 0;
 }
 
 .navbar {
@@ -308,16 +310,12 @@ body.menu-open
 ====================================================== */
 
 .brand-mark {
-    position: relative;
-
     width: 67px;
     height: 67px;
 
     flex-shrink: 0;
 
     display: block;
-
-    border: 0;
 
     background:
         transparent
@@ -327,10 +325,10 @@ body.menu-open
         contain
         no-repeat;
 
-    color: transparent;
+    color:
+        transparent;
 
     font-size: 0;
-
     line-height: 0;
 
     transition:
@@ -361,11 +359,6 @@ body.menu-open
         );
 }
 
-
-/* ======================================================
-   BRAND NAME
-====================================================== */
-
 .brand-text {
     color:
         var(--dark);
@@ -388,19 +381,13 @@ body.menu-open
 .brand:hover
 .brand-text {
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 }
 
 
 /* ======================================================
-   HEADER MENU OPEN
+   HEADER WHEN MENU IS OPEN
 ====================================================== */
-
-body.menu-open
-.brand {
-    color:
-        var(--white);
-}
 
 body.menu-open
 .brand-mark {
@@ -413,13 +400,6 @@ body.menu-open
 .brand-text {
     color:
         var(--white);
-}
-
-body.menu-open
-.brand:hover
-.brand-text {
-    color:
-        var(--brown-light);
 }
 
 body.menu-open
@@ -457,7 +437,7 @@ body.menu-open
     gap: 14px;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-family:
         var(--font-ui);
@@ -471,8 +451,8 @@ body.menu-open
     letter-spacing: 2.3px;
 
     transition:
-        transform 0.25s ease,
-        color 0.25s ease;
+        color 0.25s ease,
+        transform 0.25s ease;
 }
 
 .chapter-header-link:hover {
@@ -515,7 +495,7 @@ body.menu-open
     height: 1px;
 
     background:
-        var(--brown);
+        var(--gold);
 }
 
 
@@ -567,8 +547,6 @@ body.menu-open
 
     font-weight: 600;
 
-    letter-spacing: 0.1px;
-
     transition:
         background 0.25s ease,
         transform 0.25s ease,
@@ -578,7 +556,7 @@ body.menu-open
 .header-book-button:hover,
 .header-book-button.active {
     background:
-        var(--brown-dark);
+        var(--gold-dark);
 }
 
 .header-book-button:hover {
@@ -588,7 +566,7 @@ body.menu-open
 
 
 /* ======================================================
-   MENU BUTTON
+   HAMBURGER
 ====================================================== */
 
 .menu-toggle {
@@ -827,7 +805,7 @@ span:nth-child(3) {
     padding-left: 18px;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .overlay-nav a span {
@@ -839,14 +817,14 @@ span:nth-child(3) {
     font-size: 9px;
 
     color:
-        var(--brown);
+        var(--gold);
 
     letter-spacing: 2px;
 }
 
 
 /* ======================================================
-   GENERIC BUTTONS
+   BUTTONS
 ====================================================== */
 
 .button {
@@ -895,7 +873,7 @@ span:nth-child(3) {
 
 .button-primary:hover {
     background:
-        var(--brown-dark);
+        var(--gold-dark);
 }
 
 .button-secondary {
@@ -914,10 +892,10 @@ span:nth-child(3) {
 
 .button-secondary:hover {
     border-color:
-        var(--brown);
+        var(--gold);
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 }
 
 .button-arrow {
@@ -1024,10 +1002,7 @@ span:nth-child(3) {
     margin-bottom: 25px;
 
     color:
-        var(--brown-dark);
-
-    font-family:
-        var(--font-ui);
+        var(--gold-dark);
 
     font-size: 10px;
 
@@ -1045,7 +1020,7 @@ span:nth-child(3) {
     height: 1px;
 
     background:
-        var(--brown);
+        var(--gold);
 }
 
 .language-hero h1 {
@@ -1075,7 +1050,7 @@ span:nth-child(3) {
     display: block;
 
     color:
-        var(--brown);
+        var(--gold);
 }
 
 .language-hero-intro {
@@ -1103,7 +1078,7 @@ span:nth-child(3) {
 
 
 /* ======================================================
-   PREMIUM HERO VISUAL
+   HOME HERO VISUAL
 ====================================================== */
 
 .language-visual {
@@ -1170,10 +1145,7 @@ span:nth-child(3) {
     z-index: 3;
 
     color:
-        var(--brown-dark);
-
-    font-family:
-        var(--font-ui);
+        var(--gold-dark);
 
     font-size: 8px;
 
@@ -1190,7 +1162,7 @@ span:nth-child(3) {
 
 
 /* ======================================================
-   HERO LANGUAGE CARDS
+   ARABIC HERO CARD
 ====================================================== */
 
 .editorial-language-card {
@@ -1237,37 +1209,7 @@ span:nth-child(3) {
         box-shadow 0.35s ease;
 }
 
-.editorial-language-card:hover {
-    transform:
-        translateY(-8px);
-
-    box-shadow:
-        0 35px 85px
-        rgba(
-            17,
-            24,
-            39,
-            0.15
-        );
-}
-
-.editorial-french-card {
-    top: 70px;
-    left: 0;
-
-    background:
-        rgba(
-            247,
-            244,
-            238,
-            0.97
-        );
-}
-
 .editorial-arabic-card {
-    right: 0;
-    bottom: 55px;
-
     background:
         var(--dark);
 
@@ -1283,6 +1225,53 @@ span:nth-child(3) {
         );
 }
 
+.editorial-arabic-only-card {
+    top: 50%;
+    left: 50%;
+
+    right: auto;
+    bottom: auto;
+
+    width:
+        min(
+            365px,
+            calc(100% - 42px)
+        );
+
+    min-height: 295px;
+
+    transform:
+        translate(
+            -50%,
+            -50%
+        );
+}
+
+.editorial-arabic-only-card:hover {
+    transform:
+        translate(
+            -50%,
+            calc(-50% - 8px)
+        );
+
+    box-shadow:
+        0 35px 85px
+        rgba(
+            17,
+            24,
+            39,
+            0.15
+        );
+}
+
+.arabic-only-hero-visual {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
 .editorial-card-top {
     display: flex;
 
@@ -1292,26 +1281,14 @@ span:nth-child(3) {
 
     margin-bottom: auto;
 
-    font-family:
-        var(--font-ui);
+    color:
+        var(--gold);
 
     font-size: 9px;
 
     font-weight: 600;
 
     letter-spacing: 2px;
-}
-
-.editorial-french-card
-.editorial-card-top {
-    color:
-        var(--brown-dark);
-}
-
-.editorial-arabic-card
-.editorial-card-top {
-    color:
-        var(--brown);
 }
 
 .editorial-card-language {
@@ -1327,10 +1304,12 @@ span:nth-child(3) {
     margin-bottom: 5px;
 
     color:
-        var(--muted);
-
-    font-family:
-        var(--font-ui);
+        rgba(
+            255,
+            255,
+            255,
+            0.43
+        );
 
     font-size: 8px;
 
@@ -1341,19 +1320,11 @@ span:nth-child(3) {
     letter-spacing: 2px;
 }
 
-.editorial-arabic-card
-.editorial-card-language > span {
-    color:
-        rgba(
-            255,
-            255,
-            255,
-            0.43
-        );
-}
-
 .editorial-card-language strong {
     display: block;
+
+    color:
+        var(--champagne);
 
     font-family:
         var(--font-editorial);
@@ -1363,18 +1334,6 @@ span:nth-child(3) {
     line-height: 0.95;
 
     font-weight: 500;
-}
-
-.editorial-french-card
-.editorial-card-language strong {
-    color:
-        var(--dark);
-}
-
-.editorial-arabic-card
-.editorial-card-language strong {
-    color:
-        var(--brown-light);
 }
 
 .editorial-arabic-script {
@@ -1394,41 +1353,26 @@ span:nth-child(3) {
 
     border-top:
         1px solid
-        var(--border);
-
-    font-family:
-        var(--font-ui);
-
-    font-size: 9px;
-
-    font-weight: 600;
-}
-
-.editorial-arabic-card
-.editorial-card-bottom {
-    border-top-color:
         rgba(
             255,
             255,
             255,
             0.12
         );
+
+    font-size: 9px;
+
+    font-weight: 600;
 }
 
 .editorial-card-bottom strong {
     color:
-        var(--brown);
+        var(--champagne);
 
     font-size: 21px;
 
     transition:
         transform 0.2s ease;
-}
-
-.editorial-arabic-card
-.editorial-card-bottom strong {
-    color:
-        var(--brown-light);
 }
 
 .editorial-language-card:hover
@@ -1476,9 +1420,6 @@ span:nth-child(3) {
         1px solid
         var(--border);
 
-    font-family:
-        var(--font-ui);
-
     font-size: 9px;
 
     text-transform: uppercase;
@@ -1488,7 +1429,7 @@ span:nth-child(3) {
 
 .home-next strong {
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 12px;
 
@@ -1497,14 +1438,14 @@ span:nth-child(3) {
 
 .home-next-arrow {
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 23px;
 }
 
 
 /* ======================================================
-   COMMON SECTIONS
+   GLOBAL SECTION HEADINGS
 ====================================================== */
 
 .home-section-label {
@@ -1525,9 +1466,6 @@ span:nth-child(3) {
     color:
         var(--muted);
 
-    font-family:
-        var(--font-ui);
-
     font-size: 9px;
 
     font-weight: 600;
@@ -1538,7 +1476,7 @@ span:nth-child(3) {
 .home-section-label
 span:first-child {
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 }
 
 .home-section-heading {
@@ -1576,12 +1514,11 @@ span:first-child {
     letter-spacing: -3px;
 }
 
-.home-section-heading
-h2 span {
+.home-section-heading h2 span {
     display: block;
 
     color:
-        var(--brown);
+        var(--gold);
 }
 
 .home-section-heading p {
@@ -1597,7 +1534,7 @@ h2 span {
 
 
 /* ======================================================
-   COURSES
+   COURSE CARDS
 ====================================================== */
 
 .courses-section {
@@ -1619,6 +1556,18 @@ h2 span {
         );
 
     gap: 18px;
+}
+
+.single-course-grid {
+    grid-template-columns:
+        minmax(
+            0,
+            1fr
+        );
+
+    max-width: 860px;
+
+    margin-inline: auto;
 }
 
 .course-card {
@@ -1649,17 +1598,16 @@ h2 span {
         );
 }
 
-.french-course {
-    background:
-        var(--cream-dark);
-}
-
 .arabic-course {
     background:
         var(--dark);
 
     color:
         var(--white);
+}
+
+.arabic-only-course-card {
+    min-height: 560px;
 }
 
 .course-top {
@@ -1684,48 +1632,23 @@ h2 span {
 
     border:
         1px solid
-        var(--border);
-
-    border-radius: 50%;
-
-    color:
-        var(--dark);
-
-    font-family:
-        var(--font-ui);
-
-    font-size: 9px;
-
-    font-weight: 600;
-}
-
-.arabic-course
-.course-code {
-    color:
-        var(--brown-light);
-
-    border-color:
         rgba(
             255,
             255,
             255,
             0.18
         );
-}
 
-.course-type {
+    border-radius: 50%;
+
     color:
-        var(--muted);
+        var(--champagne);
 
-    font-family:
-        var(--font-ui);
+    font-size: 9px;
 
-    font-size: 8px;
-
-    letter-spacing: 2px;
+    font-weight: 600;
 }
 
-.arabic-course
 .course-type {
     color:
         rgba(
@@ -1734,6 +1657,10 @@ h2 span {
             255,
             0.42
         );
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
 }
 
 .course-language {
@@ -1741,21 +1668,15 @@ h2 span {
 }
 
 .course-language > span {
+    color:
+        var(--champagne);
+
     font-family:
         var(--font-editorial);
 
     font-size: 28px;
 
     font-style: italic;
-
-    color:
-        var(--brown-dark);
-}
-
-.arabic-course
-.course-language > span {
-    color:
-        var(--brown-light);
 }
 
 .course-language h3 {
@@ -1780,7 +1701,7 @@ h2 span {
     margin-top: 12px;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 
     font-family:
         var(--font-editorial);
@@ -1794,22 +1715,16 @@ h2 span {
     margin-top: 30px;
 
     color:
-        var(--muted);
-
-    font-size: 13px;
-
-    line-height: 1.85;
-}
-
-.arabic-course
-.course-description {
-    color:
         rgba(
             255,
             255,
             255,
             0.56
         );
+
+    font-size: 13px;
+
+    line-height: 1.85;
 }
 
 .course-tags {
@@ -1829,24 +1744,18 @@ h2 span {
 
     border:
         1px solid
-        var(--border);
-
-    border-radius: 100px;
-
-    font-size: 8px;
-
-    font-weight: 500;
-}
-
-.arabic-course
-.course-tags span {
-    border-color:
         rgba(
             255,
             255,
             255,
             0.15
         );
+
+    border-radius: 100px;
+
+    font-size: 8px;
+
+    font-weight: 500;
 }
 
 .course-link {
@@ -1864,27 +1773,21 @@ h2 span {
 
     border-top:
         1px solid
-        var(--border);
-
-    font-size: 11px;
-
-    font-weight: 600;
-}
-
-.arabic-course
-.course-link {
-    border-top-color:
         rgba(
             255,
             255,
             255,
             0.14
         );
+
+    font-size: 11px;
+
+    font-weight: 600;
 }
 
 .course-link strong {
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 22px;
 }
@@ -1920,7 +1823,7 @@ h2 span {
     padding-top: 13px;
 
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 8px;
 
@@ -1949,7 +1852,7 @@ h2 span {
 
 .statement-grid p span {
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 
@@ -1978,12 +1881,7 @@ h2 span {
     gap: 1px;
 
     background:
-        rgba(
-            17,
-            24,
-            39,
-            0.12
-        );
+        var(--border);
 }
 
 .step-card {
@@ -2003,7 +1901,7 @@ h2 span {
     margin-bottom: auto;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 9px;
 }
@@ -2083,7 +1981,7 @@ h2 span {
     margin-bottom: auto;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 9px;
 
@@ -2124,13 +2022,13 @@ h2 span {
 .pricing-mini-popular
 .pricing-mini-name {
     color:
-        var(--brown);
+        var(--gold);
 }
 
 .pricing-mini-popular
 .pricing-mini-price {
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .pricing-mini-popular p {
@@ -2154,7 +2052,7 @@ h2 span {
         10px;
 
     background:
-        var(--brown);
+        var(--gold);
 
     color:
         var(--dark);
@@ -2236,12 +2134,7 @@ h2 span {
 
 .teacher-label {
     border-color:
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 }
 
 .teacher-grid {
@@ -2286,6 +2179,9 @@ h2 span {
 }
 
 .teacher-title h2 {
+    color:
+        var(--champagne);
+
     font-family:
         var(--font-editorial);
 
@@ -2301,9 +2197,6 @@ h2 span {
     font-weight: 500;
 
     letter-spacing: -5px;
-
-    color:
-        var(--brown-light);
 }
 
 .teacher-content > p {
@@ -2355,19 +2248,14 @@ h2 span {
 
     border-top:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 }
 
 .teacher-fact strong {
     display: block;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 
     font-family:
         var(--font-editorial);
@@ -2402,21 +2290,11 @@ h2 span {
 
     border-top:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 
     border-bottom:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 
     font-size: 12px;
 
@@ -2425,7 +2303,7 @@ h2 span {
 
 
 /* ======================================================
-   HOME CONTACT
+   CONTACT SECTIONS
 ====================================================== */
 
 .home-contact {
@@ -2440,7 +2318,8 @@ h2 span {
 .home-contact-grid,
 .contact-grid,
 .course-contact-grid,
-.booking-direct-grid {
+.booking-direct-grid,
+.confirmation-contact-grid {
     display: grid;
 
     grid-template-columns:
@@ -2477,7 +2356,7 @@ h2 span {
     display: block;
 
     color:
-        var(--brown);
+        var(--gold);
 }
 
 .home-contact-title p {
@@ -2544,21 +2423,21 @@ h2 span {
 .contact-links a > span {
     position: absolute;
 
-    right: 0;
     top: 50%;
+    right: 0;
 
     transform:
         translateY(-50%);
 
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 21px;
 }
 
 
 /* ======================================================
-   COURSES PAGE
+   COURSES PAGE HERO
 ====================================================== */
 
 .courses-page-hero {
@@ -2591,12 +2470,7 @@ h2 span {
 
     border-bottom:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 
     color:
         rgba(
@@ -2613,11 +2487,14 @@ h2 span {
     letter-spacing: 2.5px;
 }
 
-.course-page-label span:first-child,
-.booking-label span:first-child,
-.pricing-page-label span:first-child {
+.course-page-label
+span:first-child,
+.booking-label
+span:first-child,
+.pricing-page-label
+span:first-child {
     color:
-        var(--brown);
+        var(--gold);
 }
 
 .courses-page-heading {
@@ -2650,6 +2527,9 @@ h2 span {
 }
 
 .courses-page-heading h1 {
+    color:
+        var(--champagne);
+
     font-family:
         var(--font-editorial);
 
@@ -2665,12 +2545,10 @@ h2 span {
     font-weight: 500;
 
     letter-spacing: -5px;
-
-    color:
-        var(--brown-light);
 }
 
-.courses-page-copy p:first-child {
+.courses-page-copy
+p:first-child {
     margin-bottom: 25px;
 
     color:
@@ -2689,7 +2567,8 @@ h2 span {
     line-height: 1.05;
 }
 
-.courses-page-copy p:last-child {
+.courses-page-copy
+p:last-child {
     color:
         rgba(
             255,
@@ -2702,6 +2581,11 @@ h2 span {
 
     line-height: 1.85;
 }
+
+
+/* ======================================================
+   COURSE CHOICE
+====================================================== */
 
 .course-choice-grid {
     display: grid;
@@ -2723,6 +2607,18 @@ h2 span {
             255,
             0.12
         );
+}
+
+.single-course-choice-grid {
+    grid-template-columns:
+        minmax(
+            0,
+            1fr
+        );
+
+    max-width: 760px;
+
+    margin-inline: auto;
 }
 
 .course-choice {
@@ -2749,7 +2645,7 @@ h2 span {
     align-self: start;
 
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 8px;
 }
@@ -2786,25 +2682,20 @@ h2 span {
 
 .choice-arrow {
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 25px;
 }
 
 
 /* ======================================================
-   LESSON SECTIONS
+   ARABIC LESSON SECTION
 ====================================================== */
 
 .lesson-section {
     padding:
         145px
         0;
-}
-
-.french-lesson-section {
-    background:
-        var(--cream);
 }
 
 .arabic-lesson-section {
@@ -2835,18 +2726,21 @@ h2 span {
     margin-bottom: 40px;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 9px;
 }
 
 .lesson-index-light {
     color:
-        var(--brown);
+        var(--gold);
 }
 
 .lesson-script {
     display: block;
+
+    color:
+        var(--gold);
 
     font-family:
         var(--font-editorial);
@@ -2854,14 +2748,11 @@ h2 span {
     font-size: 42px;
 
     font-style: italic;
-
-    color:
-        var(--brown);
 }
 
 .lesson-script-light {
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .lesson-heading h2 {
@@ -2886,7 +2777,7 @@ h2 span {
     margin-top: 20px;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 
     font-family:
         var(--font-editorial);
@@ -2932,12 +2823,7 @@ h2 span {
 .arabic-lesson-section
 .lesson-content-grid {
     border-top-color:
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 }
 
 .mini-label {
@@ -2946,7 +2832,7 @@ h2 span {
     margin-bottom: 30px;
 
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 8px;
 
@@ -3027,7 +2913,7 @@ h2 span {
 
 .lesson-feature span {
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 8px;
 }
@@ -3050,31 +2936,17 @@ h2 span {
     line-height: 1.7;
 }
 
-.dark-features {
-    border-color:
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
-}
-
+.dark-features,
 .dark-features
 .lesson-feature {
     border-color:
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 }
 
 .dark-features
 .lesson-feature span {
     color:
-        var(--brown);
+        var(--gold);
 }
 
 .dark-features
@@ -3091,6 +2963,8 @@ h2 span {
 .lesson-actions-row {
     margin-top: 75px;
 
+    padding-top: 25px;
+
     display: flex;
 
     align-items: center;
@@ -3102,18 +2976,11 @@ h2 span {
     border-top:
         1px solid
         var(--border);
-
-    padding-top: 25px;
 }
 
 .dark-lesson-actions {
     border-top-color:
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 }
 
 .lesson-secondary-link {
@@ -3164,7 +3031,7 @@ h2 span {
 
 .lesson-primary-light {
     background:
-        var(--brown);
+        var(--gold);
 
     color:
         var(--dark);
@@ -3221,7 +3088,7 @@ h2 span {
     display: block;
 
     color:
-        var(--brown);
+        var(--gold);
 }
 
 .method-heading p {
@@ -3265,7 +3132,7 @@ h2 span {
     margin-bottom: auto;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 9px;
 }
@@ -3295,7 +3162,7 @@ h2 span {
 
 
 /* ======================================================
-   COURSE CTA
+   DARK CTA
 ====================================================== */
 
 .course-contact-section {
@@ -3332,13 +3199,15 @@ h2 span {
     display: block;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
-.course-contact-grid > div > p {
-    margin-top: 28px;
-
+.course-contact-grid
+> div
+> p {
     max-width: 500px;
+
+    margin-top: 28px;
 
     color:
         rgba(
@@ -3389,7 +3258,7 @@ h2 span {
 
 .course-contact-actions small {
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 7px;
 
@@ -3405,17 +3274,19 @@ h2 span {
     font-weight: 500;
 }
 
-.course-contact-actions a > span {
+.course-contact-actions
+a
+> span {
     position: absolute;
 
-    right: 0;
     top: 50%;
+    right: 0;
 
     transform:
         translateY(-50%);
 
     color:
-        var(--brown);
+        var(--gold);
 }
 
 
@@ -3487,7 +3358,7 @@ h2 span {
     display: block;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .pricing-hero-copy p {
@@ -3518,7 +3389,8 @@ h2 span {
             42px
         ) !important;
 
-    line-height: 1.05 !important;
+    line-height:
+        1.05 !important;
 }
 
 
@@ -3538,13 +3410,13 @@ h2 span {
 .pricing-section-header {
     margin-bottom: 55px;
 
+    padding-bottom: 25px;
+
     display: flex;
 
     justify-content: space-between;
 
     gap: 30px;
-
-    padding-bottom: 25px;
 
     border-bottom:
         1px solid
@@ -3603,7 +3475,7 @@ h2 span {
         14px;
 
     background:
-        var(--brown);
+        var(--gold);
 
     color:
         var(--dark);
@@ -3652,7 +3524,7 @@ h2 span {
 .pricing-card-popular
 .pricing-card-title h2 {
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .pricing-card-popular
@@ -3688,7 +3560,7 @@ h2 span {
 .pricing-card-popular
 .pricing-price strong {
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .pricing-details {
@@ -3776,7 +3648,7 @@ h2 span {
 
 .pricing-button-light {
     background:
-        var(--brown);
+        var(--gold);
 
     color:
         var(--dark);
@@ -3784,7 +3656,7 @@ h2 span {
 
 
 /* ======================================================
-   ABOUT
+   ABOUT PAGE
 ====================================================== */
 
 .about-page {
@@ -3818,12 +3690,7 @@ h2 span {
 
     border-bottom:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 
     font-size: 9px;
 
@@ -3831,11 +3698,11 @@ h2 span {
 }
 
 .page-label-dark {
-    border-color:
-        var(--border);
-
     color:
         var(--muted);
+
+    border-color:
+        var(--border);
 }
 
 .about-page-grid,
@@ -3852,8 +3719,6 @@ h2 span {
 }
 
 .script-title {
-    font-size: 70px;
-
     color:
         rgba(
             227,
@@ -3861,9 +3726,14 @@ h2 span {
             166,
             0.48
         );
+
+    font-size: 70px;
 }
 
 .about-page-title h1 {
+    color:
+        var(--champagne);
+
     font-family:
         var(--font-editorial);
 
@@ -3879,9 +3749,6 @@ h2 span {
     font-weight: 500;
 
     letter-spacing: -6px;
-
-    color:
-        var(--brown-light);
 }
 
 .about-page-intro p {
@@ -3904,7 +3771,7 @@ h2 span {
     display: block;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .about-separator {
@@ -3916,12 +3783,7 @@ h2 span {
         55px;
 
     background:
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 }
 
 .profession-list {
@@ -3976,9 +3838,11 @@ h2 span {
     font-family:
         var(--font-editorial);
 
-    font-size: 30px !important;
+    font-size:
+        30px !important;
 
-    line-height: 1.25 !important;
+    line-height:
+        1.25 !important;
 }
 
 
@@ -4038,20 +3902,36 @@ h2 span {
 }
 
 .profile-fact strong {
+    color:
+        var(--champagne);
+
     font-family:
         var(--font-editorial);
 
     font-size: 52px;
 
     font-weight: 500;
+}
+
+.profile-fact p {
+    margin-top: 8px;
 
     color:
-        var(--brown-light);
+        rgba(
+            255,
+            255,
+            255,
+            0.42
+        );
+
+    font-size: 9px;
+
+    line-height: 1.6;
 }
 
 
 /* ======================================================
-   CHAPTER NAV
+   ABOUT CHAPTER INDICATOR
 ====================================================== */
 
 .chapter-indicator {
@@ -4073,6 +3953,16 @@ h2 span {
 }
 
 .chapter-dot {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 8px;
+
     color:
         rgba(
             255,
@@ -4082,11 +3972,79 @@ h2 span {
         );
 
     font-size: 8px;
+
+    transition:
+        color 0.25s ease;
 }
 
 .chapter-dot.active {
     color:
-        var(--brown);
+        var(--gold);
+}
+
+.chapter-dot strong {
+    position: absolute;
+
+    right: 28px;
+
+    padding:
+        6px
+        10px;
+
+    background:
+        rgba(
+            17,
+            24,
+            39,
+            0.92
+        );
+
+    color:
+        var(--white);
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform:
+        translateX(6px);
+
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.chapter-dot:hover strong,
+.chapter-dot.active strong {
+    opacity: 1;
+
+    transform:
+        translateX(0);
+}
+
+body.light-chapter
+.chapter-dot {
+    color:
+        rgba(
+            17,
+            24,
+            39,
+            0.38
+        );
+}
+
+body.light-chapter
+.chapter-dot.active {
+    color:
+        var(--gold-dark);
 }
 
 
@@ -4149,7 +4107,7 @@ h2 span {
     display: block;
 
     color:
-        var(--brown);
+        var(--gold);
 }
 
 .experience-row {
@@ -4172,9 +4130,24 @@ h2 span {
 
 .experience-date {
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 11px;
+}
+
+.experience-number {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color:
+        var(--muted);
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.5px;
 }
 
 .experience-info h3 {
@@ -4197,20 +4170,9 @@ h2 span {
     margin-top: 12px;
 
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 12px;
-}
-
-.experience-info p {
-    margin-top: 18px;
-
-    color:
-        var(--muted);
-
-    font-size: 13px;
-
-    line-height: 1.85;
 }
 
 
@@ -4254,7 +4216,7 @@ h2 span {
     margin-bottom: auto;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 9px;
 }
@@ -4268,6 +4230,28 @@ h2 span {
     font-weight: 500;
 }
 
+.education-card p {
+    margin-top: 14px;
+
+    color:
+        var(--muted);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+}
+
+.education-card > strong {
+    margin-top: 8px;
+
+    color:
+        var(--gold-dark);
+
+    font-size: 11px;
+
+    font-weight: 600;
+}
+
 .education-dark {
     background:
         var(--dark);
@@ -4276,10 +4260,22 @@ h2 span {
         var(--white);
 }
 
+.language-stack {
+    margin-top: 28px;
+}
+
 .language-item {
     padding:
         15px
         0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
 
     border-bottom:
         1px solid
@@ -4291,6 +4287,17 @@ h2 span {
         );
 
     font-size: 12px;
+}
+
+.language-item small {
+    color:
+        var(--champagne);
+
+    font-size: 8px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
 }
 
 
@@ -4344,6 +4351,26 @@ h2 span {
     margin-bottom: auto;
 }
 
+.training-year,
+.training-number {
+    color:
+        var(--gold-dark);
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+    letter-spacing: 1.4px;
+}
+
+.training-featured
+.training-year,
+.training-featured
+.training-number {
+    color:
+        var(--gold);
+}
+
 .training-card h3 {
     margin-top: 70px;
 
@@ -4359,7 +4386,7 @@ h2 span {
 
 .training-featured h3 {
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .training-subtitle {
@@ -4433,7 +4460,7 @@ h2 span {
     display: block;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .skill-row {
@@ -4449,12 +4476,7 @@ h2 span {
 
     border-bottom:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 }
 
 .skill-row strong {
@@ -4498,6 +4520,23 @@ h2 span {
         var(--white);
 }
 
+.cv-eyebrow {
+    display: block;
+
+    margin-bottom: 22px;
+
+    color:
+        var(--gold);
+
+    font-size: 8px;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+}
+
 .cv-copy h2 {
     font-family:
         var(--font-editorial);
@@ -4518,7 +4557,18 @@ h2 span {
     display: block;
 
     color:
-        var(--brown-light);
+        var(--champagne);
+}
+
+.cv-actions {
+    border-top:
+        1px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.18
+        );
 }
 
 .cv-button {
@@ -4548,7 +4598,7 @@ h2 span {
 
 
 /* ======================================================
-   CONTACT
+   ABOUT CONTACT
 ====================================================== */
 
 .contact-section {
@@ -4569,21 +4619,28 @@ h2 span {
 }
 
 .contact-title h2 span {
-    display: block;
-
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .contact-section
-.contact-links {
+.contact-links,
+.contact-section
+.contact-links a {
     border-color:
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
+}
+
+.contact-section
+.contact-links small {
+    color:
+        var(--gold);
+}
+
+.contact-section
+.contact-links strong {
+    color:
+        var(--white);
 }
 
 
@@ -4660,7 +4717,7 @@ h2 span {
     display: block;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .booking-intro-main {
@@ -4682,7 +4739,8 @@ h2 span {
     line-height: 1.05;
 }
 
-.booking-intro p:last-child {
+.booking-intro
+p:last-child {
     color:
         rgba(
             255,
@@ -4735,12 +4793,17 @@ h2 span {
 }
 
 .form-honeypot {
-    position: absolute !important;
+    position:
+        absolute !important;
 
-    width: 1px !important;
-    height: 1px !important;
+    width:
+        1px !important;
 
-    overflow: hidden !important;
+    height:
+        1px !important;
+
+    overflow:
+        hidden !important;
 
     clip:
         rect(
@@ -4750,12 +4813,13 @@ h2 span {
             0
         ) !important;
 
-    white-space: nowrap !important;
+    white-space:
+        nowrap !important;
 }
 
 
 /* ======================================================
-   FORM STEP
+   BOOKING STEPS
 ====================================================== */
 
 .form-step {
@@ -4778,7 +4842,7 @@ h2 span {
 
 .form-step-number {
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 10px;
 
@@ -4797,7 +4861,7 @@ h2 span {
     margin-bottom: 13px;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 8px;
 
@@ -4831,7 +4895,7 @@ h2 span {
 
 
 /* ======================================================
-   LANGUAGE OPTIONS
+   ARABIC LANGUAGE OPTION
 ====================================================== */
 
 .language-select-grid {
@@ -4844,6 +4908,16 @@ h2 span {
         );
 
     gap: 14px;
+}
+
+.arabic-only-language-grid {
+    grid-template-columns:
+        minmax(
+            0,
+            1fr
+        );
+
+    max-width: 560px;
 }
 
 .language-option,
@@ -4881,12 +4955,17 @@ h2 span {
 
     cursor: pointer;
 
-    background:
-        var(--cream-dark);
-
     border:
         1px solid
         transparent;
+
+    background:
+        var(--cream-dark);
+}
+
+.arabic-only-language-grid
+.language-option-inner {
+    min-height: 245px;
 }
 
 .language-option-inner small {
@@ -4896,7 +4975,7 @@ h2 span {
     left: 28px;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 9px;
 }
@@ -4919,7 +4998,7 @@ h2 span {
     margin-top: 8px;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-family:
         var(--font-editorial);
@@ -4940,7 +5019,7 @@ h2 span {
 .arabic-option small,
 .arabic-option em {
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .option-check {
@@ -4959,7 +5038,7 @@ h2 span {
     border-radius: 50%;
 
     background:
-        var(--brown);
+        var(--gold);
 
     color:
         var(--dark);
@@ -4972,7 +5051,7 @@ input:checked
 +
 .language-option-inner {
     border-color:
-        var(--brown);
+        var(--gold);
 }
 
 .language-option
@@ -4985,7 +5064,7 @@ input:checked
 
 
 /* ======================================================
-   PACKAGE OPTIONS
+   BOOKING PACKAGES
 ====================================================== */
 
 .booking-package-grid {
@@ -5027,7 +5106,7 @@ input:checked
     margin-bottom: auto;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 8px;
 
@@ -5063,7 +5142,17 @@ input:checked
 .booking-package-featured small,
 .booking-package-featured em {
     color:
-        var(--brown);
+        var(--gold);
+}
+
+.booking-package-featured p {
+    color:
+        rgba(
+            255,
+            255,
+            255,
+            0.52
+        );
 }
 
 .booking-package-featured em {
@@ -5080,8 +5169,8 @@ input:checked
 .package-check {
     position: absolute;
 
-    bottom: 20px;
     right: 20px;
+    bottom: 20px;
 
     width: 28px;
     height: 28px;
@@ -5093,7 +5182,7 @@ input:checked
     border-radius: 50%;
 
     background:
-        var(--brown);
+        var(--gold);
 
     color:
         var(--dark);
@@ -5106,7 +5195,7 @@ input:checked
 +
 .booking-package-inner {
     border-color:
-        var(--brown);
+        var(--gold);
 }
 
 .booking-package-option
@@ -5200,7 +5289,7 @@ input:checked
 .form-field select:focus,
 .form-field textarea:focus {
     border-color:
-        var(--brown);
+        var(--gold);
 }
 
 .form-two-columns {
@@ -5219,7 +5308,7 @@ input:checked
 
 
 /* ======================================================
-   GOAL
+   GOALS
 ====================================================== */
 
 .goal-grid {
@@ -5253,9 +5342,16 @@ input:checked
 
     cursor: pointer;
 
+    text-align: center;
+
     font-size: 11px;
 
     font-weight: 500;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
 }
 
 .goal-option
@@ -5274,7 +5370,7 @@ span {
 
 
 /* ======================================================
-   CALENDAR
+   BOOKING CALENDAR
 ====================================================== */
 
 .booking-calendar {
@@ -5310,6 +5406,10 @@ span {
         var(--border);
 
     cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .calendar-day {
@@ -5337,7 +5437,7 @@ span {
 
 .calendar-month {
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 9px;
 
@@ -5373,12 +5473,12 @@ input:checked
 .calendar-card
 .calendar-month {
     color:
-        var(--brown);
+        var(--gold);
 }
 
 
 /* ======================================================
-   TIME
+   TIME SLOTS
 ====================================================== */
 
 .time-slots-grid {
@@ -5412,6 +5512,11 @@ input:checked
         var(--font-editorial);
 
     font-size: 22px;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
 }
 
 .time-slot
@@ -5435,7 +5540,7 @@ span {
 
     border-left:
         2px solid
-        var(--brown);
+        var(--gold);
 
     color:
         var(--muted);
@@ -5505,7 +5610,7 @@ input:checked
         var(--dark);
 
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .privacy-copy {
@@ -5564,12 +5669,7 @@ input:checked
 
     border-bottom:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 }
 
 .summary-header span {
@@ -5578,7 +5678,7 @@ input:checked
     margin-bottom: 10px;
 
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 7px;
 
@@ -5601,12 +5701,7 @@ input:checked
 
     border-bottom:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 }
 
 .summary-language small,
@@ -5629,7 +5724,7 @@ input:checked
 
 .summary-language strong {
     color:
-        var(--brown-light);
+        var(--champagne);
 
     font-family:
         var(--font-editorial);
@@ -5652,17 +5747,12 @@ input:checked
 
     border-bottom:
         1px solid
-        rgba(
-            255,
-            255,
-            255,
-            0.13
-        );
+        var(--border-light);
 }
 
 .summary-price strong {
     color:
-        var(--brown-light);
+        var(--champagne);
 
     font-family:
         var(--font-editorial);
@@ -5771,7 +5861,7 @@ input:checked
     border-radius: 50%;
 
     background:
-        var(--brown);
+        var(--gold);
 }
 
 .summary-notice p {
@@ -5790,10 +5880,14 @@ input:checked
 
 
 /* ======================================================
-   SUBMIT
+   BOOKING SUBMIT
 ====================================================== */
 
 .booking-submit-area {
+    padding:
+        65px
+        0;
+
     display: grid;
 
     grid-template-columns:
@@ -5803,15 +5897,11 @@ input:checked
     gap: 50px;
 
     align-items: center;
-
-    padding:
-        65px
-        0;
 }
 
 .booking-submit-copy span {
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 8px;
 }
@@ -5860,27 +5950,105 @@ input:checked
 
     transition:
         background 0.25s ease,
-        transform 0.25s ease;
+        transform 0.25s ease,
+        opacity 0.25s ease;
 }
 
 .booking-submit-button:hover:not(:disabled) {
     background:
-        var(--brown-dark);
+        var(--gold-dark);
 
     transform:
         translateY(-3px);
 }
 
 .booking-submit-button:disabled {
-    cursor:
-        wait;
+    cursor: wait;
 
     opacity: 0.78;
 }
 
+.submit-spinner {
+    width: 18px;
+    height: 18px;
+
+    display: none;
+
+    flex-shrink: 0;
+
+    border:
+        2px solid
+        rgba(
+            255,
+            255,
+            255,
+            0.30
+        );
+
+    border-top-color:
+        var(--white);
+
+    border-radius: 50%;
+
+    animation:
+        booking-spin
+        0.8s
+        linear
+        infinite;
+}
+
+.booking-submit-button.loading
+.submit-spinner {
+    display: block;
+}
+
+.booking-submit-button.loading
+.submit-button-arrow {
+    display: none;
+}
+
+.booking-submit-button.loading
+.submit-button-text {
+    opacity: 0.72;
+}
+
+.form-status {
+    min-height: 24px;
+
+    margin-top: -25px;
+
+    padding-bottom: 35px;
+
+    color:
+        var(--muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+}
+
+.form-status.success {
+    color:
+        var(--success);
+}
+
+.form-status.error {
+    color:
+        var(--error);
+}
+
+@keyframes booking-spin {
+
+    to {
+        transform:
+            rotate(360deg);
+    }
+
+}
+
 
 /* ======================================================
-   BOOKING DIRECT
+   BOOKING DIRECT CONTACT
 ====================================================== */
 
 .booking-direct-section {
@@ -5898,7 +6066,7 @@ input:checked
 .booking-direct-section
 .booking-script {
     color:
-        var(--brown-light);
+        var(--champagne);
 
     font-size: 34px;
 }
@@ -5925,7 +6093,7 @@ input:checked
     display: block;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 }
 
 .booking-direct-links {
@@ -5960,6 +6128,44 @@ input:checked
             255,
             0.18
         );
+}
+
+.booking-direct-links small {
+    color:
+        var(--gold);
+
+    font-size: 7px;
+
+    font-weight: 600;
+
+    letter-spacing: 2px;
+}
+
+.booking-direct-links strong {
+    color:
+        var(--white);
+
+    font-family:
+        var(--font-editorial);
+
+    font-size: 21px;
+
+    font-weight: 500;
+}
+
+.booking-direct-links
+a
+> span {
+    position: absolute;
+
+    top: 50%;
+    right: 0;
+
+    color:
+        var(--gold);
+
+    transform:
+        translateY(-50%);
 }
 
 
@@ -6000,7 +6206,7 @@ input:checked
         var(--border);
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 8px;
 
@@ -6023,7 +6229,7 @@ input:checked
         var(--dark);
 
     color:
-        var(--brown-light);
+        var(--champagne);
 
     font-size: 11px;
 }
@@ -6041,15 +6247,15 @@ input:checked
 }
 
 .confirmation-script {
+    color:
+        var(--gold);
+
     font-size:
         clamp(
             46px,
             5vw,
             74px
         );
-
-    color:
-        var(--brown);
 }
 
 .confirmation-heading h1 {
@@ -6077,7 +6283,7 @@ input:checked
     display: block;
 
     color:
-        var(--brown);
+        var(--gold);
 }
 
 .confirmation-intro
@@ -6111,9 +6317,9 @@ p:last-child {
 }
 
 .confirmation-reference {
-    margin-top: 95px;
-
     min-height: 160px;
+
+    margin-top: 95px;
 
     padding:
         30px
@@ -6153,6 +6359,9 @@ p:last-child {
 }
 
 .confirmation-reference strong {
+    color:
+        var(--champagne);
+
     font-family:
         var(--font-editorial);
 
@@ -6164,9 +6373,6 @@ p:last-child {
         );
 
     font-weight: 500;
-
-    color:
-        var(--brown-light);
 }
 
 .confirmation-pending {
@@ -6176,8 +6382,6 @@ p:last-child {
 
     gap: 10px;
 
-    font-size: 9px;
-
     color:
         rgba(
             255,
@@ -6185,6 +6389,8 @@ p:last-child {
             255,
             0.65
         );
+
+    font-size: 9px;
 }
 
 .confirmation-pending i {
@@ -6194,7 +6400,7 @@ p:last-child {
     border-radius: 50%;
 
     background:
-        var(--brown);
+        var(--gold);
 }
 
 .confirmation-details {
@@ -6233,7 +6439,7 @@ p:last-child {
     margin-bottom: auto;
 
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 7px;
 
@@ -6272,7 +6478,7 @@ p:last-child {
 > div:first-child
 > span {
     color:
-        var(--brown-dark);
+        var(--gold-dark);
 
     font-size: 8px;
 
@@ -6308,7 +6514,7 @@ p:last-child {
     display: block;
 
     color:
-        var(--brown);
+        var(--gold);
 
     font-weight: 500;
 }
@@ -6374,21 +6580,11 @@ p:last-child {
         var(--white);
 }
 
-.confirmation-contact-grid {
-    display: grid;
-
-    grid-template-columns:
-        1fr
-        0.9fr;
-
-    gap: 90px;
-}
-
 .confirmation-contact-grid
 > div:first-child
 > span {
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 8px;
 
@@ -6399,7 +6595,7 @@ p:last-child {
     margin-top: 18px;
 
     color:
-        var(--brown-light);
+        var(--champagne);
 
     font-family:
         var(--font-editorial);
@@ -6450,25 +6646,38 @@ p:last-child {
 
 .confirmation-contact-links small {
     color:
-        var(--brown);
+        var(--gold);
 
     font-size: 7px;
 
     letter-spacing: 2px;
 }
 
+.confirmation-contact-links strong {
+    color:
+        var(--white);
+
+    font-family:
+        var(--font-editorial);
+
+    font-size: 21px;
+
+    font-weight: 500;
+}
+
 .confirmation-contact-links
-a > span {
+a
+> span {
     position: absolute;
 
-    right: 0;
     top: 50%;
+    right: 0;
 
     transform:
         translateY(-50%);
 
     color:
-        var(--brown);
+        var(--gold);
 }
 
 
@@ -6517,12 +6726,10 @@ a > span {
 
 
 /* ======================================================
-   RESPONSIVE 1180
+   RESPONSIVE — 1180px
 ====================================================== */
 
-@media (
-    max-width: 1180px
-) {
+@media (max-width: 1180px) {
 
     .desktop-chapters {
         gap: 12px;
@@ -6557,12 +6764,10 @@ a > span {
 
 
 /* ======================================================
-   RESPONSIVE 980
+   RESPONSIVE — 980px
 ====================================================== */
 
-@media (
-    max-width: 980px
-) {
+@media (max-width: 980px) {
 
     .chapter-indicator,
     .desktop-chapters {
@@ -6575,7 +6780,8 @@ a > span {
     }
 
     .booking-workspace {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
     }
 
     .booking-summary-wrap {
@@ -6610,7 +6816,8 @@ a > span {
     .confirmation-heading,
     .confirmation-next,
     .confirmation-contact-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
 
         gap: 45px;
     }
@@ -6653,12 +6860,10 @@ a > span {
 
 
 /* ======================================================
-   RESPONSIVE 760
+   RESPONSIVE — 760px
 ====================================================== */
 
-@media (
-    max-width: 760px
-) {
+@media (max-width: 760px) {
 
     .container {
         width:
@@ -6701,15 +6906,17 @@ a > span {
     }
 
     .overlay-nav {
+        width:
+            min(
+                calc(
+                    100% - 32px
+                ),
+                900px
+            );
+
         margin:
             0
             auto;
-
-        width:
-            min(
-                calc(100% - 32px),
-                900px
-            );
     }
 
     .overlay-nav a {
@@ -6747,11 +6954,16 @@ a > span {
 
         display: grid;
 
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
 
         gap: 14px;
 
         padding-top: 65px;
+    }
+
+    .arabic-only-hero-visual {
+        display: grid;
     }
 
     .hero-monogram {
@@ -6764,6 +6976,7 @@ a > span {
     .hero-visual-label {
         top: 8px;
         left: 0;
+
         right: auto;
 
         writing-mode: initial;
@@ -6771,17 +6984,31 @@ a > span {
         transform: none;
     }
 
-    .editorial-language-card {
+    .editorial-language-card,
+    .editorial-arabic-only-card {
         position: relative;
 
         top: auto;
-        left: auto;
         right: auto;
         bottom: auto;
+        left: auto;
 
         width: 100%;
 
         min-height: 230px;
+
+        transform: none;
+    }
+
+    .editorial-arabic-only-card:hover {
+        transform:
+            translateY(-8px);
+    }
+
+    .single-course-grid,
+    .single-course-choice-grid,
+    .arabic-only-language-grid {
+        max-width: none;
     }
 
     .courses-section,
@@ -6811,7 +7038,8 @@ a > span {
     .education-grid,
     .training-grid,
     .language-select-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
     }
 
     .steps-grid,
@@ -6819,11 +7047,13 @@ a > span {
     .pricing-grid,
     .method-grid,
     .profile-facts {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
     }
 
     .form-step {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
 
         gap: 28px;
 
@@ -6833,7 +7063,8 @@ a > span {
     }
 
     .form-two-columns {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
     }
 
     .booking-calendar,
@@ -6854,11 +7085,18 @@ a > span {
     }
 
     .booking-submit-area {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
     }
 
     .booking-submit-button {
         width: 100%;
+    }
+
+    .form-status {
+        margin-top: -10px;
+
+        padding-bottom: 25px;
     }
 
     .confirmation-section {
@@ -6879,9 +7117,11 @@ a > span {
     }
 
     .confirmation-reference {
-        align-items: flex-start;
+        align-items:
+            flex-start;
 
-        flex-direction: column;
+        flex-direction:
+            column;
     }
 
 }
@@ -6891,9 +7131,7 @@ a > span {
    SHORT SCREEN MENU
 ====================================================== */
 
-@media (
-    max-height: 720px
-) {
+@media (max-height: 720px) {
 
     .menu-overlay {
         align-items:
@@ -6902,8 +7140,7 @@ a > span {
         justify-content:
             flex-start;
 
-        padding-top:
-            95px;
+        padding-top: 95px;
     }
 
     .overlay-nav {
@@ -6929,12 +7166,10 @@ a > span {
 
 
 /* ======================================================
-   RESPONSIVE 520
+   RESPONSIVE — 520px
 ====================================================== */
 
-@media (
-    max-width: 520px
-) {
+@media (max-width: 520px) {
 
     .brand-mark {
         width: 49px;
@@ -6988,7 +7223,8 @@ a > span {
     }
 
     .hero-actions {
-        flex-direction: column;
+        flex-direction:
+            column;
     }
 
     .button {
@@ -7026,9 +7262,11 @@ a > span {
     }
 
     .lesson-actions-row {
-        align-items: stretch;
+        align-items:
+            stretch;
 
-        flex-direction: column;
+        flex-direction:
+            column;
     }
 
     .lesson-primary-link {
@@ -7037,7 +7275,8 @@ a > span {
     }
 
     .experience-row {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
 
         gap: 18px;
     }
@@ -7046,11 +7285,13 @@ a > span {
     .booking-calendar,
     .time-slots-grid,
     .goal-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
     }
 
     .confirmation-details {
-        grid-template-columns: 1fr;
+        grid-template-columns:
+            1fr;
     }
 
     .confirmation-heading h1 {
@@ -7058,9 +7299,11 @@ a > span {
     }
 
     .pricing-preview-footer {
-        align-items: stretch;
+        align-items:
+            stretch;
 
-        flex-direction: column;
+        flex-direction:
+            column;
     }
 
     .book-primary-link {
@@ -7068,9 +7311,11 @@ a > span {
     }
 
     .footer-inner {
-        flex-direction: column;
+        flex-direction:
+            column;
 
-        align-items: flex-start;
+        align-items:
+            flex-start;
     }
 
 }
