@@ -94,6 +94,7 @@ function createBookingCalendar() {
                 name="preferredDate"
                 value="${escapeHtml(value)}"
                 data-display-date="${escapeHtml(displayDate)}"
+                aria-label="${escapeHtml(displayDate)}"
                 required
             >
 
