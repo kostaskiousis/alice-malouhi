@@ -6440,3 +6440,37 @@ body.menu-open .scroll-progress { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
     .menu-overlay.open { animation: none !important; }
 }
+
+/* Refined Bootstrap Icons v1.13.1 — familiar pictograms without decorative frames. */
+.editorial-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--accent-text);
+    flex-shrink: 0;
+    transition: color var(--motion-fast) ease;
+}
+.step-card > .editorial-icon, .method-card > .editorial-icon {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    margin-bottom: 18px;
+    border: 0;
+    border-radius: 0;
+    box-sizing: border-box;
+}
+.pricing-card-top .editorial-icon,
+.profile-fact .editorial-icon,
+.confirmation-detail .editorial-icon,
+.form-step-heading .editorial-icon,
+.lesson-feature .editorial-icon {
+    width: 18px;
+    height: 18px;
+}
+.pricing-card-top > span, .profile-fact .fact-small, .lesson-feature > strong,
+.confirmation-detail > small, .form-step-heading > span { gap: 9px; }
+@media (hover: hover) and (pointer: fine) {
+    :is(.step-card, .method-card, .pricing-card, .profile-fact,
+        .confirmation-detail, .lesson-feature):hover .editorial-icon {
+        transform: none;
+    }
+}
