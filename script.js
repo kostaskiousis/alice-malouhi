@@ -53,7 +53,7 @@ function handleInitialHash() {
 ========================================================= */
 
 const menuBackground = document.querySelectorAll(
-    ".skip-link, .brand-area, .header-book-button, main, footer"
+    ".skip-link, .brand-area, .header-book-button, .theme-toggle, main, footer"
 );
 const menuLinks = menuOverlay ? [...menuOverlay.querySelectorAll("a[href]")] : [];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
