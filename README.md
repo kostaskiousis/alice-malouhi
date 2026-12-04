@@ -1030,3 +1030,7 @@ Cross-document CSS View Transitions progressively enhance same-origin navigation
 ## Editorial typography
 
 The shared type system uses EB Garamond for editorial headings, Inter for Greek/Latin body text and interface controls, and Noto Naskh Arabic for Arabic script. Google Fonts requests use variable weight ranges with display=swap; no font binaries are committed. Arabic markup keeps RTL and language tags. Form fields use 16px text, small labels and body text have improved sizes, and headings have increased line-height with mobile sizing. Check font rendering, glyphs, wrapping, zoom and booking cards in both themes on real devices.
+
+## Responsive layout rhythm
+
+Shared spacing tokens coordinate section padding, gutters, headings, card insets and grid gaps. Cards use responsive minimum heights rather than oversized blank surfaces; prices and CTAs have consistent spacing. The booking calendar and time slots use compact two-column layouts on phones, and the summary follows the form in document order on small screens. Desktop retains its sticky summary. The typography, palette, content, payment flow and motion behavior are unchanged. Verify narrow widths, 200% zoom, keyboard order, long Greek labels, both themes, and booking summary behavior in browser QA before launch.
