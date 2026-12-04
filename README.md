@@ -1018,3 +1018,7 @@ See [Prepaid lesson packages design and provider verification](docs/lesson-packa
 ## Accounting — Phase 7
 
 See [Accounting, AADE and myDATA preparation](docs/accounting-mydata.md). The proposed manual receipt workflow requires accountant approval, including VAT, fiscal document types/timing, payment integration and refunds. No tax accounts or automated issuance are connected. This approval remains a live-payment release gate.
+
+## Theme and palette
+
+The shared stylesheet now uses warm ivory, deep green-charcoal and bronze. The Light/Dark toggle is present on every page; `assets/js/theme.js` follows the OS preference until the user chooses a mode, saves only `alice-theme` (`light` or `dark`) locally, and synchronizes tabs. The early local script avoids a theme flash. No tracking or booking data is stored by this feature. Review theme colors, mobile header, form states, and accessibility in real browsers before launch.
