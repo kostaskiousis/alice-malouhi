@@ -26,6 +26,19 @@ def check_layout(page, width, name):
         assert sizes[item]["left"] >= -2 and sizes[item]["right"] <= sizes["width"] + 2, (name, width, item, sizes)
     assert sizes["brand"]["right"] <= sizes["theme"]["left"] + 2, (name, width, "header overlap", sizes)
     assert sizes["theme"]["right"] <= sizes["menu"]["left"] + 2, (name, width, "toggle overlap", sizes)
+    assert sizes["scrollWidth"] <= sizes["width"] + 2, (name, width, "horizontal page overflow", sizes)
+    for selector in ("#menuToggle", "#themeToggle"):
+        bounds = page.locator(selector).bounding_box()
+        assert bounds and bounds["width"] >= 44 and bounds["height"] >= 44, (name, width, selector, bounds)
+    clipped = page.evaluate("""() => {
+        const selectors = 'main .container, main h1, main h2, main .pricing-card, main .booking-workspace, main .booking-summary, main .booking-package-inner, main .calendar-card, main .time-slot > span';
+        return [...document.querySelectorAll(selectors)].filter(el => {
+            if (!el.getClientRects().length) return false;
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && (r.left < -2 || r.right > document.documentElement.clientWidth + 2);
+        }).map(el => ({tag:el.tagName, cls:el.className})).slice(0, 10);
+    }""")
+    assert not clipped, (name, width, "content outside viewport", clipped)
 
 
 def run():
@@ -48,7 +61,10 @@ def run():
                 })
             else:
                 route.abort()
-        for width, height in ((320, 820), (768, 1024), (1440, 900)):
+        for width, height in ((320, 568), (390, 844), (430, 932), (844, 390),
+                              (768, 1024), (820, 1180), (1024, 768),
+                              (1366, 768), (1440, 900), (1920, 1080),
+                              (2560, 1440), (3840, 2160)):
             for mode in ("light", "dark"):
                 ctx = browser.new_context(viewport={"width":width,"height":height},
                                           color_scheme=mode, reduced_motion="reduce",
@@ -64,7 +80,7 @@ def run():
                     expect(page.locator("main h1:visible")).to_have_count(1)
                     expect(page.locator(".scroll-progress")).to_be_hidden()
                     check_layout(page, width, name)
-                    page.screenshot(path=str(OUT / f"{name}-{width}-{mode}.png"), animations="disabled")
+                    page.screenshot(path=str(OUT / f"{name}-{width}x{height}-{mode}.png"), animations="disabled")
                 # Theme persistence and menu focus on each viewport.
                 page.goto(f"{BASE}/index.html")
                 other = "dark" if mode == "light" else "light"
