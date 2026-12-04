@@ -6,6 +6,7 @@
     const valid = value => value === "light" || value === "dark";
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let motionTimer;
+    let unsavedPreference = false;
     let preference = null;
     try {
         const saved = localStorage.getItem(key);
@@ -34,13 +35,17 @@
                 motionTimer = window.setTimeout(() => root.classList.remove("theme-changing"), 380);
             }
             preference = root.dataset.theme === "dark" ? "light" : "dark";
-            try { localStorage.setItem(key, preference); } catch { /* session only */ }
+            try {
+                localStorage.setItem(key, preference);
+                unsavedPreference = false;
+            } catch { unsavedPreference = true; }
             apply();
         });
     });
     system.addEventListener("change", () => { if (!preference) apply(); });
     window.addEventListener("storage", event => {
         if (event.key === key || event.key === null) {
+            unsavedPreference = false;
             preference = valid(event.newValue) ? event.newValue : null;
             apply();
         }
@@ -48,7 +53,7 @@
     window.addEventListener("pageshow", () => {
         try {
             const saved = localStorage.getItem(key);
-            preference = valid(saved) ? saved : preference;
+            if (!unsavedPreference) preference = valid(saved) ? saved : null;
         } catch { /* retain current preference */ }
         apply();
     });
