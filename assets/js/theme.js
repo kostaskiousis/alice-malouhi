@@ -4,6 +4,8 @@
     const root = document.documentElement;
     const system = window.matchMedia("(prefers-color-scheme: dark)");
     const valid = value => value === "light" || value === "dark";
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let motionTimer;
     let preference = null;
     try {
         const saved = localStorage.getItem(key);
@@ -26,6 +28,11 @@
         apply();
         button.hidden = false;
         button.addEventListener("click", () => {
+            if (!motion.matches) {
+                root.classList.add("theme-changing");
+                window.clearTimeout(motionTimer);
+                motionTimer = window.setTimeout(() => root.classList.remove("theme-changing"), 380);
+            }
             preference = root.dataset.theme === "dark" ? "light" : "dark";
             try { localStorage.setItem(key, preference); } catch { /* session only */ }
             apply();
