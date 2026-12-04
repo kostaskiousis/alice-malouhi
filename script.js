@@ -125,25 +125,30 @@ if (menuToggle && menuOverlay) {
 const revealElements = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    // Keep initially visible content painted; animate only elements below the viewport.
+    const belowViewport = [...revealElements].filter(
+        (element) => element.getBoundingClientRect().top >= window.innerHeight
+    );
     const revealObserver = new IntersectionObserver(
         (entries, observer) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("visible");
+                    entry.target.classList.remove("reveal-pending");
 
                     observer.unobserve(entry.target);
                 }
             });
         },
         {
-            threshold: 0.12,
-            rootMargin: "0px 0px -40px 0px"
+            threshold: 0.01,
+            rootMargin: "0px"
         }
     );
 
-    revealElements.forEach((element) => {
-        revealObserver.observe(element);
+    belowViewport.forEach((element) => {
         element.classList.add("reveal-pending");
+        revealObserver.observe(element);
     });
 } else {
     revealElements.forEach((element) => {
@@ -179,7 +184,7 @@ pageLinks.forEach((link) => {
 
         setTimeout(() => {
             window.location.href = href;
-        }, reducedMotion.matches ? 0 : 420);
+        }, reducedMotion.matches ? 0 : 180);
     });
 });
 
@@ -253,11 +258,19 @@ if (trackedSections.length > 0 && chapterDots.length > 0) {
         document.body.classList.toggle("light-chapter", lightSections.includes(currentSection));
     };
 
-    window.addEventListener("scroll", updateChapter, {
-        passive: true
-    });
+    let chapterFrame = null;
+    const scheduleChapterUpdate = () => {
+        if (chapterFrame !== null) {
+            return;
+        }
+        chapterFrame = requestAnimationFrame(() => {
+            chapterFrame = null;
+            updateChapter();
+        });
+    };
 
-    window.addEventListener("resize", updateChapter);
+    window.addEventListener("scroll", scheduleChapterUpdate, { passive: true });
+    window.addEventListener("resize", scheduleChapterUpdate);
 
     updateChapter();
 }
@@ -266,7 +279,6 @@ if (trackedSections.length > 0 && chapterDots.length > 0) {
    READY
 ========================================================= */
 
-console.log("Alice Malouhi Arabic lessons website loaded successfully.");
 function getHashTarget(hash) {
     try {
         return document.getElementById(decodeURIComponent(hash.slice(1)));
