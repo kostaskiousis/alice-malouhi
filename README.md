@@ -1010,3 +1010,7 @@ Finalize canonical URLs, sitemap, privacy information, and hosting security head
 ## Stripe preparation — Phase 5
 
 See [Stripe preparation and payment test plan](docs/stripe-preparation.md). Native Setmore payments are planned for Phase 9; no live payment links, keys, or payment functionality have been added. Package entitlement design remains a release gate for Phase 6.
+
+## Lesson packages — Phase 6
+
+See [Prepaid lesson packages design and provider verification](docs/lesson-packages.md). Native Setmore credit redemption is not verified; no live packages or custom backend are enabled. Provider choice and successful entitlement tests are release gates before selling packages.
