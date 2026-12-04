@@ -45,7 +45,7 @@ function handleInitialHash() {
             top: position,
             behavior: reducedMotion.matches ? "auto" : "smooth"
         });
-    }, reducedMotion.matches ? 0 : 450);
+    }, 0);
 }
 
 /* =========================================================
@@ -156,37 +156,8 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
     });
 }
 
-/* =========================================================
-   PAGE TRANSITIONS
-========================================================= */
-
-const pageLinks = document.querySelectorAll(".page-link");
-
-pageLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-        const href = link.getAttribute("href");
-
-        if (!href || href.startsWith("#")) {
-            return;
-        }
-
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
-            return;
-        }
-
-        if (link.target === "_blank") {
-            return;
-        }
-
-        event.preventDefault();
-
-        document.body.classList.add("page-leaving");
-
-        setTimeout(() => {
-            window.location.href = href;
-        }, reducedMotion.matches ? 0 : 180);
-    });
-});
+/* Page navigation is native. CSS cross-document view transitions are progressive
+   enhancement; unsupported browsers navigate immediately without a timer. */
 
 /* =========================================================
    SAME-PAGE LINKS
