@@ -1006,3 +1006,7 @@ Finalize canonical URLs, sitemap, privacy information, and hosting security head
 - Proposed commercial defaults, pending Alice's explicit approval: free rescheduling at least 24 hours before a lesson; case-by-case late cancellations/no-shows; replacement or refund for provider cancellation; proportional refunds for unused package lessons based on the actual paid package price; no automatic expiry or forfeiture.
 - Confirm Intro credit allocation, cancellation and no-show rules, package expiry, consumer withdrawal, partial refund calculations, rounding, accounting, refund method and technical enforcement before live payments. Implement the applicable statutory withdrawal function, durable receipt, and early-service acknowledgments; keep contractual refunds separate from legal withdrawal rights.
 - Keep noindex and draft label until approved. Legal basis: Directive 2011/83/EU and Greek consumer law 2251/1994, as amended.
+
+## Stripe preparation — Phase 5
+
+See [Stripe preparation and payment test plan](docs/stripe-preparation.md). Native Setmore payments are planned for Phase 9; no live payment links, keys, or payment functionality have been added. Package entitlement design remains a release gate for Phase 6.
