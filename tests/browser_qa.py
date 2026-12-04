@@ -93,7 +93,27 @@ def run():
                 expect(page.locator("html")).to_have_attribute("data-theme", other)
                 page.locator("#menuToggle").click()
                 expect(page.locator("#menuToggle")).to_have_attribute("aria-expanded", "true")
-                expect(page.locator("#menuOverlay a").first).to_be_focused()
+                expect(page.locator("#menuOverlay")).to_be_visible()
+                assert not page.locator("#menuOverlay").evaluate("(el) => el.inert")
+                try:
+                    expect(page.locator("#menuOverlay a").first).to_be_focused()
+                except AssertionError:
+                    print("MENU FOCUS DIAGNOSTICS:", page.evaluate("""() => {
+                        const overlay = document.getElementById('menuOverlay');
+                        const first = overlay.querySelector('a[href]');
+                        const active = document.activeElement;
+                        const info = el => ({
+                            tag: el.tagName, id: el.id, cls: el.className,
+                            inertAncestor: el.closest('[inert]')?.outerHTML.slice(0,200),
+                            visibility: getComputedStyle(el).visibility,
+                            display: getComputedStyle(el).display,
+                            rects: el.getClientRects().length,
+                            tabIndex: el.tabIndex
+                        });
+                        return {overlay:info(overlay), first:info(first), active:info(active),
+                                hasFocus:document.hasFocus()};
+                    }"""), flush=True)
+                    raise
                 assert page.locator("main").evaluate("(el) => el.inert")
                 page.keyboard.press("Escape")
                 expect(page.locator("#menuToggle")).to_be_focused()
