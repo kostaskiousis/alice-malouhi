@@ -90,10 +90,7 @@ function handleInitialHash() {
         return;
     }
 
-    const target = document.querySelector(
-        window.location.hash
-    );
-
+    const target = getHashTarget(window.location.hash);
     if (!target) {
         return;
     }
@@ -331,8 +328,7 @@ anchorLinks.forEach((link) => {
         }
 
 
-        const target =
-            document.querySelector(targetId);
+        const target = getHashTarget(targetId);
 
 
         if (!target) {
@@ -1917,3 +1913,16 @@ function escapeHtml(value) {
 console.log(
     "Alice Malouhi Arabic lessons website loaded successfully."
 );
+function getHashTarget(hash) {
+    try {
+        return document.getElementById(
+            decodeURIComponent(hash.slice(1))
+        );
+    } catch {
+        return null;
+    }
+}
+window.addEventListener("pageshow", () => {
+    document.body.classList.remove("page-leaving");
+    document.body.classList.add("page-ready");
+});
