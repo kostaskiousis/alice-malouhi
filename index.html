@@ -31,6 +31,7 @@
     </head>
 
     <body class="home-page">
+        <a class="skip-link" href="#main-content">Μετάβαση στο κύριο περιεχόμενο</a>
         <!-- ==================================================
          PAGE TRANSITION
     =================================================== -->
@@ -83,6 +84,7 @@
                         id="menuToggle"
                         aria-label="Άνοιγμα μενού"
                         aria-expanded="false"
+                        aria-controls="menuOverlay"
                     >
                         <span></span>
                         <span></span>
@@ -95,8 +97,8 @@
              FULLSCREEN MENU
         =================================================== -->
 
-            <div class="menu-overlay" id="menuOverlay">
-                <div class="menu-background-word">ARABIC</div>
+            <div class="menu-overlay" id="menuOverlay" aria-hidden="true" inert>
+                <div class="menu-background-word" aria-hidden="true">ARABIC</div>
 
                 <nav class="overlay-nav" aria-label="Main navigation">
                     <a href="#home"> Home </a>
@@ -118,7 +120,7 @@
          MAIN
     =================================================== -->
 
-        <main>
+        <main id="main-content" tabindex="-1">
             <!-- ==================================================
              HERO
         =================================================== -->
