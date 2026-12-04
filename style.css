@@ -5625,3 +5625,214 @@ body.menu-open .theme-toggle { opacity: 0; pointer-events: none; }
     .brand-mark { width: 40px; height: 40px; }
     .menu-toggle { width: 44px; }
 }
+
+/* ======================================================
+   EDITORIAL MOTION & MICRO-INTERACTIONS
+   No runtime animation library or external assets.
+====================================================== */
+:root {
+    --ease-editorial: cubic-bezier(.22, 1, .36, 1);
+    --ease-soft: cubic-bezier(.2, .65, .3, 1);
+    --motion-fast: 180ms;
+    --motion-medium: 320ms;
+    --motion-reveal: 560ms;
+}
+
+/* Same-origin cross-document navigation. Unsupported browsers use native links. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+    ::view-transition-old(root) {
+        animation: editorial-page-out 200ms var(--ease-soft) both;
+    }
+    ::view-transition-new(root) {
+        animation: editorial-page-in 300ms var(--ease-editorial) both;
+    }
+}
+@keyframes editorial-page-out {
+    to { opacity: 0; }
+}
+@keyframes editorial-page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Theme colors animate only on explicit theme change, never initial load. */
+:root.theme-changing :is(body, .site-header, main, section, article, .footer,
+    .brand-text, .menu-toggle span, .theme-toggle, .editorial-language-card,
+    .course-card, .step-card, .method-card, .pricing-card, .pricing-mini-card,
+    .education-card, .training-card, .booking-package-inner, .language-option-inner,
+    .calendar-card, .time-slot > span, .goal-option > span, .booking-summary,
+    .confirmation-detail, .legal-draft, input, select, textarea, h1, h2, h3, p, a, button, small, strong) {
+    transition: background-color var(--motion-medium) var(--ease-soft),
+        color var(--motion-medium) var(--ease-soft),
+        border-color var(--motion-medium) var(--ease-soft),
+        box-shadow var(--motion-medium) var(--ease-soft),
+        opacity var(--motion-fast) ease,
+        transform var(--motion-medium) var(--ease-editorial);
+}
+
+/* Polished menu and light/dark switch. Keep all links focusable. */
+.menu-overlay {
+    transition: opacity 320ms var(--ease-soft), visibility 320ms,
+        transform 420ms var(--ease-editorial);
+}
+.menu-overlay.open .overlay-nav a {
+    animation: editorial-menu-in 380ms var(--ease-editorial) both;
+    animation-delay: calc(var(--menu-order, 0) * 28ms);
+}
+.overlay-nav a:nth-child(2) { --menu-order: 1; }
+.overlay-nav a:nth-child(3) { --menu-order: 2; }
+.overlay-nav a:nth-child(4) { --menu-order: 3; }
+.overlay-nav a:nth-child(5) { --menu-order: 4; }
+.overlay-nav a:nth-child(6) { --menu-order: 5; }
+.overlay-nav a:nth-child(7) { --menu-order: 6; }
+.overlay-nav a:nth-child(8) { --menu-order: 7; }
+.menu-overlay.open .overlay-nav a:focus-visible { animation: none; }
+@keyframes editorial-menu-in {
+    from { opacity: .65; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.theme-toggle {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    transition: background-color var(--motion-fast), border-color var(--motion-fast),
+        color var(--motion-fast), transform var(--motion-medium) var(--ease-editorial);
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle :is(.theme-sun, .theme-moon) {
+    display: block;
+    grid-area: 1 / 1;
+    transition: opacity 220ms ease, transform var(--motion-medium) var(--ease-editorial);
+}
+.theme-toggle .theme-sun { opacity: 0; transform: rotate(-35deg) scale(.65); }
+.theme-toggle .theme-moon { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-toggle .theme-sun { display: block; opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-toggle .theme-moon { display: block; opacity: 0; transform: rotate(35deg) scale(.65); }
+
+/* Light passes across CTAs; press feedback is subtle. */
+:is(.header-book-button, .button, .book-primary-link, .lesson-primary-link,
+    .lesson-secondary-link, .pricing-button, .booking-submit-button,
+    .confirmation-primary-button, .confirmation-secondary-button) {
+    background-image: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.14) 47%, transparent 70%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    background-repeat: no-repeat;
+    transition: background-color var(--motion-fast) ease, background-position 650ms var(--ease-editorial),
+        color var(--motion-fast) ease, border-color var(--motion-fast) ease,
+        box-shadow var(--motion-medium) var(--ease-editorial), transform var(--motion-medium) var(--ease-editorial);
+}
+:is(.header-book-button, .book-primary-link, .lesson-primary-link, .pricing-button,
+    .confirmation-primary-button, .confirmation-secondary-button) > span,
+:is(.course-link, .teacher-link) > strong, .button-arrow, .submit-button-arrow {
+    display: inline-block;
+    transition: transform var(--motion-medium) var(--ease-editorial);
+}
+:is(.button, .header-book-button, .book-primary-link, .lesson-primary-link,
+    .lesson-secondary-link, .pricing-button, .booking-submit-button,
+    .confirmation-primary-button, .confirmation-secondary-button):not(:disabled):active {
+    transform: translateY(1px) scale(.98);
+}
+:is(.theme-toggle, .menu-toggle):active { scale: .94; }
+
+.reveal {
+    transition-duration: var(--motion-reveal);
+    transition-timing-function: var(--ease-editorial);
+}
+.reveal.reveal-pending { transform: translateY(20px); }
+.reveal.reveal-pending:focus-within { opacity: 1; transform: none; transition-duration: 0ms; }
+
+/* Refined borders, surface depth, and interactive form feedback. */
+:is(.pricing-card, .pricing-mini-card, .step-card, .method-card, .education-card,
+    .training-card, .profile-fact, .confirmation-detail, .booking-package-inner,
+    .language-option-inner, .calendar-card, .goal-option > span, .time-slot > span,
+    .privacy-box) {
+    transition: transform var(--motion-medium) var(--ease-editorial),
+        opacity var(--motion-reveal) var(--ease-editorial),
+        border-color var(--motion-fast) ease, background-color var(--motion-medium) ease,
+        color var(--motion-fast) ease, box-shadow var(--motion-medium) var(--ease-editorial);
+}
+:is(.option-check, .package-check) { transition: opacity var(--motion-fast), transform var(--motion-medium) var(--ease-editorial); }
+.language-option input:checked + .language-option-inner .option-check,
+.booking-package-option input:checked + .booking-package-inner .package-check { animation: editorial-check 320ms var(--ease-editorial); }
+@keyframes editorial-check {
+    from { scale: .7; }
+    to { scale: 1; }
+}
+:is(.language-option, .booking-package-option, .calendar-option, .goal-option, .time-slot) input:checked + span {
+    box-shadow: inset 0 0 0 1px var(--brown);
+}
+.form-field :is(input, select, textarea) {
+    transition: border-color var(--motion-fast), background-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+.form-field :is(input, select, textarea):focus-visible {
+    box-shadow: 0 4px 0 -2px var(--brown);
+}
+.legal-document a, .legal-form-link a, .legal-footer-links a { transition: color var(--motion-fast); }
+:is(.legal-document, .legal-form-link, .legal-footer-links) a:hover { color: var(--accent-text); }
+
+/* Quiet geometric ornament in the hero; purely decorative, no new requests. */
+.home-page .hero-background::after {
+    content: "";
+    position: absolute;
+    inset: 14% 5% 12% 52%;
+    pointer-events: none;
+    opacity: .34;
+    background-image: repeating-linear-gradient(45deg, transparent 0 21px, rgba(185,138,85,.12) 21px 22px, transparent 22px 43px),
+        repeating-linear-gradient(-45deg, transparent 0 21px, rgba(185,138,85,.12) 21px 22px, transparent 22px 43px);
+    mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(.header-book-button, .button, .book-primary-link, .lesson-primary-link,
+        .lesson-secondary-link, .pricing-button, .booking-submit-button,
+        .confirmation-primary-button, .confirmation-secondary-button):not(:disabled):hover {
+        background-position: 0 0;
+        box-shadow: 0 8px 24px rgba(0,0,0,.12);
+        transform: translateY(-2px);
+    }
+    :is(.header-book-button, .book-primary-link, .lesson-primary-link, .pricing-button,
+        .confirmation-primary-button, .confirmation-secondary-button):hover > span,
+    :is(.course-link, .teacher-link):hover > strong, .button:hover .button-arrow,
+    .booking-submit-button:not(:disabled):hover .submit-button-arrow { transform: translateX(4px); }
+    :is(.pricing-card, .pricing-mini-card, .step-card, .method-card, .education-card,
+        .training-card, .profile-fact, .confirmation-detail):not(.reveal-pending):hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0,0,0,.1);
+    }
+    :is(.language-option, .booking-package-option, .calendar-option, .goal-option, .time-slot)
+        input:not(:disabled) + span:hover {
+        border-color: var(--brown);
+        transform: translateY(-2px);
+    }
+    .theme-toggle:hover { transform: rotate(-8deg); }
+}
+@media (max-width: 760px) {
+    .home-page .hero-background::after { inset: 30% 0 5% 20%; opacity: .22; }
+}
+
+/* No intentional motion for users who opt out. */
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+    :root { --motion-fast: 0ms; --motion-medium: 0ms; --motion-reveal: 0ms; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+    }
+    .reveal.reveal-pending { opacity: 1; transform: none; }
+    :is(.button, .header-book-button, .book-primary-link, .lesson-primary-link,
+        .lesson-secondary-link, .pricing-button, .booking-submit-button,
+        .confirmation-primary-button, .confirmation-secondary-button,
+        .pricing-card, .pricing-mini-card, .step-card, .method-card, .education-card,
+        .training-card, .profile-fact, .confirmation-detail, .theme-toggle):is(:hover, :active) {
+        transform: none !important;
+        scale: 1 !important;
+    }
+    :is(.language-option, .booking-package-option, .calendar-option, .goal-option, .time-slot)
+        input + span:hover { transform: none !important; }
+}
