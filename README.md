@@ -991,3 +991,11 @@ Finalize canonical URLs, sitemap, privacy information, and hosting security head
 - `privacy.html` is a Greek-language draft linked from all page footers and the booking form; the legacy `privacy_accepted` field now represents acknowledgment of the notice, not marketing consent.
 - Before deployment: confirm the actual legal controller and contact details, lawful bases, retention/deletion schedule, minor-student policy, actual hosting/database/email providers, DPAs and transfer safeguards; review cookies and browser storage. Consider self-hosting Google Fonts with the applicable licences.
 - Update this notice and remove its draft banner/noindex only after approval and final Setmore/Stripe/video integration, provider configuration, and privacy review. Do not treat this draft as proof of GDPR compliance.
+
+## Terms and conditions — draft / release gate
+
+- `terms.html` documents the current lesson offerings, pending-request flow and planned Setmore/Stripe integration. Linked from all footers and the booking form; no binding terms acceptance is collected for this draft.
+- Before online sales: confirm legal trader identity, address, applicable taxes and full price, invoicing, contract formation, package expiry/credit rules, minors, cancellation/refunds and applicable consumer rights with the provider and legal adviser.
+- Implement checkout disclosure, explicit payment obligation, applicable early-performance/withdrawal acknowledgments, durable confirmation and an accessible online withdrawal function where required (Directive 2011/83/EU as amended, Art. 11a; Greek Law 5317/2026, Art. 69). Review compatibility with Setmore and Stripe before going live. A mailto link or draft policy alone does not implement this function.
+- Legal reference: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011L0083-20260927
+- Keep draft/noindex until approved and aligned with the actual production process.
