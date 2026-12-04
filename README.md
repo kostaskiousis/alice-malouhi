@@ -1046,3 +1046,7 @@ Original inline SVG line icons are used for lesson steps, learning methods, pric
 ## Multi-device responsive final pass
 
 Adaptive header height, dynamic mobile viewport menu, fluid headings, touch-sized controls, tablet grids, compact laptop booking layout and capped wide-monitor content. Browser QA now covers 12 viewport sizes × 9 pages × 2 themes (216 planned screenshots), detects horizontal page overflow and key content outside the viewport, and checks menu focus after opening. Fixed the menu visibility transition/focus timing failure from CI run 47409144459; actual passing results still need to be verified. No changes to payments or data storage.
+
+## Refined iconography
+
+Replaced the earlier custom line icons with official Bootstrap Icons v1.13.1 SVG paths, using predominantly solid pictograms and no icon frames. Removed repeated icons from miniature price cards. The theme toggle uses the same upstream icon family. Local inline SVGs preserve theme color, decorative accessibility attributes and require no CDN, icon font or JavaScript library. Upstream: https://github.com/twbs/icons/tree/v1.13.1; MIT license retained in `licenses/bootstrap-icons-MIT.txt`. Logo, navigation, prices, booking logic and responsive breakpoints unchanged. Browser QA and manual visual review remain necessary.
