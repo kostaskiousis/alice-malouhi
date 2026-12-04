@@ -527,7 +527,7 @@ For an already-existing database, schema changes should be applied carefully thr
 Alice Malouhi/
 │
 ├── assets/
-│   ├── alice-malouhi-mark.png
+│   ├── alice-malouhi-mark.webp
 │   └── brand.css
 │
 ├── index.html
@@ -798,7 +798,7 @@ Used primarily for:
 The current AM brand mark is:
 
 ```text
-assets/alice-malouhi-mark.png
+assets/alice-malouhi-mark.webp
 ```
 
 ---

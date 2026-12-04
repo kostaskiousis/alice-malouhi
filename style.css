@@ -4,7 +4,6 @@
    ARABIC ONLY / NO DECORATIVE NUMBERING
 ====================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap");
 
 
 /* ======================================================
@@ -300,7 +299,7 @@ body.menu-open .site-header {
 
     background:
         transparent
-        url("assets/alice-malouhi-mark.png")
+        url("assets/alice-malouhi-mark.webp")
         center
         /
         contain
