@@ -20,7 +20,11 @@
 
         <meta name="robots" content="index, follow" />
 
+        <link rel="icon" href="favicon.ico" type="image/x-icon" />
         <link rel="stylesheet" href="style.css" />
+        <script defer src="booking-config.js"></script>
+        <script defer src="script.js"></script>
+        <script defer src="assets/js/booking.js"></script>
 
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Book an Arabic Lesson | Alice Malouhi" />
@@ -31,6 +35,7 @@
     </head>
 
     <body class="booking-page">
+        <a class="skip-link" href="#main-content">Μετάβαση στο κύριο περιεχόμενο</a>
         <!-- ==================================================
          PAGE TRANSITION
     =================================================== -->
@@ -83,6 +88,7 @@
                         id="menuToggle"
                         aria-label="Άνοιγμα μενού"
                         aria-expanded="false"
+                        aria-controls="menuOverlay"
                     >
                         <span></span>
                         <span></span>
@@ -95,8 +101,8 @@
              FULLSCREEN MENU
         =================================================== -->
 
-            <div class="menu-overlay" id="menuOverlay">
-                <div class="menu-background-word">BOOK</div>
+            <div class="menu-overlay" id="menuOverlay" aria-hidden="true" inert>
+                <div class="menu-background-word" aria-hidden="true">BOOK</div>
 
                 <nav class="overlay-nav" aria-label="Main navigation">
                     <a href="index.html" class="page-link"> Home </a>
@@ -116,7 +122,7 @@
          MAIN
     =================================================== -->
 
-        <main>
+        <main id="main-content" tabindex="-1">
             <!-- ==================================================
              HERO
         =================================================== -->
@@ -164,7 +170,7 @@
                          FORM
                     =================================================== -->
 
-                        <form class="booking-form" id="lessonBookingForm">
+                        <form class="booking-form" id="lessonBookingForm" method="post">
                             <!-- HONEYPOT -->
 
                             <div class="form-honeypot" aria-hidden="true">
@@ -188,10 +194,10 @@
                                     <div class="form-step-heading">
                                         <span> ARABIC LESSON </span>
 
-                                        <h2>Your lesson is Arabic.</h2>
+                                        <h2 id="booking-language-label">Your lesson is Arabic.</h2>
                                     </div>
 
-                                    <div class="language-select-grid arabic-only-language-grid">
+                                    <div class="language-select-grid arabic-only-language-grid" role="group" aria-labelledby="booking-language-label">
                                         <label class="language-option">
                                             <input
                                                 type="radio"
@@ -229,10 +235,10 @@
                                     <div class="form-step-heading">
                                         <span> LESSON PLAN </span>
 
-                                        <h2>Ποια επιλογή σου ταιριάζει;</h2>
+                                        <h2 id="booking-package-label">Ποια επιλογή σου ταιριάζει;</h2>
                                     </div>
 
-                                    <div class="booking-package-grid">
+                                    <div class="booking-package-grid" role="group" aria-labelledby="booking-package-label">
                                         <label class="booking-package-option">
                                             <input
                                                 type="radio"
@@ -369,10 +375,10 @@
                                     <div class="form-step-heading">
                                         <span> YOUR GOAL </span>
 
-                                        <h2>Γιατί θέλεις να μάθεις Αραβικά;</h2>
+                                        <h2 id="booking-goal-label">Γιατί θέλεις να μάθεις Αραβικά;</h2>
                                     </div>
 
-                                    <div class="goal-grid">
+                                    <div class="goal-grid" role="group" aria-labelledby="booking-goal-label">
                                         <label class="goal-option">
                                             <input
                                                 type="radio"
@@ -446,10 +452,10 @@
                                     <div class="form-step-heading">
                                         <span> PREFERRED DATE </span>
 
-                                        <h2>Ποια ημέρα σε εξυπηρετεί;</h2>
+                                        <h2 id="booking-date-label">Ποια ημέρα σε εξυπηρετεί;</h2>
                                     </div>
 
-                                    <div class="booking-calendar" id="bookingCalendar">
+                                    <div class="booking-calendar" role="group" aria-labelledby="booking-date-label" id="bookingCalendar">
                                         <p class="calendar-loading">Loading dates...</p>
                                     </div>
 
@@ -469,10 +475,10 @@
                                     <div class="form-step-heading">
                                         <span> PREFERRED TIME </span>
 
-                                        <h2>Ποια ώρα σε βολεύει;</h2>
+                                        <h2 id="booking-time-label">Ποια ώρα σε βολεύει;</h2>
                                     </div>
 
-                                    <div class="time-slots-grid">
+                                    <div class="time-slots-grid" role="group" aria-labelledby="booking-time-label">
                                         <label class="time-slot">
                                             <input
                                                 type="radio"
@@ -689,17 +695,23 @@
                                         <strong> Privacy </strong>
 
                                         <small>
-                                            Συμφωνώ τα στοιχεία που παρέχω να χρησιμοποιηθούν για τη
-                                            διαχείριση του αιτήματος μαθήματος και την επικοινωνία
-                                            μαζί μου.
+                                            Δηλώνω ότι έχω διαβάσει την ενημέρωση για την προστασία
+                                            προσωπικών δεδομένων.
                                         </small>
                                     </span>
                                 </label>
+                                <p class="legal-form-link"><a href="privacy.html" target="_blank" rel="noopener noreferrer">Διάβασε την Privacy Policy (ανοίγει σε νέα καρτέλα)</a></p>
+                                <p class="legal-form-link"><a href="terms.html" target="_blank" rel="noopener noreferrer">Διάβασε τους Όρους Χρήσης (προσχέδιο, νέα καρτέλα)</a></p>
+                                <p class="legal-form-link"><a href="refund-policy.html" target="_blank" rel="noopener noreferrer">Πολιτική ακυρώσεων και επιστροφών (προσχέδιο, νέα καρτέλα)</a></p>
                             </div>
 
                             <!-- ==================================================
                              SUBMIT
                         =================================================== -->
+
+                            <noscript>
+                                <p class="form-status error">Για την ασφαλή αποστολή αιτήματος απαιτείται JavaScript. Εναλλακτικά, επικοινώνησε με την Alice μέσω email.</p>
+                            </noscript>
 
                             <div class="booking-submit-area reveal">
                                 <div class="booking-submit-copy">
@@ -716,6 +728,7 @@
                                     type="submit"
                                     class="booking-submit-button"
                                     id="bookingSubmitButton"
+                                    disabled
                                 >
                                     <span class="submit-button-text"> Send Lesson Request </span>
 
@@ -866,6 +879,11 @@
                 <span> Online Arabic Lessons </span>
 
                 <a href="index.html" class="page-link"> ← Back Home </a>
+                <nav class="legal-footer-links" aria-label="Νομικές πληροφορίες">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms &amp; Conditions</a>
+                    <a href="refund-policy.html">Cancellation &amp; Refund Policy</a>
+                </nav>
             </div>
         </footer>
 
@@ -873,9 +891,6 @@
          JAVASCRIPT
     =================================================== -->
 
-        <script src="booking-config.js"></script>
 
-        <script src="script.js"></script>
-        <script src="assets/js/booking.js"></script>
     </body>
 </html>

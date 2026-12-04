@@ -94,6 +94,7 @@ function createBookingCalendar() {
                 name="preferredDate"
                 value="${escapeHtml(value)}"
                 data-display-date="${escapeHtml(displayDate)}"
+                aria-label="${escapeHtml(displayDate)}"
                 required
             >
 
@@ -450,10 +451,16 @@ function setBookingLoading(loading) {
 const lessonBookingForm = document.getElementById("lessonBookingForm");
 
 const bookingFormStatus = document.getElementById("bookingFormStatus");
+let bookingReady = false;
+let bookingSubmitting = false;
 
 if (lessonBookingForm) {
     lessonBookingForm.addEventListener("submit", async (event) => {
         event.preventDefault();
+
+        if (!bookingReady || bookingSubmitting) {
+            return;
+        }
 
         /* =================================================
                BOT / HONEYPOT
@@ -481,6 +488,7 @@ if (lessonBookingForm) {
             return;
         }
 
+        bookingSubmitting = true;
         setBookingLoading(true);
 
         if (bookingFormStatus) {
@@ -657,7 +665,12 @@ if (lessonBookingForm) {
                 status: "pending"
             };
 
-            sessionStorage.setItem("aliceBookingConfirmation", JSON.stringify(confirmationData));
+            try {
+                sessionStorage.setItem("aliceBookingConfirmation", JSON.stringify(confirmationData));
+            } catch {
+                // The booking is already saved. Storage failure must not trigger another submission.
+                console.warn("Booking confirmation could not be stored in this session.");
+            }
 
             /* =================================================
                    SUCCESS
@@ -676,7 +689,7 @@ if (lessonBookingForm) {
                     "confirmation.html?ref=" + encodeURIComponent(bookingReference);
             }, 450);
         } catch (error) {
-            console.error("Booking submission failed:", error);
+            console.warn("Booking submission failed.");
 
             if (bookingFormStatus) {
                 bookingFormStatus.textContent =
@@ -685,6 +698,7 @@ if (lessonBookingForm) {
                 bookingFormStatus.className = "form-status error";
             }
 
+            bookingSubmitting = false;
             setBookingLoading(false);
         }
     });
@@ -711,4 +725,8 @@ window.addEventListener("DOMContentLoaded", () => {
     createBookingCalendar();
     preselectBookingOptions();
     setupBookingSummary();
+    if (lessonBookingForm) {
+        bookingReady = true;
+        setBookingLoading(false);
+    }
 });

@@ -11,19 +11,23 @@
 
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>Request Received | Alice Malouhi</title>
+        <title>Lesson Request | Alice Malouhi</title>
 
         <meta
             name="description"
-            content="Το lesson request για online μάθημα Αραβικών καταχωρήθηκε επιτυχώς."
+            content="Πληροφορίες αιτήματος για online μάθημα Αραβικών."
         />
 
         <meta name="robots" content="noindex, nofollow" />
 
+        <link rel="icon" href="favicon.ico" type="image/x-icon" />
         <link rel="stylesheet" href="style.css" />
+        <script defer src="script.js"></script>
+        <script defer src="assets/js/confirmation.js"></script>
     </head>
 
     <body class="confirmation-page">
+        <a class="skip-link" href="#main-content">Μετάβαση στο κύριο περιεχόμενο</a>
         <!-- ==================================================
          PAGE TRANSITION
     =================================================== -->
@@ -70,6 +74,7 @@
                         id="menuToggle"
                         aria-label="Άνοιγμα μενού"
                         aria-expanded="false"
+                        aria-controls="menuOverlay"
                     >
                         <span></span>
                         <span></span>
@@ -82,8 +87,8 @@
              FULLSCREEN MENU
         =================================================== -->
 
-            <div class="menu-overlay" id="menuOverlay">
-                <div class="menu-background-word">THANK YOU</div>
+            <div class="menu-overlay" id="menuOverlay" aria-hidden="true" inert>
+                <div class="menu-background-word" aria-hidden="true">THANK YOU</div>
 
                 <nav class="overlay-nav" aria-label="Main navigation">
                     <a href="index.html" class="page-link"> Home </a>
@@ -103,7 +108,18 @@
          MAIN
     =================================================== -->
 
-        <main>
+        <main id="main-content" tabindex="-1">
+            <div id="confirmationFallback">
+                <section class="confirmation-section">
+                    <div class="container">
+                        <h1>Lesson request</h1>
+                        <p>Δεν μπορούμε να επιβεβαιώσουμε την καταχώρηση του αιτήματος από αυτή τη σελίδα. Αν έχεις ήδη στείλει αίτημα, επικοινώνησε με την Alice πριν υποβάλεις νέο.</p>
+                        <a href="mailto:malouhialice@gmail.com" class="confirmation-primary-button">Contact Alice</a>
+                        <a href="index.html" class="confirmation-secondary-button page-link">Back Home</a>
+                    </div>
+                </section>
+            </div>
+            <div id="confirmationSuccess" hidden>
             <!-- ==================================================
              CONFIRMATION
         =================================================== -->
@@ -313,6 +329,7 @@
              CONTACT
         =================================================== -->
 
+            </div>
             <section class="confirmation-contact">
                 <div class="container">
                     <div class="confirmation-contact-grid">
@@ -363,6 +380,11 @@
                 <span> Online Arabic Lessons </span>
 
                 <a href="index.html" class="page-link"> ← Back Home </a>
+                <nav class="legal-footer-links" aria-label="Νομικές πληροφορίες">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms &amp; Conditions</a>
+                    <a href="refund-policy.html">Cancellation &amp; Refund Policy</a>
+                </nav>
             </div>
         </footer>
 
@@ -370,7 +392,5 @@
          JAVASCRIPT
     =================================================== -->
 
-        <script src="script.js"></script>
-        <script src="assets/js/confirmation.js"></script>
     </body>
 </html>

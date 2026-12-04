@@ -125,6 +125,7 @@ body.page-ready .page-transition {
 
 body.page-leaving .page-transition {
     transform: translateY(0);
+    transition-duration: 0.18s;
 }
 
 /* ======================================================
@@ -144,7 +145,8 @@ body.page-leaving .page-transition {
     transform: translateY(32px);
 }
 
-.reveal.visible {
+.reveal.visible,
+.reveal.reveal-pending:focus-within {
     opacity: 1;
     transform: translateY(0);
 }
@@ -5434,3 +5436,76 @@ body.menu-open .header-book-button {
     transform: none;
     transition: none;
 }
+
+/* ======================================================
+   KEYBOARD ACCESSIBILITY
+====================================================== */
+
+:focus-visible {
+    outline: 3px solid #8a5a27;
+    outline-offset: 4px;
+}
+
+.menu-overlay :focus-visible,
+.menu-toggle.open:focus-visible {
+    outline-color: #e3c9a6;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 2000;
+    top: 12px;
+    left: 12px;
+    padding: 12px 18px;
+    background: #111827;
+    color: #fff;
+    transform: translateY(calc(-100% - 24px));
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+#main-content {
+    scroll-margin-top: 110px;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible,
+.language-option input:focus-visible + span,
+.booking-package-option input:focus-visible + span,
+.goal-option input:focus-visible + span,
+.calendar-option input:focus-visible + span,
+.time-slot input:focus-visible + span,
+.privacy-checkbox input:focus-visible + .privacy-box {
+    outline: 3px solid #8a5a27;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal.reveal-pending {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* LEGAL PAGES */
+.legal-main { padding: clamp(140px, 16vw, 190px) 0 90px; }
+.legal-document { max-width: 800px; color: var(--dark); overflow-wrap: anywhere; }
+.legal-heading { margin-bottom: 40px; }
+.legal-eyebrow { color: #825922; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+.legal-heading h1 { font-family: var(--font-editorial); font-weight: 500; font-size: clamp(48px, 8vw, 86px); line-height: 1.05; margin: 15px 0; }
+.legal-heading h1 span { color: #825922; }
+.legal-document p, .legal-document li { font-size: 15px; line-height: 1.85; }
+.legal-section { padding: 28px 0; border-top: 1px solid var(--border); }
+.legal-section h2 { font-family: var(--font-editorial); font-size: clamp(27px, 4vw, 38px); line-height: 1.2; margin-bottom: 14px; }
+.legal-section p + p { margin-top: 12px; }
+.legal-section ul { padding-inline-start: 22px; margin-bottom: 12px; }
+.legal-document a, .legal-form-link a, .legal-footer-links a { text-decoration: underline; text-underline-offset: 3px; }
+.legal-draft { border: 1px solid var(--border); border-left: 3px solid #825922; padding: 18px; margin-bottom: 28px; background: var(--cream-soft); }
+.legal-end { margin-top: 32px; }
+.legal-footer-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; }
+.about-footer .legal-footer-links a { color: var(--white); }
+.footer-inner { flex-wrap: wrap; }
+.legal-form-link { margin: 12px 0 0 42px; font-size: 13px; line-height: 1.5; color: var(--dark); }

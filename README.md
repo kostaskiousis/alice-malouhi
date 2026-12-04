@@ -985,3 +985,28 @@ Final QA
 
 The existing booking backend is unchanged. Review the external booking provider before removing this legacy flow.
 Finalize canonical URLs, sitemap, privacy information, and hosting security headers before production.
+
+## Privacy policy — draft / release gate
+
+- `privacy.html` is a Greek-language draft linked from all page footers and the booking form; the legacy `privacy_accepted` field now represents acknowledgment of the notice, not marketing consent.
+- Before deployment: confirm the actual legal controller and contact details, lawful bases, retention/deletion schedule, minor-student policy, actual hosting/database/email providers, DPAs and transfer safeguards; review cookies and browser storage. Consider self-hosting Google Fonts with the applicable licences.
+- Update this notice and remove its draft banner/noindex only after approval and final Setmore/Stripe/video integration, provider configuration, and privacy review. Do not treat this draft as proof of GDPR compliance.
+
+## Terms and conditions — draft / release gate
+
+- `terms.html` documents the current lesson offerings, pending-request flow and planned Setmore/Stripe integration. Linked from all footers and the booking form; no binding terms acceptance is collected for this draft.
+- Before online sales: confirm legal trader identity, address, applicable taxes and full price, invoicing, contract formation, package expiry/credit rules, minors, cancellation/refunds and applicable consumer rights with the provider and legal adviser.
+- Implement checkout disclosure, explicit payment obligation, applicable early-performance/withdrawal acknowledgments, durable confirmation and an accessible online withdrawal function where required (Directive 2011/83/EU as amended, Art. 11a; Greek Law 5317/2026, Art. 69). Review compatibility with Setmore and Stripe before going live. A mailto link or draft policy alone does not implement this function.
+- Legal reference: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011L0083-20260927
+- Keep draft/noindex until approved and aligned with the actual production process.
+
+## Cancellation and refund policy — draft / release gate
+
+- `refund-policy.html` is linked from all page footers, terms and the booking form. No refund processing or automatic penalties have been enabled.
+- Proposed commercial defaults, pending Alice's explicit approval: free rescheduling at least 24 hours before a lesson; case-by-case late cancellations/no-shows; replacement or refund for provider cancellation; proportional refunds for unused package lessons based on the actual paid package price; no automatic expiry or forfeiture.
+- Confirm Intro credit allocation, cancellation and no-show rules, package expiry, consumer withdrawal, partial refund calculations, rounding, accounting, refund method and technical enforcement before live payments. Implement the applicable statutory withdrawal function, durable receipt, and early-service acknowledgments; keep contractual refunds separate from legal withdrawal rights.
+- Keep noindex and draft label until approved. Legal basis: Directive 2011/83/EU and Greek consumer law 2251/1994, as amended.
+
+## Stripe preparation — Phase 5
+
+See [Stripe preparation and payment test plan](docs/stripe-preparation.md). Native Setmore payments are planned for Phase 9; no live payment links, keys, or payment functionality have been added. Package entitlement design remains a release gate for Phase 6.

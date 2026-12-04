@@ -20,7 +20,9 @@
 
         <meta name="robots" content="index, follow" />
 
+        <link rel="icon" href="favicon.ico" type="image/x-icon" />
         <link rel="stylesheet" href="style.css" />
+        <script defer src="script.js"></script>
 
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Arabic Lessons | Alice Malouhi" />
@@ -31,6 +33,7 @@
     </head>
 
     <body class="courses-page">
+        <a class="skip-link" href="#main-content">Μετάβαση στο κύριο περιεχόμενο</a>
         <!-- ==================================================
          PAGE TRANSITION
     =================================================== -->
@@ -83,6 +86,7 @@
                         id="menuToggle"
                         aria-label="Άνοιγμα μενού"
                         aria-expanded="false"
+                        aria-controls="menuOverlay"
                     >
                         <span></span>
                         <span></span>
@@ -95,8 +99,8 @@
              FULLSCREEN MENU
         =================================================== -->
 
-            <div class="menu-overlay" id="menuOverlay">
-                <div class="menu-background-word">ARABIC</div>
+            <div class="menu-overlay" id="menuOverlay" aria-hidden="true" inert>
+                <div class="menu-background-word" aria-hidden="true">ARABIC</div>
 
                 <nav class="overlay-nav" aria-label="Main navigation">
                     <a href="index.html" class="page-link"> Home </a>
@@ -120,7 +124,7 @@
          MAIN
     =================================================== -->
 
-        <main>
+        <main id="main-content" tabindex="-1">
             <!-- ==================================================
              COURSES HERO
         =================================================== -->
@@ -478,6 +482,11 @@
                 <span> Online Arabic Lessons </span>
 
                 <a href="index.html" class="page-link"> ← Back Home </a>
+                <nav class="legal-footer-links" aria-label="Νομικές πληροφορίες">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms &amp; Conditions</a>
+                    <a href="refund-policy.html">Cancellation &amp; Refund Policy</a>
+                </nav>
             </div>
         </footer>
 
@@ -485,6 +494,5 @@
          JAVASCRIPT
     =================================================== -->
 
-        <script src="script.js"></script>
     </body>
 </html>
