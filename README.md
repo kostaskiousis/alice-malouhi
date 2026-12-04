@@ -999,3 +999,10 @@ Finalize canonical URLs, sitemap, privacy information, and hosting security head
 - Implement checkout disclosure, explicit payment obligation, applicable early-performance/withdrawal acknowledgments, durable confirmation and an accessible online withdrawal function where required (Directive 2011/83/EU as amended, Art. 11a; Greek Law 5317/2026, Art. 69). Review compatibility with Setmore and Stripe before going live. A mailto link or draft policy alone does not implement this function.
 - Legal reference: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02011L0083-20260927
 - Keep draft/noindex until approved and aligned with the actual production process.
+
+## Cancellation and refund policy — draft / release gate
+
+- `refund-policy.html` is linked from all page footers, terms and the booking form. No refund processing or automatic penalties have been enabled.
+- Proposed commercial defaults, pending Alice's explicit approval: free rescheduling at least 24 hours before a lesson; case-by-case late cancellations/no-shows; replacement or refund for provider cancellation; proportional refunds for unused package lessons based on the actual paid package price; no automatic expiry or forfeiture.
+- Confirm Intro credit allocation, cancellation and no-show rules, package expiry, consumer withdrawal, partial refund calculations, rounding, accounting, refund method and technical enforcement before live payments. Implement the applicable statutory withdrawal function, durable receipt, and early-service acknowledgments; keep contractual refunds separate from legal withdrawal rights.
+- Keep noindex and draft label until approved. Legal basis: Directive 2011/83/EU and Greek consumer law 2251/1994, as amended.
