@@ -125,6 +125,7 @@ body.page-ready .page-transition {
 
 body.page-leaving .page-transition {
     transform: translateY(0);
+    transition-duration: 0.18s;
 }
 
 /* ======================================================
@@ -144,7 +145,8 @@ body.page-leaving .page-transition {
     transform: translateY(32px);
 }
 
-.reveal.visible {
+.reveal.visible,
+.reveal.reveal-pending:focus-within {
     opacity: 1;
     transform: translateY(0);
 }
