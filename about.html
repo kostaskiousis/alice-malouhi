@@ -1,1485 +1,673 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="el">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
 
-<head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta charset="UTF-8">
+        <title>About Alice | Alice Malouhi</title>
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+        <meta
+            name="description"
+            content="Μάθε περισσότερα για την Alice Malouhi, τη γλωσσική, εκπαιδευτική και επαγγελματική της εμπειρία."
+        />
 
-    <title>
-        About Alice | Alice Malouhi
-    </title>
+        <meta name="robots" content="index, follow" />
 
-    <meta
-        name="description"
-        content="Μάθε περισσότερα για την Alice Malouhi, τη γλωσσική, εκπαιδευτική και επαγγελματική της εμπειρία."
-    >
+        <link rel="stylesheet" href="style.css" />
 
-    <meta
-        name="robots"
-        content="index, follow"
-    >
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="About Alice | Alice Malouhi" />
+        <meta
+            property="og:description"
+            content="Μάθε περισσότερα για την Alice Malouhi, τη γλωσσική, εκπαιδευτική και επαγγελματική της εμπειρία."
+        />
+    </head>
 
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
-</head>
-
-
-<body class="about-page">
-
-
-    <!-- ==================================================
+    <body class="about-page">
+        <!-- ==================================================
          PAGE TRANSITION
     =================================================== -->
 
-    <div
-        class="page-transition"
-        id="pageTransition"
-        aria-hidden="true"
-    ></div>
+        <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
 
-<!--  -->
+        <!--  -->
 
-    <!-- ==================================================
+        <!-- ==================================================
          HEADER
     =================================================== -->
 
-    <header class="site-header">
+        <header class="site-header">
+            <div class="container navbar">
+                <div class="brand-area">
+                    <a href="index.html" class="brand page-link" aria-label="Alice Malouhi Home">
+                        <span class="brand-mark"> AM </span>
 
-        <div class="container navbar">
-
-
-            <div class="brand-area">
-
-                <a
-                    href="index.html"
-                    class="brand page-link"
-                    aria-label="Alice Malouhi Home"
-                >
-
-                    <span class="brand-mark">
-                        AM
-                    </span>
-
-                    <span class="brand-text">
-                        Alice Malouhi
-                    </span>
-
-                </a>
-
-
-
-                <div class="desktop-chapters">
-
-                    <a
-                        href="courses.html"
-                        class="chapter-header-link page-link"
-                    >
-
-                        <span class="chapter-divider">
-                            /
-                        </span>
-
-                        <span>
-                            Arabic Lessons
-                        </span>
-
+                        <span class="brand-text"> Alice Malouhi </span>
                     </a>
 
+                    <div class="desktop-chapters">
+                        <a href="courses.html" class="chapter-header-link page-link">
+                            <span class="chapter-divider"> / </span>
 
-                    <a
-                        href="pricing.html"
-                        class="chapter-header-link page-link"
-                    >
+                            <span> Arabic Lessons </span>
+                        </a>
 
-                        <span class="chapter-divider">
-                            /
-                        </span>
+                        <a href="pricing.html" class="chapter-header-link page-link">
+                            <span class="chapter-divider"> / </span>
 
-                        <span>
-                            Pricing
-                        </span>
+                            <span> Pricing </span>
+                        </a>
 
-                    </a>
+                        <a href="#about" class="chapter-header-link active">
+                            <span class="chapter-divider"> / </span>
 
-
-                    <a
-                        href="#about"
-                        class="chapter-header-link active"
-                    >
-
-                        <span class="chapter-divider">
-                            /
-                        </span>
-
-                        <span>
-                            About Alice
-                        </span>
-
-                    </a>
-
+                            <span> About Alice </span>
+                        </a>
+                    </div>
                 </div>
 
+                <div class="header-actions">
+                    <a href="booking.html" class="header-book-button page-link">
+                        Book a Lesson
+
+                        <span> → </span>
+                    </a>
+
+                    <button
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Άνοιγμα μενού"
+                        aria-expanded="false"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
             </div>
 
-
-
-            <div class="header-actions">
-
-                <a
-                    href="booking.html"
-                    class="header-book-button page-link"
-                >
-
-                    Book a Lesson
-
-                    <span>
-                        →
-                    </span>
-
-                </a>
-
-
-                <button
-                    class="menu-toggle"
-                    id="menuToggle"
-                    aria-label="Άνοιγμα μενού"
-                    aria-expanded="false"
-                >
-
-                    <span></span>
-                    <span></span>
-                    <span></span>
-
-                </button>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              FULLSCREEN MENU
         =================================================== -->
 
-        <div
-            class="menu-overlay"
-            id="menuOverlay"
-        >
+            <div class="menu-overlay" id="menuOverlay">
+                <div class="menu-background-word">ABOUT</div>
 
-            <div class="menu-background-word">
-                ABOUT
+                <nav class="overlay-nav" aria-label="Main navigation">
+                    <a href="index.html" class="page-link"> Home </a>
+
+                    <a href="courses.html" class="page-link"> Arabic Lessons </a>
+
+                    <a href="pricing.html" class="page-link"> Pricing </a>
+
+                    <a href="#about"> About Alice </a>
+
+                    <a href="#experience"> Experience </a>
+
+                    <a href="#education"> Education </a>
+
+                    <a href="#training"> Training </a>
+
+                    <a href="#skills"> Skills </a>
+
+                    <a href="booking.html" class="page-link"> Book a Lesson </a>
+                </nav>
             </div>
+        </header>
 
-
-            <nav
-                class="overlay-nav"
-                aria-label="Main navigation"
-            >
-
-                <a
-                    href="index.html"
-                    class="page-link"
-                >
-                    Home
-                </a>
-
-
-                <a
-                    href="courses.html"
-                    class="page-link"
-                >
-                    Arabic Lessons
-                </a>
-
-
-                <a
-                    href="pricing.html"
-                    class="page-link"
-                >
-                    Pricing
-                </a>
-
-
-                <a href="#about">
-                    About Alice
-                </a>
-
-
-                <a href="#experience">
-                    Experience
-                </a>
-
-
-                <a href="#education">
-                    Education
-                </a>
-
-
-                <a href="#training">
-                    Training
-                </a>
-
-
-                <a href="#skills">
-                    Skills
-                </a>
-
-
-                <a
-                    href="booking.html"
-                    class="page-link"
-                >
-                    Book a Lesson
-                </a>
-
-            </nav>
-
-        </div>
-
-    </header>
-
-
-
-    <!-- ==================================================
+        <!-- ==================================================
          MAIN
     =================================================== -->
 
-    <main>
-
-
-
-        <!-- ==================================================
+        <main>
+            <!-- ==================================================
              ABOUT HERO
         =================================================== -->
 
-        <section
-            class="about-page-hero tracked-section"
-            id="about"
-        >
-
-            <div class="container">
-
-
-                <div class="page-chapter-label reveal">
-
-                    <span>
-                        ABOUT ALICE
-                    </span>
-
-                </div>
-
-
-
-                <div class="about-page-grid">
-
-
-                    <div class="about-page-title reveal">
-
-                        <span class="script-title">
-                            About
-                        </span>
-
-
-                        <h1>
-                            Alice.
-                        </h1>
-
+            <section class="about-page-hero tracked-section" id="about">
+                <div class="container">
+                    <div class="page-chapter-label reveal">
+                        <span> ABOUT ALICE </span>
                     </div>
 
+                    <div class="about-page-grid">
+                        <div class="about-page-title reveal">
+                            <span class="script-title"> About </span>
 
+                            <h1>Alice.</h1>
+                        </div>
 
-                    <div class="about-page-intro reveal reveal-delay-1">
+                        <div class="about-page-intro reveal reveal-delay-1">
+                            <p>
+                                Η επικοινωνία είναι
 
-                        <p>
-
-                            Η επικοινωνία είναι
-
-                            <span>
-                                κάτι περισσότερο από λέξεις.
-                            </span>
-
-                        </p>
-
+                                <span> κάτι περισσότερο από λέξεις. </span>
+                            </p>
+                        </div>
                     </div>
 
-                </div>
+                    <div class="about-separator"></div>
 
-
-
-                <div class="about-separator"></div>
-
-
-
-                <!-- ==================================================
+                    <!-- ==================================================
                      PROFILE
                 =================================================== -->
 
-                <div class="about-profile-grid">
+                    <div class="about-profile-grid">
+                        <div class="profession-list reveal">
+                            <span> Language Teacher </span>
 
+                            <span> Interpreter </span>
 
-                    <div class="profession-list reveal">
+                            <span> Cultural Mediator </span>
+                        </div>
 
-                        <span>
-                            Language Teacher
-                        </span>
+                        <div class="about-description reveal reveal-delay-1">
+                            <p class="big-copy">
+                                Η επαγγελματική μου πορεία συνδυάζει γλώσσα, εκπαίδευση και
+                                ανθρώπινη επικοινωνία.
+                            </p>
 
-                        <span>
-                            Interpreter
-                        </span>
+                            <p>
+                                Διαθέτω πολυετή εμπειρία στη διδασκαλία Αραβικής και Γαλλικής
+                                γλώσσας σε παιδιά και ενήλικες.
+                            </p>
 
-                        <span>
-                            Cultural Mediator
-                        </span>
-
+                            <p>
+                                Παράλληλα έχω εργαστεί ως πολιτισμική διαμεσολαβήτρια και διερμηνέας
+                                Αραβικών–Ελληνικών, με επαγγελματική εμπειρία σε Αθήνα και Δαμασκό.
+                            </p>
+                        </div>
                     </div>
 
-
-
-                    <div class="about-description reveal reveal-delay-1">
-
-                        <p class="big-copy">
-
-                            Η επαγγελματική μου πορεία
-                            συνδυάζει γλώσσα,
-                            εκπαίδευση
-                            και ανθρώπινη επικοινωνία.
-
-                        </p>
-
-
-                        <p>
-
-                            Διαθέτω πολυετή εμπειρία
-                            στη διδασκαλία Αραβικής
-                            και Γαλλικής γλώσσας
-                            σε παιδιά και ενήλικες.
-
-                        </p>
-
-
-                        <p>
-
-                            Παράλληλα έχω εργαστεί
-                            ως πολιτισμική διαμεσολαβήτρια
-                            και διερμηνέας
-                            Αραβικών–Ελληνικών,
-                            με επαγγελματική εμπειρία
-                            σε Αθήνα και Δαμασκό.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- ==================================================
+                    <!-- ==================================================
                      PROFILE FACTS
                 =================================================== -->
 
-                <div class="profile-facts">
+                    <div class="profile-facts">
+                        <article class="profile-fact reveal">
+                            <span class="fact-small"> Mother tongue </span>
 
+                            <strong> Arabic </strong>
 
-                    <article class="profile-fact reveal">
+                            <p>Native language</p>
+                        </article>
 
-                        <span class="fact-small">
-                            Mother tongue
-                        </span>
+                        <article class="profile-fact reveal reveal-delay-1">
+                            <span class="fact-small"> Languages </span>
 
-                        <strong>
-                            Arabic
-                        </strong>
+                            <strong> Arabic </strong>
 
-                        <p>
-                            Native language
-                        </p>
+                            <p>Greek · French · English</p>
+                        </article>
 
-                    </article>
+                        <article class="profile-fact reveal reveal-delay-2">
+                            <span class="fact-small"> Based in </span>
 
+                            <strong> Athens </strong>
 
-
-                    <article class="profile-fact reveal reveal-delay-1">
-
-                        <span class="fact-small">
-                            Languages
-                        </span>
-
-                        <strong>
-                            Arabic
-                        </strong>
-
-                        <p>
-                            Greek · French · English
-                        </p>
-
-                    </article>
-
-
-
-                    <article class="profile-fact reveal reveal-delay-2">
-
-                        <span class="fact-small">
-                            Based in
-                        </span>
-
-                        <strong>
-                            Athens
-                        </strong>
-
-                        <p>
-                            Greece
-                        </p>
-
-                    </article>
-
+                            <p>Greece</p>
+                        </article>
+                    </div>
                 </div>
+            </section>
 
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              EXPERIENCE
         =================================================== -->
 
-        <section
-            class="experience-section tracked-section"
-            id="experience"
-        >
+            <section class="experience-section tracked-section" id="experience">
+                <div class="container">
+                    <div class="page-chapter-label page-label-dark reveal">
+                        <span> EXPERIENCE </span>
+                    </div>
 
-            <div class="container">
+                    <div class="section-title-grid">
+                        <h2 class="reveal">
+                            Professional
 
+                            <span> journey. </span>
+                        </h2>
 
-                <div class="page-chapter-label page-label-dark reveal">
+                        <p class="reveal reveal-delay-1">
+                            Εκπαίδευση, διερμηνεία, πολιτισμική διαμεσολάβηση και πολυετής γλωσσική
+                            εμπειρία.
+                        </p>
+                    </div>
 
-                    <span>
-                        EXPERIENCE
-                    </span>
+                    <div class="experience-list">
+                        <article class="experience-row reveal">
+                            <div class="experience-date">2016 — 2022</div>
 
+                            <div class="experience-info">
+                                <h3>Cultural Mediator & Arabic / Greek Interpreter</h3>
+
+                                <span class="experience-company"> E.A.T.A. · Athens </span>
+
+                                <p>
+                                    Cultural mediation and Arabic–Greek interpretation supporting
+                                    communication and access to services.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="experience-row reveal">
+                            <div class="experience-date">2014 — 2019</div>
+
+                            <div class="experience-info">
+                                <h3>Arabic Language Teacher</h3>
+
+                                <span class="experience-company">
+                                    Eurognosi + Private Lessons · Athens
+                                </span>
+
+                                <p>
+                                    Arabic language teaching through organised lessons and private
+                                    learning sessions.
+                                </p>
+                            </div>
+                        </article>
+
+                        <article class="experience-row reveal">
+                            <div class="experience-date">1993 — 1998</div>
+
+                            <div class="experience-info">
+                                <h3>Executive Secretary</h3>
+
+                                <span class="experience-company"> UAE Embassy · Damascus </span>
+                            </div>
+                        </article>
+
+                        <article class="experience-row reveal">
+                            <div class="experience-date">1991 — 1999</div>
+
+                            <div class="experience-info">
+                                <h3>Reception Front Office Manager</h3>
+
+                                <span class="experience-company">
+                                    Fardous Tower Hotel · Damascus
+                                </span>
+                            </div>
+                        </article>
+
+                        <article class="experience-row reveal">
+                            <div class="experience-date">1985 — 1991</div>
+
+                            <div class="experience-info">
+                                <h3>French & Arabic Language Teacher</h3>
+
+                                <span class="experience-company">
+                                    Al-Shahid Primary School · Damascus
+                                </span>
+                            </div>
+                        </article>
+                    </div>
                 </div>
+            </section>
 
-
-
-                <div class="section-title-grid">
-
-
-                    <h2 class="reveal">
-
-                        Professional
-
-                        <span>
-                            journey.
-                        </span>
-
-                    </h2>
-
-
-
-                    <p class="reveal reveal-delay-1">
-
-                        Εκπαίδευση,
-                        διερμηνεία,
-                        πολιτισμική διαμεσολάβηση
-                        και πολυετής γλωσσική εμπειρία.
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="experience-list">
-
-
-
-                    <article class="experience-row reveal">
-
-                        <div class="experience-date">
-                            2016 — 2022
-                        </div>
-
-
-                        <div class="experience-info">
-
-                            <h3>
-                                Cultural Mediator &
-                                Arabic / Greek Interpreter
-                            </h3>
-
-
-                            <span class="experience-company">
-                                E.A.T.A. · Athens
-                            </span>
-
-
-                            <p>
-
-                                Cultural mediation
-                                and Arabic–Greek interpretation
-                                supporting communication
-                                and access to services.
-
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <article class="experience-row reveal">
-
-                        <div class="experience-date">
-                            2014 — 2019
-                        </div>
-
-
-                        <div class="experience-info">
-
-                            <h3>
-                                Arabic Language Teacher
-                            </h3>
-
-
-                            <span class="experience-company">
-                                Eurognosi + Private Lessons · Athens
-                            </span>
-
-
-                            <p>
-
-                                Arabic language teaching
-                                through organised lessons
-                                and private learning sessions.
-
-                            </p>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <article class="experience-row reveal">
-
-                        <div class="experience-date">
-                            1993 — 1998
-                        </div>
-
-
-                        <div class="experience-info">
-
-                            <h3>
-                                Executive Secretary
-                            </h3>
-
-
-                            <span class="experience-company">
-                                UAE Embassy · Damascus
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <article class="experience-row reveal">
-
-                        <div class="experience-date">
-                            1991 — 1999
-                        </div>
-
-
-                        <div class="experience-info">
-
-                            <h3>
-                                Reception Front Office Manager
-                            </h3>
-
-
-                            <span class="experience-company">
-                                Fardous Tower Hotel · Damascus
-                            </span>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <article class="experience-row reveal">
-
-                        <div class="experience-date">
-                            1985 — 1991
-                        </div>
-
-
-                        <div class="experience-info">
-
-                            <h3>
-                                French & Arabic Language Teacher
-                            </h3>
-
-
-                            <span class="experience-company">
-                                Al-Shahid Primary School · Damascus
-                            </span>
-
-                        </div>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              EDUCATION
         =================================================== -->
 
-        <section
-            class="education-section tracked-section"
-            id="education"
-        >
+            <section class="education-section tracked-section" id="education">
+                <div class="container">
+                    <div class="page-chapter-label page-label-dark reveal">
+                        <span> EDUCATION </span>
+                    </div>
 
-            <div class="container">
-
-
-                <div class="page-chapter-label page-label-dark reveal">
-
-                    <span>
-                        EDUCATION
-                    </span>
-
-                </div>
-
-
-
-                <div class="section-title-grid">
-
-
-                    <h2 class="reveal">
-
-                        Education
-
-                        <span>
-                            & knowledge.
-                        </span>
-
-                    </h2>
-
-
-
-                    <p class="reveal reveal-delay-1">
-
-                        Ακαδημαϊκό υπόβαθρο
-                        στη γλώσσα,
-                        τη λογοτεχνία
-                        και την εκπαίδευση.
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="education-grid">
-
-
-
-                    <article class="education-card reveal">
-
-                        <span class="education-year">
-                            1984 — 1990
-                        </span>
-
-
-                        <h3>
-                            French Language
-                            & Literature
-                        </h3>
-
-
-                        <p>
-                            Bachelor of Arts
-                        </p>
-
-
-                        <strong>
-                            Damascus University
-                        </strong>
-
-                    </article>
-
-
-
-                    <article class="education-card reveal reveal-delay-1">
-
-                        <span class="education-year">
-                            1994 — 1996
-                        </span>
-
-
-                        <h3>
+                    <div class="section-title-grid">
+                        <h2 class="reveal">
                             Education
-                            & Pedagogy
-                        </h3>
 
+                            <span> & knowledge. </span>
+                        </h2>
 
-                        <p>
-                            Master's Degree
+                        <p class="reveal reveal-delay-1">
+                            Ακαδημαϊκό υπόβαθρο στη γλώσσα, τη λογοτεχνία και την εκπαίδευση.
                         </p>
+                    </div>
 
+                    <div class="education-grid">
+                        <article class="education-card reveal">
+                            <span class="education-year"> 1984 — 1990 </span>
 
-                        <strong>
-                            Damascus University
-                        </strong>
+                            <h3>French Language & Literature</h3>
 
-                    </article>
+                            <p>Bachelor of Arts</p>
 
+                            <strong> Damascus University </strong>
+                        </article>
 
+                        <article class="education-card reveal reveal-delay-1">
+                            <span class="education-year"> 1994 — 1996 </span>
 
-                    <article class="education-card education-dark reveal reveal-delay-2">
+                            <h3>Education & Pedagogy</h3>
 
-                        <span class="education-year">
-                            LANGUAGES
-                        </span>
+                            <p>Master's Degree</p>
 
+                            <strong> Damascus University </strong>
+                        </article>
 
-                        <h3>
-                            Language
-                            background
-                        </h3>
+                        <article class="education-card education-dark reveal reveal-delay-2">
+                            <span class="education-year"> LANGUAGES </span>
 
+                            <h3>Language background</h3>
 
-                        <div class="language-stack">
+                            <div class="language-stack">
+                                <div class="language-item">
+                                    <span> Arabic </span>
 
+                                    <small> Native </small>
+                                </div>
 
-                            <div class="language-item">
+                                <div class="language-item">
+                                    <span> Greek </span>
+                                </div>
 
-                                <span>
-                                    Arabic
-                                </span>
+                                <div class="language-item">
+                                    <span> French </span>
+                                </div>
 
-                                <small>
-                                    Native
-                                </small>
-
+                                <div class="language-item">
+                                    <span> English </span>
+                                </div>
                             </div>
-
-
-                            <div class="language-item">
-                                <span>
-                                    Greek
-                                </span>
-                            </div>
-
-
-                            <div class="language-item">
-                                <span>
-                                    French
-                                </span>
-                            </div>
-
-
-                            <div class="language-item">
-                                <span>
-                                    English
-                                </span>
-                            </div>
-
-                        </div>
-
-                    </article>
-
+                        </article>
+                    </div>
                 </div>
+            </section>
 
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              STATEMENT
         =================================================== -->
 
-        <section class="language-statement">
+            <section class="language-statement">
+                <div class="container statement-grid">
+                    <span class="statement-small reveal"> LANGUAGE & PEOPLE </span>
 
-            <div class="container statement-grid">
+                    <p class="reveal reveal-delay-1">
+                        Language becomes meaningful when it creates
 
+                        <span> understanding and connection. </span>
+                    </p>
+                </div>
+            </section>
 
-                <span class="statement-small reveal">
-                    LANGUAGE & PEOPLE
-                </span>
-
-
-                <p class="reveal reveal-delay-1">
-
-                    Language becomes meaningful
-                    when it creates
-
-                    <span>
-                        understanding and connection.
-                    </span>
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              TRAINING
         =================================================== -->
 
-        <section
-            class="training-section tracked-section"
-            id="training"
-        >
+            <section class="training-section tracked-section" id="training">
+                <div class="container">
+                    <div class="page-chapter-label page-label-dark reveal">
+                        <span> TRAINING </span>
+                    </div>
 
-            <div class="container">
+                    <div class="section-title-grid">
+                        <h2 class="reveal">
+                            Continuous
 
+                            <span> learning. </span>
+                        </h2>
 
-                <div class="page-chapter-label page-label-dark reveal">
-
-                    <span>
-                        TRAINING
-                    </span>
-
-                </div>
-
-
-
-                <div class="section-title-grid">
-
-
-                    <h2 class="reveal">
-
-                        Continuous
-
-                        <span>
-                            learning.
-                        </span>
-
-                    </h2>
-
-
-                    <p class="reveal reveal-delay-1">
-
-                        Εκπαίδευση και κατάρτιση
-                        γύρω από τη διαμεσολάβηση,
-                        την επικοινωνία
-                        και την υποστήριξη ανθρώπων.
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="training-grid">
-
-
-
-                    <article class="training-card reveal">
-
-
-                        <div class="training-top">
-
-                            <span class="training-year">
-                                2023
-                            </span>
-
-                        </div>
-
-
-                        <h3>
-                            Make Room for Empowerment
-                        </h3>
-
-
-                        <p class="training-subtitle">
-
-                            Anti-Trafficking,
-                            Gender & Protection
-
+                        <p class="reveal reveal-delay-1">
+                            Εκπαίδευση και κατάρτιση γύρω από τη διαμεσολάβηση, την επικοινωνία και
+                            την υποστήριξη ανθρώπων.
                         </p>
+                    </div>
 
+                    <div class="training-grid">
+                        <article class="training-card reveal">
+                            <div class="training-top">
+                                <span class="training-year"> 2023 </span>
+                            </div>
 
-                        <div class="training-bottom">
+                            <h3>Make Room for Empowerment</h3>
 
-                            <span>
-                                International Rescue Committee
-                            </span>
+                            <p class="training-subtitle">Anti-Trafficking, Gender & Protection</p>
 
-                            <small>
-                                SAFE HUT
-                            </small>
+                            <div class="training-bottom">
+                                <span> International Rescue Committee </span>
 
-                        </div>
+                                <small> SAFE HUT </small>
+                            </div>
+                        </article>
 
-                    </article>
+                        <article class="training-card reveal reveal-delay-1">
+                            <div class="training-top">
+                                <span class="training-year"> 2018 </span>
+                            </div>
 
+                            <h3>Reception & Integration of Migrants and Refugees</h3>
 
+                            <div class="training-bottom">
+                                <span> Council of Europe </span>
 
-                    <article class="training-card reveal reveal-delay-1">
+                                <small> Athens </small>
+                            </div>
+                        </article>
 
+                        <article class="training-card training-featured reveal reveal-delay-2">
+                            <div class="training-top">
+                                <span class="training-year"> 2017 — 2018 </span>
+                            </div>
 
-                        <div class="training-top">
+                            <h3>Cultural Mediation & Interpretation</h3>
 
-                            <span class="training-year">
-                                2018
-                            </span>
+                            <p class="training-subtitle">
+                                Professional training in cultural mediation and interpretation.
+                            </p>
 
-                        </div>
+                            <div class="training-bottom">
+                                <span> ACCREF · European Union </span>
 
+                                <small> 21 Hours </small>
+                            </div>
+                        </article>
 
-                        <h3>
-                            Reception & Integration
-                            of Migrants and Refugees
-                        </h3>
+                        <article class="training-card reveal reveal-delay-3">
+                            <div class="training-top">
+                                <span class="training-year"> 2016 </span>
+                            </div>
 
+                            <h3>REHEALTH</h3>
 
-                        <div class="training-bottom">
+                            <p class="training-subtitle">Training Course for Health Mediators</p>
 
-                            <span>
-                                Council of Europe
-                            </span>
+                            <div class="training-bottom">
+                                <span> International Organization for Migration </span>
 
-                            <small>
-                                Athens
-                            </small>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <article class="training-card training-featured reveal reveal-delay-2">
-
-
-                        <div class="training-top">
-
-                            <span class="training-year">
-                                2017 — 2018
-                            </span>
-
-                        </div>
-
-
-                        <h3>
-                            Cultural Mediation
-                            & Interpretation
-                        </h3>
-
-
-                        <p class="training-subtitle">
-
-                            Professional training
-                            in cultural mediation
-                            and interpretation.
-
-                        </p>
-
-
-                        <div class="training-bottom">
-
-                            <span>
-                                ACCREF · European Union
-                            </span>
-
-                            <small>
-                                21 Hours
-                            </small>
-
-                        </div>
-
-                    </article>
-
-
-
-                    <article class="training-card reveal reveal-delay-3">
-
-
-                        <div class="training-top">
-
-                            <span class="training-year">
-                                2016
-                            </span>
-
-                        </div>
-
-
-                        <h3>
-                            REHEALTH
-                        </h3>
-
-
-                        <p class="training-subtitle">
-
-                            Training Course
-                            for Health Mediators
-
-                        </p>
-
-
-                        <div class="training-bottom">
-
-                            <span>
-                                International Organization for Migration
-                            </span>
-
-                            <small>
-                                IOM
-                            </small>
-
-                        </div>
-
-                    </article>
-
+                                <small> IOM </small>
+                            </div>
+                        </article>
+                    </div>
                 </div>
+            </section>
 
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              SKILLS
         =================================================== -->
 
-        <section
-            class="skills-section tracked-section"
-            id="skills"
-        >
-
-            <div class="container">
-
-
-                <div class="page-chapter-label reveal">
-
-                    <span>
-                        SKILLS
-                    </span>
-
-                </div>
-
-
-
-                <div class="skills-layout">
-
-
-                    <div class="skills-title">
-
-                        <h2 class="reveal">
-
-                            Human
-
-                            <span>
-                                skills.
-                            </span>
-
-                        </h2>
-
+            <section class="skills-section tracked-section" id="skills">
+                <div class="container">
+                    <div class="page-chapter-label reveal">
+                        <span> SKILLS </span>
                     </div>
 
+                    <div class="skills-layout">
+                        <div class="skills-title">
+                            <h2 class="reveal">
+                                Human
 
-
-                    <div class="skills-list">
-
-
-                        <div class="skill-row reveal">
-
-                            <strong>
-                                Empathy
-                            </strong>
-
+                                <span> skills. </span>
+                            </h2>
                         </div>
 
+                        <div class="skills-list">
+                            <div class="skill-row reveal">
+                                <strong> Empathy </strong>
+                            </div>
 
-                        <div class="skill-row reveal">
+                            <div class="skill-row reveal">
+                                <strong> Communication </strong>
+                            </div>
 
-                            <strong>
-                                Communication
-                            </strong>
+                            <div class="skill-row reveal">
+                                <strong> Negotiation </strong>
+                            </div>
 
+                            <div class="skill-row reveal">
+                                <strong> Organisation </strong>
+                            </div>
+
+                            <div class="skill-row reveal">
+                                <strong> Professionalism </strong>
+                            </div>
+
+                            <div class="skill-row reveal">
+                                <strong> Patience </strong>
+                            </div>
                         </div>
-
-
-                        <div class="skill-row reveal">
-
-                            <strong>
-                                Negotiation
-                            </strong>
-
-                        </div>
-
-
-                        <div class="skill-row reveal">
-
-                            <strong>
-                                Organisation
-                            </strong>
-
-                        </div>
-
-
-                        <div class="skill-row reveal">
-
-                            <strong>
-                                Professionalism
-                            </strong>
-
-                        </div>
-
-
-                        <div class="skill-row reveal">
-
-                            <strong>
-                                Patience
-                            </strong>
-
-                        </div>
-
                     </div>
-
                 </div>
+            </section>
 
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              ARABIC LESSON CTA
         =================================================== -->
 
-        <section class="method-section">
+            <section class="method-section">
+                <div class="container">
+                    <div class="home-section-label reveal">
+                        <span> ONLINE ARABIC LESSONS </span>
+                    </div>
 
-            <div class="container">
+                    <div class="method-heading">
+                        <h2 class="reveal">
+                            Ready to
 
+                            <span> learn Arabic? </span>
+                        </h2>
 
-                <div class="home-section-label reveal">
+                        <p class="reveal reveal-delay-1">
+                            Η επαγγελματική πορεία της Alice περιλαμβάνει πολλές γλώσσες και
+                            διαφορετικούς ρόλους. Η σημερινή online teaching service της πλατφόρμας
+                            αφορά αποκλειστικά μαθήματα Αραβικών.
+                        </p>
+                    </div>
 
-                    <span>
-                        ONLINE ARABIC LESSONS
-                    </span>
+                    <div class="method-grid">
+                        <article class="method-card reveal">
+                            <h3>Arabic</h3>
 
+                            <p>Online lesson experience με έμφαση στην ουσιαστική επικοινωνία.</p>
+                        </article>
+
+                        <article class="method-card reveal reveal-delay-1">
+                            <h3>Culture</h3>
+
+                            <p>
+                                Η γλώσσα συνδέεται με το πολιτισμικό πλαίσιο μέσα στο οποίο
+                                χρησιμοποιείται.
+                            </p>
+                        </article>
+
+                        <article class="method-card reveal reveal-delay-2">
+                            <h3>Progress</h3>
+
+                            <p>Επίλεξε Intro, Single ή ένα μεγαλύτερο lesson package.</p>
+                        </article>
+
+                        <article class="method-card reveal reveal-delay-3">
+                            <h3>Booking</h3>
+
+                            <p>Στείλε online request με προτιμώμενη ημερομηνία και ώρα.</p>
+                        </article>
+                    </div>
                 </div>
+            </section>
 
-
-
-                <div class="method-heading">
-
-
-                    <h2 class="reveal">
-
-                        Ready to
-
-                        <span>
-                            learn Arabic?
-                        </span>
-
-                    </h2>
-
-
-                    <p class="reveal reveal-delay-1">
-
-                        Η επαγγελματική πορεία
-                        της Alice περιλαμβάνει
-                        πολλές γλώσσες
-                        και διαφορετικούς ρόλους.
-
-                        Η σημερινή online teaching service
-                        της πλατφόρμας
-                        αφορά αποκλειστικά
-                        μαθήματα Αραβικών.
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="method-grid">
-
-
-                    <article class="method-card reveal">
-
-                        <h3>
-                            Arabic
-                        </h3>
-
-                        <p>
-
-                            Online lesson experience
-                            με έμφαση
-                            στην ουσιαστική επικοινωνία.
-
-                        </p>
-
-                    </article>
-
-
-
-                    <article class="method-card reveal reveal-delay-1">
-
-                        <h3>
-                            Culture
-                        </h3>
-
-                        <p>
-
-                            Η γλώσσα συνδέεται
-                            με το πολιτισμικό πλαίσιο
-                            μέσα στο οποίο χρησιμοποιείται.
-
-                        </p>
-
-                    </article>
-
-
-
-                    <article class="method-card reveal reveal-delay-2">
-
-                        <h3>
-                            Progress
-                        </h3>
-
-                        <p>
-
-                            Επίλεξε Intro,
-                            Single
-                            ή ένα μεγαλύτερο
-                            lesson package.
-
-                        </p>
-
-                    </article>
-
-
-
-                    <article class="method-card reveal reveal-delay-3">
-
-                        <h3>
-                            Booking
-                        </h3>
-
-                        <p>
-
-                            Στείλε online request
-                            με προτιμώμενη
-                            ημερομηνία και ώρα.
-
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              CONTACT
         =================================================== -->
 
-        <section
-            class="contact-section tracked-section"
-            id="contact"
-        >
-
-            <div class="container">
-
-
-                <div class="page-chapter-label reveal">
-
-                    <span>
-                        START LEARNING ARABIC
-                    </span>
-
-                </div>
-
-
-
-                <div class="contact-grid">
-
-
-                    <div class="contact-title">
-
-                        <h2 class="reveal">
-
-                            Let's
-
-                            <span>
-                                learn.
-                            </span>
-
-                        </h2>
-
+            <section class="contact-section tracked-section" id="contact">
+                <div class="container">
+                    <div class="page-chapter-label reveal">
+                        <span> START LEARNING ARABIC </span>
                     </div>
 
+                    <div class="contact-grid">
+                        <div class="contact-title">
+                            <h2 class="reveal">
+                                Let's
 
+                                <span> learn. </span>
+                            </h2>
+                        </div>
 
-                    <div class="contact-links reveal reveal-delay-1">
+                        <div class="contact-links reveal reveal-delay-1">
+                            <a href="booking.html" class="page-link">
+                                <small> ARABIC LESSON </small>
 
+                                <strong> Book an Arabic Lesson </strong>
 
-                        <a
-                            href="booking.html"
-                            class="page-link"
-                        >
+                                <span> → </span>
+                            </a>
 
-                            <small>
-                                ARABIC LESSON
-                            </small>
+                            <a href="pricing.html" class="page-link">
+                                <small> LESSON PLANS </small>
 
-                            <strong>
-                                Book an Arabic Lesson
-                            </strong>
+                                <strong> View Pricing </strong>
 
-                            <span>
-                                →
-                            </span>
+                                <span> → </span>
+                            </a>
 
-                        </a>
+                            <a href="mailto:malouhialice@gmail.com">
+                                <small> EMAIL </small>
 
+                                <strong> malouhialice@gmail.com </strong>
 
+                                <span> ↗ </span>
+                            </a>
 
-                        <a
-                            href="pricing.html"
-                            class="page-link"
-                        >
+                            <a href="tel:+306980811711">
+                                <small> PHONE </small>
 
-                            <small>
-                                LESSON PLANS
-                            </small>
+                                <strong> +30 698 081 1711 </strong>
 
-                            <strong>
-                                View Pricing
-                            </strong>
-
-                            <span>
-                                →
-                            </span>
-
-                        </a>
-
-
-
-                        <a href="mailto:malouhialice@gmail.com">
-
-                            <small>
-                                EMAIL
-                            </small>
-
-                            <strong>
-                                malouhialice@gmail.com
-                            </strong>
-
-                            <span>
-                                ↗
-                            </span>
-
-                        </a>
-
-
-
-                        <a href="tel:+306980811711">
-
-                            <small>
-                                PHONE
-                            </small>
-
-                            <strong>
-                                +30 698 081 1711
-                            </strong>
-
-                            <span>
-                                ↗
-                            </span>
-
-                        </a>
-
+                                <span> ↗ </span>
+                            </a>
+                        </div>
                     </div>
-
                 </div>
+            </section>
+        </main>
 
-            </div>
-
-        </section>
-
-
-    </main>
-
-
-
-    <!-- ==================================================
+        <!-- ==================================================
          FOOTER
     =================================================== -->
 
-    <footer class="footer about-footer">
+        <footer class="footer about-footer">
+            <div class="container footer-inner">
+                <span> © 2026 Alice Malouhi </span>
 
-        <div class="container footer-inner">
+                <span> Online Arabic Lessons </span>
 
-            <span>
-                © 2026 Alice Malouhi
-            </span>
+                <a href="index.html" class="page-link"> ← Back Home </a>
+            </div>
+        </footer>
 
-
-            <span>
-                Online Arabic Lessons
-            </span>
-
-
-            <a
-                href="index.html"
-                class="page-link"
-            >
-                ← Back Home
-            </a>
-
-        </div>
-
-    </footer>
-
-
-
-    <!-- ==================================================
+        <!-- ==================================================
          JAVASCRIPT
     =================================================== -->
 
-    <script src="script.js"></script>
-
-
-</body>
-
+        <script src="script.js"></script>
+    </body>
 </html>

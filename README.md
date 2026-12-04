@@ -974,3 +974,14 @@ Final QA
 ---
 
 © 2026 Alice Malouhi
+
+---
+
+## Frontend script organization
+
+- `script.js`: shared navigation, page transitions, and scroll effects.
+- `assets/js/booking.js`: legacy booking calendar, form, and Supabase submission; loaded only on `booking.html`.
+- `assets/js/confirmation.js`: confirmation-page display; loaded only on `confirmation.html`.
+
+The existing booking backend is unchanged. Review the external booking provider before removing this legacy flow.
+Finalize canonical URLs, sitemap, privacy information, and hosting security headers before production.

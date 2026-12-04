@@ -1,1226 +1,562 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="el">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
 
-<head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <meta charset="UTF-8">
+        <title>Alice Malouhi | Online Arabic Lessons</title>
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+        <meta
+            name="description"
+            content="Online μαθήματα Αραβικών με την Alice Malouhi. Ανακάλυψε το μάθημα, τα διαθέσιμα πακέτα και στείλε online lesson request."
+        />
 
-    <title>
-        Alice Malouhi | Online Arabic Lessons
-    </title>
+        <meta name="robots" content="index, follow" />
 
-    <meta
-        name="description"
-        content="Online μαθήματα Αραβικών με την Alice Malouhi. Ανακάλυψε το μάθημα, τα διαθέσιμα πακέτα και στείλε online lesson request."
-    >
+        <link rel="stylesheet" href="style.css" />
 
-    <meta
-        name="robots"
-        content="index, follow"
-    >
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Alice Malouhi | Online Arabic Lessons" />
+        <meta
+            property="og:description"
+            content="Online μαθήματα Αραβικών με την Alice Malouhi. Ανακάλυψε το μάθημα, τα διαθέσιμα πακέτα και στείλε online lesson request."
+        />
+    </head>
 
-    <link
-        rel="stylesheet"
-        href="style.css"
-    >
-
-</head>
-
-
-<body class="home-page">
-
-
-    <!-- ==================================================
+    <body class="home-page">
+        <!-- ==================================================
          PAGE TRANSITION
     =================================================== -->
 
-    <div
-        class="page-transition"
-        id="pageTransition"
-        aria-hidden="true"
-    ></div>
+        <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
 
-
-
-    <!-- ==================================================
+        <!-- ==================================================
          HEADER
     =================================================== -->
 
-    <header class="site-header">
+        <header class="site-header">
+            <div class="container navbar">
+                <div class="brand-area">
+                    <a href="index.html" class="brand page-link" aria-label="Alice Malouhi Home">
+                        <span class="brand-mark"> AM </span>
 
-        <div class="container navbar">
-
-
-            <div class="brand-area">
-
-                <a
-                    href="index.html"
-                    class="brand page-link"
-                    aria-label="Alice Malouhi Home"
-                >
-
-                    <span class="brand-mark">
-                        AM
-                    </span>
-
-                    <span class="brand-text">
-                        Alice Malouhi
-                    </span>
-
-                </a>
-
-
-
-                <div class="desktop-chapters">
-
-                    <a
-                        href="courses.html"
-                        class="chapter-header-link page-link"
-                    >
-
-                        <span class="chapter-divider">
-                            /
-                        </span>
-
-                        <span>
-                            Arabic Lessons
-                        </span>
-
+                        <span class="brand-text"> Alice Malouhi </span>
                     </a>
 
+                    <div class="desktop-chapters">
+                        <a href="courses.html" class="chapter-header-link page-link">
+                            <span class="chapter-divider"> / </span>
 
-                    <a
-                        href="pricing.html"
-                        class="chapter-header-link page-link"
-                    >
+                            <span> Arabic Lessons </span>
+                        </a>
 
-                        <span class="chapter-divider">
-                            /
-                        </span>
+                        <a href="pricing.html" class="chapter-header-link page-link">
+                            <span class="chapter-divider"> / </span>
 
-                        <span>
-                            Pricing
-                        </span>
+                            <span> Pricing </span>
+                        </a>
 
-                    </a>
+                        <a href="about.html" class="chapter-header-link page-link">
+                            <span class="chapter-divider"> / </span>
 
-
-                    <a
-                        href="about.html"
-                        class="chapter-header-link page-link"
-                    >
-
-                        <span class="chapter-divider">
-                            /
-                        </span>
-
-                        <span>
-                            About Alice
-                        </span>
-
-                    </a>
-
+                            <span> About Alice </span>
+                        </a>
+                    </div>
                 </div>
 
+                <div class="header-actions">
+                    <a href="booking.html" class="header-book-button page-link">
+                        Book a Lesson
+
+                        <span> → </span>
+                    </a>
+
+                    <button
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Άνοιγμα μενού"
+                        aria-expanded="false"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
             </div>
 
-
-
-            <div class="header-actions">
-
-                <a
-                    href="booking.html"
-                    class="header-book-button page-link"
-                >
-
-                    Book a Lesson
-
-                    <span>
-                        →
-                    </span>
-
-                </a>
-
-
-                <button
-                    class="menu-toggle"
-                    id="menuToggle"
-                    aria-label="Άνοιγμα μενού"
-                    aria-expanded="false"
-                >
-
-                    <span></span>
-                    <span></span>
-                    <span></span>
-
-                </button>
-
-            </div>
-
-        </div>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              FULLSCREEN MENU
         =================================================== -->
 
-        <div
-            class="menu-overlay"
-            id="menuOverlay"
-        >
+            <div class="menu-overlay" id="menuOverlay">
+                <div class="menu-background-word">ARABIC</div>
 
-            <div class="menu-background-word">
-                ARABIC
+                <nav class="overlay-nav" aria-label="Main navigation">
+                    <a href="#home"> Home </a>
+
+                    <a href="courses.html" class="page-link"> Arabic Lessons </a>
+
+                    <a href="pricing.html" class="page-link"> Pricing </a>
+
+                    <a href="booking.html" class="page-link"> Book a Lesson </a>
+
+                    <a href="about.html" class="page-link"> About Alice </a>
+
+                    <a href="#contact"> Contact </a>
+                </nav>
             </div>
+        </header>
 
-
-            <nav
-                class="overlay-nav"
-                aria-label="Main navigation"
-            >
-
-                <a href="#home">
-                    Home
-                </a>
-
-
-                <a
-                    href="courses.html"
-                    class="page-link"
-                >
-                    Arabic Lessons
-                </a>
-
-
-                <a
-                    href="pricing.html"
-                    class="page-link"
-                >
-                    Pricing
-                </a>
-
-
-                <a
-                    href="booking.html"
-                    class="page-link"
-                >
-                    Book a Lesson
-                </a>
-
-
-                <a
-                    href="about.html"
-                    class="page-link"
-                >
-                    About Alice
-                </a>
-
-
-                <a href="#contact">
-                    Contact
-                </a>
-
-            </nav>
-
-        </div>
-
-    </header>
-
-
-
-    <!-- ==================================================
+        <!-- ==================================================
          MAIN
     =================================================== -->
 
-    <main>
-
-
-
-        <!-- ==================================================
+        <main>
+            <!-- ==================================================
              HERO
         =================================================== -->
 
-        <section
-            class="language-hero"
-            id="home"
-        >
+            <section class="language-hero" id="home">
+                <div class="hero-background"></div>
 
-            <div class="hero-background"></div>
+                <div class="hero-noise"></div>
 
-            <div class="hero-noise"></div>
+                <div class="container language-hero-grid">
+                    <!-- LEFT -->
 
+                    <div class="language-hero-content">
+                        <span class="hero-eyebrow reveal"> Online Arabic Lessons </span>
 
+                        <h1 class="reveal reveal-delay-1">
+                            Learn Arabic.
 
-            <div class="container language-hero-grid">
+                            <span> Connect with the culture. </span>
+                        </h1>
 
+                        <p class="language-hero-intro reveal reveal-delay-2">
+                            Online μαθήματα Αραβικών με την Alice Malouhi, με έμφαση στην πραγματική
+                            επικοινωνία, την ανάγνωση, το λεξιλόγιο και την ουσιαστική κατανόηση της
+                            γλώσσας μέσα από τον πολιτισμό της.
+                        </p>
 
-                <!-- LEFT -->
+                        <div class="hero-actions reveal reveal-delay-3">
+                            <a href="courses.html#arabic" class="button button-primary page-link">
+                                Discover Arabic
 
-                <div class="language-hero-content">
+                                <span class="button-arrow"> → </span>
+                            </a>
 
-                    <span class="hero-eyebrow reveal">
-                        Online Arabic Lessons
-                    </span>
+                            <a href="booking.html" class="button button-secondary page-link">
+                                Book a Lesson
 
-
-                    <h1 class="reveal reveal-delay-1">
-
-                        Learn Arabic.
-
-                        <span>
-                            Connect with the culture.
-                        </span>
-
-                    </h1>
-
-
-                    <p class="language-hero-intro reveal reveal-delay-2">
-
-                        Online μαθήματα Αραβικών
-                        με την Alice Malouhi,
-                        με έμφαση στην πραγματική επικοινωνία,
-                        την ανάγνωση,
-                        το λεξιλόγιο
-                        και την ουσιαστική κατανόηση
-                        της γλώσσας μέσα από τον πολιτισμό της.
-
-                    </p>
-
-
-                    <div class="hero-actions reveal reveal-delay-3">
-
-                        <a
-                            href="courses.html#arabic"
-                            class="button button-primary page-link"
-                        >
-
-                            Discover Arabic
-
-                            <span class="button-arrow">
-                                →
-                            </span>
-
-                        </a>
-
-
-                        <a
-                            href="booking.html"
-                            class="button button-secondary page-link"
-                        >
-
-                            Book a Lesson
-
-                            <span class="button-arrow">
-                                →
-                            </span>
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- RIGHT -->
-
-                <div class="language-visual reveal reveal-delay-2">
-
-                    <div class="editorial-language-visual arabic-only-hero-visual">
-
-
-                        <div
-                            class="hero-monogram"
-                            aria-hidden="true"
-                        >
-
-                            <img
-                                src="assets/alice-malouhi-mark.webp"
-                                alt=""
-                            >
-
+                                <span class="button-arrow"> → </span>
+                            </a>
                         </div>
-
-
-                        <span class="hero-visual-label">
-                            LANGUAGE / CULTURE / CONNECTION
-                        </span>
-
-
-
-                        <a
-                            href="courses.html#arabic"
-                            class="editorial-language-card editorial-arabic-card editorial-arabic-only-card page-link"
-                            aria-label="Explore Arabic lessons"
-                        >
-
-
-                            <div class="editorial-card-top">
-
-                                <small>
-                                    AR
-                                </small>
-
-                            </div>
-
-
-
-                            <div class="editorial-card-language">
-
-                                <span>
-                                    Arabic
-                                </span>
-
-
-                                <strong
-                                    class="editorial-arabic-script"
-                                    lang="ar"
-                                    dir="rtl"
-                                >
-                                    العربية
-                                </strong>
-
-                            </div>
-
-
-
-                            <div class="editorial-card-bottom">
-
-                                <span>
-                                    Discover the language
-                                </span>
-
-                                <strong>
-                                    →
-                                </strong>
-
-                            </div>
-
-                        </a>
-
                     </div>
 
+                    <!-- RIGHT -->
+
+                    <div class="language-visual reveal reveal-delay-2">
+                        <div class="editorial-language-visual arabic-only-hero-visual">
+                            <div class="hero-monogram" aria-hidden="true">
+                                <img src="assets/alice-malouhi-mark.webp" alt="" />
+                            </div>
+
+                            <span class="hero-visual-label"> LANGUAGE / CULTURE / CONNECTION </span>
+
+                            <a
+                                href="courses.html#arabic"
+                                class="editorial-language-card editorial-arabic-card editorial-arabic-only-card page-link"
+                                aria-label="Explore Arabic lessons"
+                            >
+                                <div class="editorial-card-top">
+                                    <small> AR </small>
+                                </div>
+
+                                <div class="editorial-card-language">
+                                    <span> Arabic </span>
+
+                                    <strong class="editorial-arabic-script" lang="ar" dir="rtl">
+                                        العربية
+                                    </strong>
+                                </div>
+
+                                <div class="editorial-card-bottom">
+                                    <span> Discover the language </span>
+
+                                    <strong> → </strong>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
                 </div>
 
-            </div>
+                <a href="#courses" class="home-next">
+                    <strong> Discover Arabic </strong>
 
+                    <span class="home-next-arrow"> ↓ </span>
+                </a>
+            </section>
 
-
-            <a
-                href="#courses"
-                class="home-next"
-            >
-
-                <strong>
-                    Discover Arabic
-                </strong>
-
-                <span class="home-next-arrow">
-                    ↓
-                </span>
-
-            </a>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              ARABIC LESSONS
         =================================================== -->
 
-        <section
-            class="courses-section"
-            id="courses"
-        >
+            <section class="courses-section" id="courses">
+                <div class="container">
+                    <div class="home-section-label reveal">
+                        <span> ARABIC LESSONS </span>
+                    </div>
 
-            <div class="container">
+                    <div class="home-section-heading">
+                        <h2 class="reveal">
+                            Discover
 
+                            <span> Arabic. </span>
+                        </h2>
 
-                <div class="home-section-label reveal">
+                        <p class="reveal reveal-delay-1">
+                            Μάθε Αραβικά μέσα από μια προσέγγιση που συνδυάζει καθημερινή
+                            επικοινωνία, λεξιλόγιο, ανάγνωση και πολιτισμικό πλαίσιο.
+                        </p>
+                    </div>
 
-                    <span>
-                        ARABIC LESSONS
-                    </span>
+                    <div class="course-grid single-course-grid">
+                        <article class="course-card arabic-course arabic-only-course-card reveal">
+                            <div class="course-top">
+                                <span class="course-code"> AR </span>
 
-                </div>
-
-
-
-                <div class="home-section-heading">
-
-                    <h2 class="reveal">
-
-                        Discover
-
-                        <span>
-                            Arabic.
-                        </span>
-
-                    </h2>
-
-
-                    <p class="reveal reveal-delay-1">
-
-                        Μάθε Αραβικά
-                        μέσα από μια προσέγγιση
-                        που συνδυάζει καθημερινή επικοινωνία,
-                        λεξιλόγιο,
-                        ανάγνωση
-                        και πολιτισμικό πλαίσιο.
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="course-grid single-course-grid">
-
-
-                    <article
-                        class="course-card arabic-course arabic-only-course-card reveal"
-                    >
-
-
-                        <div class="course-top">
-
-                            <span class="course-code">
-                                AR
-                            </span>
-
-                            <span class="course-type">
-                                ONLINE LESSONS
-                            </span>
-
-                        </div>
-
-
-
-                        <div class="course-language">
-
-                            <span>
-                                Language
-                            </span>
-
-                            <h3>
-                                Arabic
-                            </h3>
-
-                            <div
-                                class="arabic-script"
-                                lang="ar"
-                                dir="rtl"
-                            >
-                                العربية
+                                <span class="course-type"> ONLINE LESSONS </span>
                             </div>
 
-                        </div>
+                            <div class="course-language">
+                                <span> Language </span>
 
+                                <h3>Arabic</h3>
 
+                                <div class="arabic-script" lang="ar" dir="rtl">العربية</div>
+                            </div>
 
-                        <p class="course-description">
+                            <p class="course-description">
+                                Μαθήματα Αραβικών σχεδιασμένα ώστε η γλώσσα να συνδέεται με την
+                                επικοινωνία, την καθημερινή χρήση και την πολιτισμική κατανόηση.
+                            </p>
 
-                            Μαθήματα Αραβικών
-                            σχεδιασμένα ώστε η γλώσσα
-                            να συνδέεται με την επικοινωνία,
-                            την καθημερινή χρήση
-                            και την πολιτισμική κατανόηση.
+                            <div class="course-tags">
+                                <span> Communication </span>
 
-                        </p>
+                                <span> Vocabulary </span>
 
+                                <span> Reading </span>
 
+                                <span> Culture </span>
+                            </div>
 
-                        <div class="course-tags">
+                            <a href="courses.html#arabic" class="course-link page-link">
+                                <span> Explore the Arabic lesson </span>
 
-                            <span>
-                                Communication
-                            </span>
-
-                            <span>
-                                Vocabulary
-                            </span>
-
-                            <span>
-                                Reading
-                            </span>
-
-                            <span>
-                                Culture
-                            </span>
-
-                        </div>
-
-
-
-                        <a
-                            href="courses.html#arabic"
-                            class="course-link page-link"
-                        >
-
-                            <span>
-                                Explore the Arabic lesson
-                            </span>
-
-                            <strong>
-                                →
-                            </strong>
-
-                        </a>
-
-                    </article>
-
+                                <strong> → </strong>
+                            </a>
+                        </article>
+                    </div>
                 </div>
+            </section>
 
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              STATEMENT
         =================================================== -->
 
-        <section class="language-statement">
+            <section class="language-statement">
+                <div class="container statement-grid">
+                    <span class="statement-small reveal"> BEYOND VOCABULARY </span>
 
-            <div class="container statement-grid">
+                    <p class="reveal reveal-delay-1">
+                        Learning Arabic is not only about vocabulary and grammar. It is about
 
-                <span class="statement-small reveal">
-                    BEYOND VOCABULARY
-                </span>
+                        <span> people, culture and real communication. </span>
+                    </p>
+                </div>
+            </section>
 
-
-                <p class="reveal reveal-delay-1">
-
-                    Learning Arabic is not only
-                    about vocabulary and grammar.
-
-                    It is about
-
-                    <span>
-                        people, culture and real communication.
-                    </span>
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              HOW IT WORKS
         =================================================== -->
 
-        <section class="how-section">
+            <section class="how-section">
+                <div class="container">
+                    <div class="home-section-label reveal">
+                        <span> HOW IT WORKS </span>
+                    </div>
 
-            <div class="container">
+                    <div class="home-section-heading">
+                        <h2 class="reveal">
+                            Simple from
 
+                            <span> the start. </span>
+                        </h2>
 
-                <div class="home-section-label reveal">
-
-                    <span>
-                        HOW IT WORKS
-                    </span>
-
-                </div>
-
-
-
-                <div class="home-section-heading">
-
-                    <h2 class="reveal">
-
-                        Simple from
-
-                        <span>
-                            the start.
-                        </span>
-
-                    </h2>
-
-
-                    <p class="reveal reveal-delay-1">
-
-                        Δες το μάθημα,
-                        επίλεξε το πρόγραμμα
-                        που ταιριάζει στον ρυθμό σου
-                        και στείλε το lesson request
-                        μέσα από το online booking system.
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="steps-grid">
-
-
-                    <article class="step-card reveal">
-
-                        <h3>
-                            Discover Arabic.
-                        </h3>
-
-                        <p>
-
-                            Δες τη φιλοσοφία
-                            και τη δομή του μαθήματος
-                            πριν ξεκινήσεις.
-
+                        <p class="reveal reveal-delay-1">
+                            Δες το μάθημα, επίλεξε το πρόγραμμα που ταιριάζει στον ρυθμό σου και
+                            στείλε το lesson request μέσα από το online booking system.
                         </p>
+                    </div>
 
-                    </article>
+                    <div class="steps-grid">
+                        <article class="step-card reveal">
+                            <h3>Discover Arabic.</h3>
 
+                            <p>Δες τη φιλοσοφία και τη δομή του μαθήματος πριν ξεκινήσεις.</p>
+                        </article>
 
+                        <article class="step-card reveal reveal-delay-1">
+                            <h3>Choose your plan.</h3>
 
-                    <article class="step-card reveal reveal-delay-1">
+                            <p>
+                                Ξεκίνα με Intro Session, επίλεξε ένα μεμονωμένο μάθημα ή ένα πακέτο
+                                μαθημάτων.
+                            </p>
+                        </article>
 
-                        <h3>
-                            Choose your plan.
-                        </h3>
+                        <article class="step-card reveal reveal-delay-2">
+                            <h3>Send your request.</h3>
 
-                        <p>
-
-                            Ξεκίνα με Intro Session,
-                            επίλεξε ένα μεμονωμένο μάθημα
-                            ή ένα πακέτο μαθημάτων.
-
-                        </p>
-
-                    </article>
-
-
-
-                    <article class="step-card reveal reveal-delay-2">
-
-                        <h3>
-                            Send your request.
-                        </h3>
-
-                        <p>
-
-                            Επίλεξε προτιμώμενη
-                            ημερομηνία και ώρα
-                            και στείλε το αίτημά σου online.
-
-                        </p>
-
-                    </article>
-
+                            <p>
+                                Επίλεξε προτιμώμενη ημερομηνία και ώρα και στείλε το αίτημά σου
+                                online.
+                            </p>
+                        </article>
+                    </div>
                 </div>
+            </section>
 
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              PRICING PREVIEW
         =================================================== -->
 
-        <section class="pricing-preview-section">
+            <section class="pricing-preview-section">
+                <div class="container">
+                    <div class="home-section-label reveal">
+                        <span> LESSON PLANS </span>
+                    </div>
 
-            <div class="container">
+                    <div class="home-section-heading">
+                        <h2 class="reveal">
+                            Start small.
 
+                            <span> Build progress. </span>
+                        </h2>
 
-                <div class="home-section-label reveal">
+                        <p class="reveal reveal-delay-1">
+                            Ξεκίνα με ένα Intro Session ή επίλεξε ένα πρόγραμμα μαθημάτων ανάλογα με
+                            τον χρόνο, τον στόχο και τον ρυθμό που θέλεις να ακολουθήσεις.
+                        </p>
+                    </div>
 
-                    <span>
-                        LESSON PLANS
-                    </span>
+                    <div class="pricing-preview-grid">
+                        <article class="pricing-mini-card reveal">
+                            <span class="pricing-mini-name"> Intro </span>
 
-                </div>
+                            <strong class="pricing-mini-price"> 10€ </strong>
 
+                            <p>30 minutes</p>
+                        </article>
 
+                        <article class="pricing-mini-card reveal reveal-delay-1">
+                            <span class="pricing-mini-name"> Single </span>
 
-                <div class="home-section-heading">
+                            <strong class="pricing-mini-price"> 20€ </strong>
 
-                    <h2 class="reveal">
+                            <p>1 × 60 minutes</p>
+                        </article>
 
-                        Start small.
+                        <article
+                            class="pricing-mini-card pricing-mini-popular reveal reveal-delay-2"
+                        >
+                            <span class="pricing-mini-badge"> MOST POPULAR </span>
 
-                        <span>
-                            Build progress.
-                        </span>
+                            <span class="pricing-mini-name"> Progress </span>
 
-                    </h2>
+                            <strong class="pricing-mini-price"> 76€ </strong>
 
+                            <p>4 × 60 minutes</p>
+                        </article>
 
-                    <p class="reveal reveal-delay-1">
+                        <article class="pricing-mini-card reveal reveal-delay-3">
+                            <span class="pricing-mini-name"> Commit </span>
 
-                        Ξεκίνα με ένα Intro Session
-                        ή επίλεξε ένα πρόγραμμα μαθημάτων
-                        ανάλογα με τον χρόνο,
-                        τον στόχο
-                        και τον ρυθμό που θέλεις να ακολουθήσεις.
+                            <strong class="pricing-mini-price"> 144€ </strong>
 
-                    </p>
+                            <p>8 × 60 minutes</p>
+                        </article>
+                    </div>
 
-                </div>
-
-
-
-                <div class="pricing-preview-grid">
-
-
-                    <article class="pricing-mini-card reveal">
-
-                        <span class="pricing-mini-name">
-                            Intro
-                        </span>
-
-                        <strong class="pricing-mini-price">
-                            10€
-                        </strong>
-
+                    <div class="pricing-preview-footer reveal">
                         <p>
-                            30 minutes
+                            Αν μετά το Intro Session επιλέξεις Progress ή Commit, τα 10€ του Intro
+                            αφαιρούνται από το πακέτο.
                         </p>
 
-                    </article>
+                        <a href="pricing.html" class="book-primary-link page-link">
+                            View all plans
 
-
-
-                    <article class="pricing-mini-card reveal reveal-delay-1">
-
-                        <span class="pricing-mini-name">
-                            Single
-                        </span>
-
-                        <strong class="pricing-mini-price">
-                            20€
-                        </strong>
-
-                        <p>
-                            1 × 60 minutes
-                        </p>
-
-                    </article>
-
-
-
-                    <article
-                        class="pricing-mini-card pricing-mini-popular reveal reveal-delay-2"
-                    >
-
-                        <span class="pricing-mini-badge">
-                            MOST POPULAR
-                        </span>
-
-                        <span class="pricing-mini-name">
-                            Progress
-                        </span>
-
-                        <strong class="pricing-mini-price">
-                            76€
-                        </strong>
-
-                        <p>
-                            4 × 60 minutes
-                        </p>
-
-                    </article>
-
-
-
-                    <article class="pricing-mini-card reveal reveal-delay-3">
-
-                        <span class="pricing-mini-name">
-                            Commit
-                        </span>
-
-                        <strong class="pricing-mini-price">
-                            144€
-                        </strong>
-
-                        <p>
-                            8 × 60 minutes
-                        </p>
-
-                    </article>
-
+                            <span> → </span>
+                        </a>
+                    </div>
                 </div>
+            </section>
 
-
-
-                <div class="pricing-preview-footer reveal">
-
-                    <p>
-
-                        Αν μετά το Intro Session
-                        επιλέξεις Progress ή Commit,
-                        τα 10€ του Intro
-                        αφαιρούνται από το πακέτο.
-
-                    </p>
-
-
-                    <a
-                        href="pricing.html"
-                        class="book-primary-link page-link"
-                    >
-
-                        View all plans
-
-                        <span>
-                            →
-                        </span>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              ABOUT ALICE
         =================================================== -->
 
-        <section class="teacher-section">
-
-            <div class="container">
-
-
-                <div class="home-section-label teacher-label reveal">
-
-                    <span>
-                        YOUR TEACHER
-                    </span>
-
-                </div>
-
-
-
-                <div class="teacher-grid">
-
-
-                    <div class="teacher-title">
-
-                        <span class="teacher-script reveal">
-                            Meet
-                        </span>
-
-                        <h2 class="reveal reveal-delay-1">
-                            Alice.
-                        </h2>
-
+            <section class="teacher-section">
+                <div class="container">
+                    <div class="home-section-label teacher-label reveal">
+                        <span> YOUR TEACHER </span>
                     </div>
 
+                    <div class="teacher-grid">
+                        <div class="teacher-title">
+                            <span class="teacher-script reveal"> Meet </span>
 
-
-                    <div class="teacher-content">
-
-
-                        <p class="teacher-lead reveal">
-
-                            Γλώσσα,
-                            εκπαίδευση
-                            και πολιτισμική επικοινωνία.
-
-                        </p>
-
-
-                        <p class="reveal">
-
-                            Η Alice Malouhi
-                            έχει σπουδάσει
-                            Γαλλική Γλώσσα και Φιλολογία
-                            στο Πανεπιστήμιο της Δαμασκού
-                            και διαθέτει πολυετή εμπειρία
-                            στη διδασκαλία γλωσσών.
-
-                        </p>
-
-
-                        <p class="reveal">
-
-                            Παράλληλα έχει εργαστεί
-                            ως διερμηνέας
-                            και πολιτισμική διαμεσολαβήτρια,
-                            με επαγγελματική εμπειρία
-                            σε Αθήνα και Δαμασκό.
-
-                        </p>
-
-
-
-                        <div class="teacher-facts reveal">
-
-
-                            <div class="teacher-fact">
-
-                                <strong>
-                                    Arabic
-                                </strong>
-
-                                <span>
-                                    Native language
-                                </span>
-
-                            </div>
-
-
-
-                            <div class="teacher-fact">
-
-                                <strong>
-                                    French
-                                </strong>
-
-                                <span>
-                                    Language & Literature
-                                </span>
-
-                            </div>
-
-
-
-                            <div class="teacher-fact">
-
-                                <strong>
-                                    Athens
-                                </strong>
-
-                                <span>
-                                    Based in Greece
-                                </span>
-
-                            </div>
-
+                            <h2 class="reveal reveal-delay-1">Alice.</h2>
                         </div>
 
+                        <div class="teacher-content">
+                            <p class="teacher-lead reveal">
+                                Γλώσσα, εκπαίδευση και πολιτισμική επικοινωνία.
+                            </p>
 
+                            <p class="reveal">
+                                Η Alice Malouhi έχει σπουδάσει Γαλλική Γλώσσα και Φιλολογία στο
+                                Πανεπιστήμιο της Δαμασκού και διαθέτει πολυετή εμπειρία στη
+                                διδασκαλία γλωσσών.
+                            </p>
 
-                        <a
-                            href="about.html"
-                            class="teacher-link page-link reveal"
-                        >
+                            <p class="reveal">
+                                Παράλληλα έχει εργαστεί ως διερμηνέας και πολιτισμική
+                                διαμεσολαβήτρια, με επαγγελματική εμπειρία σε Αθήνα και Δαμασκό.
+                            </p>
 
-                            <span>
-                                Discover Alice's background
-                            </span>
+                            <div class="teacher-facts reveal">
+                                <div class="teacher-fact">
+                                    <strong> Arabic </strong>
 
-                            <strong>
-                                →
-                            </strong>
+                                    <span> Native language </span>
+                                </div>
 
-                        </a>
+                                <div class="teacher-fact">
+                                    <strong> French </strong>
 
+                                    <span> Language & Literature </span>
+                                </div>
+
+                                <div class="teacher-fact">
+                                    <strong> Athens </strong>
+
+                                    <span> Based in Greece </span>
+                                </div>
+                            </div>
+
+                            <a href="about.html" class="teacher-link page-link reveal">
+                                <span> Discover Alice's background </span>
+
+                                <strong> → </strong>
+                            </a>
+                        </div>
                     </div>
-
                 </div>
+            </section>
 
-            </div>
-
-        </section>
-
-
-
-        <!-- ==================================================
+            <!-- ==================================================
              FINAL CTA
         =================================================== -->
 
-        <section
-            class="home-contact"
-            id="contact"
-        >
+            <section class="home-contact" id="contact">
+                <div class="container home-contact-grid">
+                    <div class="home-contact-title">
+                        <h2 class="reveal">
+                            Ready to
 
-            <div class="container home-contact-grid">
+                            <span> begin? </span>
+                        </h2>
 
+                        <p class="reveal reveal-delay-1">
+                            Επίλεξε το πρόγραμμα που σου ταιριάζει, προτίμησε ημερομηνία και ώρα και
+                            στείλε το αίτημά σου για μάθημα Αραβικών.
+                        </p>
 
-                <div class="home-contact-title">
+                        <div class="hero-actions reveal reveal-delay-2">
+                            <a href="booking.html" class="button button-primary page-link">
+                                Book an Arabic Lesson
 
-                    <h2 class="reveal">
+                                <span class="button-arrow"> → </span>
+                            </a>
 
-                        Ready to
+                            <a href="pricing.html" class="button button-secondary page-link">
+                                View Pricing
 
-                        <span>
-                            begin?
-                        </span>
-
-                    </h2>
-
-
-                    <p class="reveal reveal-delay-1">
-
-                        Επίλεξε το πρόγραμμα
-                        που σου ταιριάζει,
-                        προτίμησε ημερομηνία και ώρα
-                        και στείλε το αίτημά σου
-                        για μάθημα Αραβικών.
-
-                    </p>
-
-
-
-                    <div class="hero-actions reveal reveal-delay-2">
-
-                        <a
-                            href="booking.html"
-                            class="button button-primary page-link"
-                        >
-
-                            Book an Arabic Lesson
-
-                            <span class="button-arrow">
-                                →
-                            </span>
-
-                        </a>
-
-
-                        <a
-                            href="pricing.html"
-                            class="button button-secondary page-link"
-                        >
-
-                            View Pricing
-
-                            <span class="button-arrow">
-                                →
-                            </span>
-
-                        </a>
-
+                                <span class="button-arrow"> → </span>
+                            </a>
+                        </div>
                     </div>
 
+                    <div class="home-contact-links reveal">
+                        <a href="booking.html" class="page-link">
+                            <small> ARABIC LESSON </small>
+
+                            <strong> Request a lesson </strong>
+
+                            <span> → </span>
+                        </a>
+
+                        <a href="pricing.html" class="page-link">
+                            <small> LESSON PLANS </small>
+
+                            <strong> Compare lesson packages </strong>
+
+                            <span> → </span>
+                        </a>
+
+                        <a href="mailto:malouhialice@gmail.com">
+                            <small> EMAIL </small>
+
+                            <strong> malouhialice@gmail.com </strong>
+
+                            <span> ↗ </span>
+                        </a>
+
+                        <a href="tel:+306980811711">
+                            <small> PHONE </small>
+
+                            <strong> +30 698 081 1711 </strong>
+
+                            <span> ↗ </span>
+                        </a>
+                    </div>
                 </div>
+            </section>
+        </main>
 
-
-
-                <div class="home-contact-links reveal">
-
-
-                    <a
-                        href="booking.html"
-                        class="page-link"
-                    >
-
-                        <small>
-                            ARABIC LESSON
-                        </small>
-
-                        <strong>
-                            Request a lesson
-                        </strong>
-
-                        <span>
-                            →
-                        </span>
-
-                    </a>
-
-
-
-                    <a
-                        href="pricing.html"
-                        class="page-link"
-                    >
-
-                        <small>
-                            LESSON PLANS
-                        </small>
-
-                        <strong>
-                            Compare lesson packages
-                        </strong>
-
-                        <span>
-                            →
-                        </span>
-
-                    </a>
-
-
-
-                    <a href="mailto:malouhialice@gmail.com">
-
-                        <small>
-                            EMAIL
-                        </small>
-
-                        <strong>
-                            malouhialice@gmail.com
-                        </strong>
-
-                        <span>
-                            ↗
-                        </span>
-
-                    </a>
-
-
-
-                    <a href="tel:+306980811711">
-
-                        <small>
-                            PHONE
-                        </small>
-
-                        <strong>
-                            +30 698 081 1711
-                        </strong>
-
-                        <span>
-                            ↗
-                        </span>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-    </main>
-
-
-
-    <!-- ==================================================
+        <!-- ==================================================
          FOOTER
     =================================================== -->
 
-    <footer class="footer">
+        <footer class="footer">
+            <div class="container footer-inner">
+                <span> © 2026 Alice Malouhi </span>
 
-        <div class="container footer-inner">
+                <span> Online Arabic Lessons </span>
+            </div>
+        </footer>
 
-            <span>
-                © 2026 Alice Malouhi
-            </span>
-
-            <span>
-                Online Arabic Lessons
-            </span>
-
-        </div>
-
-    </footer>
-
-
-
-    <script src="script.js"></script>
-
-
-</body>
-
+        <script src="script.js"></script>
+    </body>
 </html>

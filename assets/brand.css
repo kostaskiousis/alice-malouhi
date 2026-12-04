@@ -3,7 +3,6 @@
    BRAND / LOGO
 ====================================================== */
 
-
 /* ======================================================
    HEADER LOGO
 ====================================================== */
@@ -21,17 +20,13 @@
     border: 0;
     border-radius: 0;
 
-    background-image:
-        url("assets/alice-malouhi-mark.webp");
+    background-image: url("assets/alice-malouhi-mark.webp");
 
-    background-repeat:
-        no-repeat;
+    background-repeat: no-repeat;
 
-    background-position:
-        center;
+    background-position: center;
 
-    background-size:
-        contain;
+    background-size: contain;
 
     font-size: 0;
 
@@ -42,43 +37,23 @@
     overflow: visible;
 
     transition:
-        transform 0.35s
-        cubic-bezier(
-            0.16,
-            1,
-            0.3,
-            1
-        ),
+        transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
         filter 0.35s ease;
 }
-
 
 /* ======================================================
    HOVER
 ====================================================== */
 
 .brand:hover .brand-mark {
-    background-color:
-        transparent;
+    background-color: transparent;
 
-    color:
-        transparent;
+    color: transparent;
 
-    transform:
-        scale(1.06);
+    transform: scale(1.06);
 
-    filter:
-        drop-shadow(
-            0 6px 12px
-            rgba(
-                118,
-                82,
-                61,
-                0.18
-            )
-        );
+    filter: drop-shadow(0 6px 12px rgba(118, 82, 61, 0.18));
 }
-
 
 /* ======================================================
    BRAND NAME
@@ -91,15 +66,12 @@
 
     letter-spacing: -0.6px;
 
-    transition:
-        color 0.25s ease;
+    transition: color 0.25s ease;
 }
 
 .brand:hover .brand-text {
-    color:
-        #76523d;
+    color: #76523d;
 }
-
 
 /* ======================================================
    MENU OPEN
@@ -108,8 +80,7 @@
 body.menu-open .brand-mark {
     border: 0;
 
-    color:
-        transparent;
+    color: transparent;
 
     /*
         Το logo είναι ήδη dark/brown.
@@ -117,57 +88,37 @@ body.menu-open .brand-mark {
         του δίνουμε ελαφρώς πιο φωτεινή εμφάνιση.
     */
 
-    filter:
-        brightness(1.65)
-        saturate(0.75);
+    filter: brightness(1.65) saturate(0.75);
 }
 
 body.menu-open .brand:hover .brand-mark {
-    filter:
-        brightness(1.75)
-        saturate(0.80)
-        drop-shadow(
-            0 5px 12px
-            rgba(
-                216,
-                185,
-                159,
-                0.16
-            )
-        );
+    filter: brightness(1.75) saturate(0.8) drop-shadow(0 5px 12px rgba(216, 185, 159, 0.16));
 }
 
 body.menu-open .brand-text {
-    color:
-        #ffffff;
+    color: #ffffff;
 }
 
 body.menu-open .brand:hover .brand-text {
-    color:
-        #d8b99f;
+    color: #d8b99f;
 }
-
 
 /* ======================================================
    TABLET
 ====================================================== */
 
 @media (max-width: 980px) {
-
     .brand-mark {
         width: 60px;
         height: 60px;
     }
-
 }
-
 
 /* ======================================================
    MOBILE
 ====================================================== */
 
 @media (max-width: 760px) {
-
     .brand-mark {
         width: 54px;
         height: 54px;
@@ -176,16 +127,13 @@ body.menu-open .brand:hover .brand-text {
     .brand-text {
         font-size: 16px;
     }
-
 }
-
 
 /* ======================================================
    SMALL MOBILE
 ====================================================== */
 
 @media (max-width: 520px) {
-
     .brand-mark {
         width: 49px;
         height: 49px;
@@ -196,5 +144,4 @@ body.menu-open .brand:hover .brand-text {
 
         letter-spacing: -0.3px;
     }
-
 }
