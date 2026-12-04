@@ -27,21 +27,17 @@ function setupConfirmationPage() {
         console.warn("Could not read confirmation data.", error);
     }
 
-    const reference = confirmationData?.bookingReference || referenceFromUrl || "—";
+    const reference = referenceFromUrl;
+
+    if (!reference || !/^AM-\d{8}-[A-Z0-9]{6}$/.test(reference) ||
+        confirmationData?.bookingReference !== reference ||
+        confirmationData?.status !== "pending") {
+        return;
+    }
 
     referenceElement.textContent = reference;
 
-    /*
-        If user opened confirmation.html
-        manually or sessionStorage no longer exists,
-        we can still display the reference from URL.
-    */
-
-    if (!confirmationData) {
-        setText("confirmationLanguage", "Arabic");
-
-        return;
-    }
+    // This is local receipt data, not an independent database verification.
 
     /* =====================================================
        GREETING
@@ -68,6 +64,13 @@ function setupConfirmationPage() {
     setText("confirmationDate", confirmationData.preferredDate);
 
     setText("confirmationTime", confirmationData.preferredTime);
+
+    const success = document.getElementById("confirmationSuccess");
+    const fallback = document.getElementById("confirmationFallback");
+    if (success && fallback) {
+        success.hidden = false;
+        fallback.hidden = true;
+    }
 }
 
 /* =========================================================
