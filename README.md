@@ -1026,3 +1026,7 @@ The shared stylesheet now uses warm ivory, deep green-charcoal and bronze. The L
 ## Editorial motion and interactions
 
 Cross-document CSS View Transitions progressively enhance same-origin navigation, with immediate native navigation where unsupported. The previous scripted navigation delay was removed. Theme switching animates colors only on explicit toggles. Shared styles add menu stagger, icon crossfades, CTA sheen, arrow and press feedback, form selection and card hover feedback, and a decorative CSS hero motif. Hover effects are scoped to fine pointers and motion honors reduced-motion preferences. No external assets or animation dependencies. Static CI does not verify visual timing or browser rendering; check both themes, mobile layout, form states, back/forward navigation and keyboard focus in real browsers.
+
+## Editorial typography
+
+The shared type system uses EB Garamond for editorial headings, Inter for Greek/Latin body text and interface controls, and Noto Naskh Arabic for Arabic script. Google Fonts requests use variable weight ranges with display=swap; no font binaries are committed. Arabic markup keeps RTL and language tags. Form fields use 16px text, small labels and body text have improved sizes, and headings have increased line-height with mobile sizing. Check font rendering, glyphs, wrapping, zoom and booking cards in both themes on real devices.
