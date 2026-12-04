@@ -1022,3 +1022,7 @@ See [Accounting, AADE and myDATA preparation](docs/accounting-mydata.md). The pr
 ## Theme and palette
 
 The shared stylesheet now uses warm ivory, deep green-charcoal and bronze. The Light/Dark toggle is present on every page; `assets/js/theme.js` follows the OS preference until the user chooses a mode, saves only `alice-theme` (`light` or `dark`) locally, and synchronizes tabs. The early local script avoids a theme flash. No tracking or booking data is stored by this feature. Review theme colors, mobile header, form states, and accessibility in real browsers before launch.
+
+## Editorial motion and interactions
+
+Cross-document CSS View Transitions progressively enhance same-origin navigation, with immediate native navigation where unsupported. The previous scripted navigation delay was removed. Theme switching animates colors only on explicit toggles. Shared styles add menu stagger, icon crossfades, CTA sheen, arrow and press feedback, form selection and card hover feedback, and a decorative CSS hero motif. Hover effects are scoped to fine pointers and motion honors reduced-motion preferences. No external assets or animation dependencies. Static CI does not verify visual timing or browser rendering; check both themes, mobile layout, form states, back/forward navigation and keyboard focus in real browsers.
