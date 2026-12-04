@@ -1041,4 +1041,8 @@ Original inline SVG line icons are used for lesson steps, learning methods, pric
 
 ## Browser visual QA
 
-`tests/browser_qa.py` uses Chromium in CI with three viewport widths (320, 768, 1440 pixels) and both themes, captures screenshots of nine pages, checks header geometry, visible H1s, theme persistence, menu focus/keyboard, scroll progress and a mock booking/confirmation. External requests are intercepted, including the booking POST; no production database records are created. Google Fonts requests are blocked in this offline suite, so typography with actual downloaded fonts and screenshot review, other browsers, real-device and live integrations remain manual release checks. Screenshots are CI artifacts, retained seven days.
+`tests/browser_qa.py` uses Chromium in CI with twelve portrait/landscape viewport sizes from 320×568 to 3840×2160 and both themes, captures screenshots of nine pages, checks header geometry, visible H1s, theme persistence, menu focus/keyboard, scroll progress and a mock booking/confirmation. External requests are intercepted, including the booking POST; no production database records are created. Google Fonts requests are blocked in this offline suite, so typography with actual downloaded fonts and screenshot review, other browsers, real-device and live integrations remain manual release checks. Screenshots are CI artifacts, retained seven days.
+
+## Multi-device responsive final pass
+
+Adaptive header height, dynamic mobile viewport menu, fluid headings, touch-sized controls, tablet grids, compact laptop booking layout and capped wide-monitor content. Browser QA now covers 12 viewport sizes × 9 pages × 2 themes (216 planned screenshots), detects horizontal page overflow and key content outside the viewport, and checks menu focus after opening. Fixed the menu visibility transition/focus timing failure from CI run 47409144459; actual passing results still need to be verified. No changes to payments or data storage.
