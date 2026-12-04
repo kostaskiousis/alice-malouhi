@@ -31,6 +31,7 @@
     </head>
 
     <body class="about-page">
+        <a class="skip-link" href="#main-content">Μετάβαση στο κύριο περιεχόμενο</a>
         <!-- ==================================================
          PAGE TRANSITION
     =================================================== -->
@@ -65,7 +66,7 @@
                             <span> Pricing </span>
                         </a>
 
-                        <a href="#about" class="chapter-header-link active">
+                        <a href="#about" class="chapter-header-link active" aria-current="page">
                             <span class="chapter-divider"> / </span>
 
                             <span> About Alice </span>
@@ -85,6 +86,7 @@
                         id="menuToggle"
                         aria-label="Άνοιγμα μενού"
                         aria-expanded="false"
+                        aria-controls="menuOverlay"
                     >
                         <span></span>
                         <span></span>
@@ -97,8 +99,8 @@
              FULLSCREEN MENU
         =================================================== -->
 
-            <div class="menu-overlay" id="menuOverlay">
-                <div class="menu-background-word">ABOUT</div>
+            <div class="menu-overlay" id="menuOverlay" aria-hidden="true" inert>
+                <div class="menu-background-word" aria-hidden="true">ABOUT</div>
 
                 <nav class="overlay-nav" aria-label="Main navigation">
                     <a href="index.html" class="page-link"> Home </a>
@@ -126,7 +128,7 @@
          MAIN
     =================================================== -->
 
-        <main>
+        <main id="main-content" tabindex="-1">
             <!-- ==================================================
              ABOUT HERO
         =================================================== -->
