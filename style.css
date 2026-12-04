@@ -5988,3 +5988,207 @@ body {
     .legal-heading h1 { font-size: clamp(40px, 10vw, 70px); }
     .booking-submit-button { min-width: 0; }
 }
+
+/* ======================================================
+   RESPONSIVE LAYOUT RHYTHM
+   Consistent spacing without changing page content or palette.
+====================================================== */
+:root {
+    --layout-gutter: clamp(20px, 3.5vw, 56px);
+    --section-space: clamp(76px, 8.5vw, 136px);
+    --section-heading-space: clamp(32px, 4.5vw, 68px);
+    --layout-gap: clamp(28px, 5vw, 76px);
+    --card-gap: clamp(12px, 1.4vw, 20px);
+    --card-inset: clamp(22px, 2.5vw, 36px);
+    --card-radius: 6px;
+}
+.container {
+    width: min(calc(100% - var(--layout-gutter) * 2), var(--container));
+}
+:where(main .container, .booking-form, .booking-summary-wrap, .booking-summary,
+    .pricing-card, .pricing-mini-card, .step-card, .method-card, .education-card,
+    .training-card, .profile-fact, .confirmation-detail, .form-field) {
+    min-width: 0;
+}
+:is(.courses-section, .how-section, .pricing-preview-section, .teacher-section,
+    .home-contact, .lesson-section, .method-section, .course-contact-section,
+    .pricing-plans-section, .experience-section, .education-section, .training-section,
+    .skills-section, .contact-section, .booking-form-section, .booking-direct-section,
+    .confirmation-contact, .language-statement) {
+    padding-block: var(--section-space);
+}
+.home-page .language-hero {
+    padding-block: clamp(136px, 12vw, 168px) clamp(90px, 8vw, 118px);
+}
+:is(.courses-page-hero, .about-page-hero, .pricing-page-hero, .booking-hero,
+    .confirmation-section) {
+    padding-block: clamp(136px, 12vw, 168px) var(--section-space);
+}
+.home-section-label, .page-chapter-label {
+    padding-bottom: clamp(16px, 2vw, 24px);
+    margin-bottom: var(--section-heading-space);
+}
+:is(.home-section-heading, .section-title-grid, .pricing-section-header) {
+    margin-bottom: var(--section-heading-space);
+}
+:is(.home-section-heading, .statement-grid, .teacher-grid, .home-contact-grid,
+    .contact-grid, .course-contact-grid, .booking-direct-grid, .lesson-content-grid,
+    .pricing-hero-grid, .about-page-grid, .about-profile-grid, .section-title-grid,
+    .skills-layout, .booking-hero-grid, .confirmation-next, .confirmation-contact-grid) {
+    gap: var(--layout-gap);
+}
+:is(.home-section-heading, .statement-grid, .teacher-grid, .home-contact-grid,
+    .contact-grid, .course-contact-grid, .booking-direct-grid, .lesson-content-grid,
+    .pricing-hero-grid, .about-page-grid, .about-profile-grid, .section-title-grid,
+    .skills-layout, .booking-hero-grid, .confirmation-next, .confirmation-contact-grid) > * {
+    min-width: 0;
+}
+:is(.home-section-heading p, .home-page .language-hero-intro, .course-description,
+    .lesson-main-copy p, .teacher-content > p, .about-description p,
+    .section-title-grid > p, .experience-info p, .booking-intro p,
+    .confirmation-intro p, .confirmation-next-copy p) {
+    max-width: 65ch;
+}
+.hero-actions, .lesson-actions-row, .confirmation-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.home-page .language-hero-intro {
+    margin-top: clamp(20px, 2.5vw, 32px);
+}
+.home-page .hero-actions {
+    margin-top: clamp(24px, 3vw, 36px);
+}
+.course-choice-grid.single-course-choice-grid,
+.profile-facts {
+    margin-top: var(--section-heading-space);
+}
+.lesson-content-grid { padding-top: var(--section-heading-space); }
+
+/* Individually framed cards rather than oversized empty boxes. */
+:is(.steps-grid, .pricing-preview-grid, .method-grid, .profile-facts,
+    .confirmation-details) {
+    gap: var(--card-gap);
+    background: transparent;
+}
+:is(.course-grid, .pricing-grid, .education-grid, .training-grid) {
+    gap: var(--card-gap);
+}
+:is(.step-card, .method-card, .pricing-mini-card, .pricing-card, .education-card,
+    .training-card, .profile-fact, .confirmation-detail) {
+    padding: var(--card-inset);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+}
+.step-card, .method-card {
+    min-height: clamp(210px, 22vw, 280px);
+    justify-content: flex-start;
+}
+.pricing-mini-card {
+    min-height: clamp(220px, 20vw, 270px);
+    justify-content: center;
+}
+.pricing-card { min-height: 540px; }
+.pricing-card-title { margin-top: clamp(26px, 3vw, 48px); }
+.pricing-price, .pricing-details { margin-top: 24px; }
+.pricing-details { margin-bottom: 28px; }
+.pricing-button { min-width: 0; gap: 10px; }
+.pricing-card-title h2 { overflow-wrap: anywhere; }
+.training-card { min-height: clamp(300px, 30vw, 390px); }
+.training-card h3 { margin-top: clamp(28px, 4vw, 52px); }
+.education-card { min-height: clamp(260px, 27vw, 350px); }
+.profile-fact { min-height: 180px; }
+.experience-row {
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    padding-block: clamp(28px, 3.5vw, 44px);
+}
+.pricing-preview-footer { margin-top: clamp(24px, 3vw, 38px); }
+.home-page .arabic-only-course-card {
+    min-height: 0;
+    padding: clamp(26px, 4vw, 50px);
+}
+.home-page .arabic-only-course-card .course-language,
+.course-language { margin-top: clamp(42px, 6vw, 84px); }
+.course-description { margin-top: 24px; }
+.course-link { margin-top: 28px; }
+
+/* Booking workspace: more practical controls and balanced summary. */
+.booking-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    gap: clamp(28px, 4vw, 60px);
+}
+.booking-summary { padding: clamp(22px, 2.4vw, 32px); }
+.form-step { padding-block: clamp(36px, 5vw, 64px); }
+.form-step-heading { margin-bottom: clamp(22px, 3vw, 36px); }
+.form-two-columns { gap: clamp(20px, 3vw, 36px); }
+.form-field { gap: 8px; }
+.form-field :is(input, select, textarea) { min-width: 0; }
+:is(.booking-package-grid, .goal-grid, .booking-calendar, .time-slots-grid,
+    .language-select-grid) { gap: 12px; }
+.booking-package-inner { min-height: 200px; padding: 20px; }
+.calendar-card { min-height: 108px; padding: 14px; }
+.calendar-day, .calendar-month { overflow-wrap: anywhere; }
+.goal-option > span { min-height: 58px; padding: 12px; text-align: center; }
+.time-slot > span { min-height: 52px; }
+.booking-submit-area { padding-block: clamp(30px, 4vw, 52px); gap: 24px; }
+.booking-submit-button { max-width: 100%; gap: 16px; }
+.confirmation-next { margin-top: var(--section-space); }
+.legal-main { padding-block: clamp(128px, 12vw, 168px) var(--section-space); }
+.legal-document { max-width: 800px; }
+.legal-heading { margin-bottom: 32px; }
+.legal-section { padding-block: clamp(22px, 3vw, 32px); }
+.legal-section p + p { margin-top: 14px; }
+.footer { padding-block: 32px; }
+.footer-inner { align-items: center; gap: 16px 24px; }
+.legal-footer-links { gap: 10px 18px; }
+
+@media (min-width: 981px) and (max-width: 1180px) {
+    .booking-workspace { grid-template-columns: minmax(0, 1fr) 300px; }
+    .booking-calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+    .booking-workspace { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .booking-summary-wrap { order: 0; }
+    .home-page .language-hero-grid { gap: 32px; }
+    .home-page .editorial-language-visual { height: 380px; }
+    :is(.home-section-heading, .statement-grid, .teacher-grid, .home-contact-grid,
+        .contact-grid, .course-contact-grid, .booking-direct-grid, .lesson-content-grid,
+        .pricing-hero-grid, .about-page-grid, .about-profile-grid, .section-title-grid,
+        .skills-layout, .booking-hero-grid, .confirmation-next, .confirmation-contact-grid) {
+        gap: clamp(24px, 4vw, 40px);
+    }
+}
+@media (max-width: 760px) {
+    :root {
+        --layout-gutter: clamp(16px, 4.5vw, 28px);
+        --section-space: clamp(56px, 10vw, 80px);
+        --section-heading-space: 30px;
+        --card-inset: 22px;
+    }
+    .home-page .language-hero { padding-block: 124px 64px; }
+    .home-page .editorial-language-visual { height: auto; margin-top: 0; padding-top: 38px; }
+    .home-page .hero-monogram { width: min(100%, 330px); height: auto; aspect-ratio: 1; }
+    .home-page .editorial-arabic-only-card { min-height: 235px; padding: 24px; }
+    .home-page .editorial-card-language { margin: 32px 0 20px; }
+    .pricing-card { min-height: 0; }
+    .step-card, .method-card, .profile-fact, .education-card, .training-card,
+    .pricing-mini-card { min-height: 0; }
+    .experience-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .booking-calendar, .time-slots-grid, .goal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .calendar-card { min-height: 96px; padding: 12px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .home-contact-links strong, .contact-links strong,
+    .booking-direct-links strong, .confirmation-contact-links strong {
+        overflow-wrap: anywhere;
+        padding-inline-end: 20px;
+    }
+}
+@media (max-width: 380px) {
+    .hero-actions > .button { width: 100%; justify-content: space-between; }
+    .booking-package-grid { grid-template-columns: minmax(0, 1fr); }
+    .booking-package-inner { min-height: 174px; }
+    .legal-form-link { margin-inline-start: 0; }
+}
