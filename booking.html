@@ -164,7 +164,7 @@
                          FORM
                     =================================================== -->
 
-                        <form class="booking-form" id="lessonBookingForm">
+                        <form class="booking-form" id="lessonBookingForm" method="post">
                             <!-- HONEYPOT -->
 
                             <div class="form-honeypot" aria-hidden="true">
@@ -701,6 +701,10 @@
                              SUBMIT
                         =================================================== -->
 
+                            <noscript>
+                                <p class="form-status error">Για την ασφαλή αποστολή αιτήματος απαιτείται JavaScript. Εναλλακτικά, επικοινώνησε με την Alice μέσω email.</p>
+                            </noscript>
+
                             <div class="booking-submit-area reveal">
                                 <div class="booking-submit-copy">
                                     <span> READY? </span>
@@ -716,6 +720,7 @@
                                     type="submit"
                                     class="booking-submit-button"
                                     id="bookingSubmitButton"
+                                    disabled
                                 >
                                     <span class="submit-button-text"> Send Lesson Request </span>
 
