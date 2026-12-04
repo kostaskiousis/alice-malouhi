@@ -1038,3 +1038,7 @@ Shared spacing tokens coordinate section padding, gutters, headings, card insets
 ## Custom iconography and reading progress
 
 Original inline SVG line icons are used for lesson steps, learning methods, pricing plans, profile facts, booking headings and confirmation details. All are decorative (aria-hidden, not focusable). A geometric ornament is rendered in CSS, and a shared reading progress line uses passive scroll events and requestAnimationFrame with ResizeObserver for dynamic content. No external icon libraries or image requests. Motion and the indicator respect reduced-motion preferences. Verify layout and progress behavior on real browsers.
+
+## Browser visual QA
+
+`tests/browser_qa.py` uses Chromium in CI with three viewport widths (320, 768, 1440 pixels) and both themes, captures screenshots of nine pages, checks header geometry, visible H1s, theme persistence, menu focus/keyboard, scroll progress and a mock booking/confirmation. External requests are intercepted, including the booking POST; no production database records are created. Google Fonts requests are blocked in this offline suite, so typography with actual downloaded fonts and screenshot review, other browsers, real-device and live integrations remain manual release checks. Screenshots are CI artifacts, retained seven days.
