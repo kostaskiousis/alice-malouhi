@@ -985,3 +985,9 @@ Final QA
 
 The existing booking backend is unchanged. Review the external booking provider before removing this legacy flow.
 Finalize canonical URLs, sitemap, privacy information, and hosting security headers before production.
+
+## Privacy policy — draft / release gate
+
+- `privacy.html` is a Greek-language draft linked from all page footers and the booking form; the legacy `privacy_accepted` field now represents acknowledgment of the notice, not marketing consent.
+- Before deployment: confirm the actual legal controller and contact details, lawful bases, retention/deletion schedule, minor-student policy, actual hosting/database/email providers, DPAs and transfer safeguards; review cookies and browser storage. Consider self-hosting Google Fonts with the applicable licences.
+- Update this notice and remove its draft banner/noindex only after approval and final Setmore/Stripe/video integration, provider configuration, and privacy review. Do not treat this draft as proof of GDPR compliance.
