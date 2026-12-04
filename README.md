@@ -1034,3 +1034,7 @@ The shared type system uses EB Garamond for editorial headings, Inter for Greek/
 ## Responsive layout rhythm
 
 Shared spacing tokens coordinate section padding, gutters, headings, card insets and grid gaps. Cards use responsive minimum heights rather than oversized blank surfaces; prices and CTAs have consistent spacing. The booking calendar and time slots use compact two-column layouts on phones, and the summary follows the form in document order on small screens. Desktop retains its sticky summary. The typography, palette, content, payment flow and motion behavior are unchanged. Verify narrow widths, 200% zoom, keyboard order, long Greek labels, both themes, and booking summary behavior in browser QA before launch.
+
+## Custom iconography and reading progress
+
+Original inline SVG line icons are used for lesson steps, learning methods, pricing plans, profile facts, booking headings and confirmation details. All are decorative (aria-hidden, not focusable). A geometric ornament is rendered in CSS, and a shared reading progress line uses passive scroll events and requestAnimationFrame with ResizeObserver for dynamic content. No external icon libraries or image requests. Motion and the indicator respect reduced-motion preferences. Verify layout and progress behavior on real browsers.
