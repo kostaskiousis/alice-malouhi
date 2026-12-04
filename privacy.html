@@ -21,6 +21,8 @@
         <meta name="robots" content="noindex, follow" />
 
         <link rel="icon" href="favicon.ico" type="image/x-icon" />
+        <meta name="theme-color" content="#f5eee5" />
+        <script src="assets/js/theme.js"></script>
         <link rel="stylesheet" href="style.css" />
         <script defer src="script.js"></script>
 
@@ -80,6 +82,11 @@
 
                         <span> → </span>
                     </a>
+
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Σκούρο θέμα" aria-pressed="false" title="Σκούρο θέμα" hidden>
+                        <svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg>
+                        <svg class="theme-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+                    </button>
 
                     <button
                         class="menu-toggle"
@@ -163,7 +170,7 @@
                 </section>
                 <section class="legal-section">
                     <h2>Cookies και αποθήκευση στον browser</h2>
-                    <p>Ο παρών κώδικας χρησιμοποιεί sessionStorage για την προσωρινή εμφάνιση στοιχείων επιβεβαίωσης του αιτήματος στην ίδια καρτέλα. Δεν έχει ενσωματωθεί κώδικας analytics ή διαφημιστικής παρακολούθησης στις ελεγμένες σελίδες. Οι τελικές υπηρεσίες φιλοξενίας, κρατήσεων και πληρωμών θα ελεγχθούν για cookies και άλλες τεχνολογίες αποθήκευσης πριν από τη δημοσίευση. Όπου απαιτείται συγκατάθεση, αυτή πρέπει να ζητείται πριν από τη χρήση μη αναγκαίων τεχνολογιών.</p>
+                    <p>Η επιλογή Light/Dark αποθηκεύεται τοπικά στον browser με το κλειδί alice-theme (μόνο η τιμή light ή dark) έως ότου αλλάξει ή διαγραφεί από τον χρήστη. Χρησιμοποιείται αποκλειστικά για την απομνημόνευση της επιλογής εμφάνισης. Ο παρών κώδικας χρησιμοποιεί sessionStorage για την προσωρινή εμφάνιση στοιχείων επιβεβαίωσης του αιτήματος στην ίδια καρτέλα. Δεν έχει ενσωματωθεί κώδικας analytics ή διαφημιστικής παρακολούθησης στις ελεγμένες σελίδες. Οι τελικές υπηρεσίες φιλοξενίας, κρατήσεων και πληρωμών θα ελεγχθούν για cookies και άλλες τεχνολογίες αποθήκευσης πριν από τη δημοσίευση. Όπου απαιτείται συγκατάθεση, αυτή πρέπει να ζητείται πριν από τη χρήση μη αναγκαίων τεχνολογιών.</p>
                 </section>
                 <section class="legal-section">
                     <h2>Τα δικαιώματά σου</h2>
