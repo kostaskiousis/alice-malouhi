@@ -37,7 +37,7 @@ function handleInitialHash() {
     }
 
     setTimeout(() => {
-        const headerOffset = 100;
+        const headerOffset = (document.querySelector(".site-header")?.offsetHeight || 96) + 16;
 
         const position = target.getBoundingClientRect().top + window.scrollY - headerOffset;
 
@@ -45,7 +45,7 @@ function handleInitialHash() {
             top: position,
             behavior: reducedMotion.matches ? "auto" : "smooth"
         });
-    }, reducedMotion.matches ? 0 : 450);
+    }, 0);
 }
 
 /* =========================================================
@@ -53,7 +53,7 @@ function handleInitialHash() {
 ========================================================= */
 
 const menuBackground = document.querySelectorAll(
-    ".skip-link, .brand-area, .header-book-button, main, footer"
+    ".skip-link, .brand-area, .header-book-button, .theme-toggle, main, footer"
 );
 const menuLinks = menuOverlay ? [...menuOverlay.querySelectorAll("a[href]")] : [];
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -63,27 +63,44 @@ function setMenuOpen(open, restoreFocus = true) {
         return;
     }
 
-    menuOverlay.classList.toggle("open", open);
     menuToggle.classList.toggle("open", open);
     document.body.classList.toggle("menu-open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Κλείσιμο μενού" : "Άνοιγμα μενού");
 
     if (open) {
-        menuOverlay.inert = false;
+        // Expose the overlay, remove its inert attribute, then isolate the background.
+        menuOverlay.removeAttribute("inert");
         menuOverlay.removeAttribute("aria-hidden");
-        menuLinks[0]?.focus({ preventScroll: true });
+        menuOverlay.classList.add("open");
+        menuBackground.forEach(element => {
+            if (!element.contains(menuOverlay) && !element.contains(menuToggle)) {
+                element.setAttribute("inert", "");
+            }
+        });
+        // The overlay is now displayed synchronously; visual animation is independent.
+        const firstLink = menuLinks[0];
+        if (firstLink) {
+            firstLink.focus({ preventScroll: true });
+            if (document.activeElement !== firstLink) {
+                requestAnimationFrame(() => {
+                    if (menuOverlay.classList.contains("open") &&
+                        document.activeElement === menuToggle) {
+                        firstLink.focus({ preventScroll: true });
+                    }
+                });
+            }
+        }
     } else {
+        // Restore focus before hiding an overlay that contains the active element.
         if (restoreFocus || menuOverlay.contains(document.activeElement)) {
             menuToggle.focus({ preventScroll: true });
         }
-        menuOverlay.inert = true;
+        menuOverlay.setAttribute("inert", "");
         menuOverlay.setAttribute("aria-hidden", "true");
+        menuOverlay.classList.remove("open");
+        menuBackground.forEach(element => element.removeAttribute("inert"));
     }
-
-    menuBackground.forEach((element) => {
-        element.inert = open;
-    });
 }
 
 function closeMenu() {
@@ -156,37 +173,8 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
     });
 }
 
-/* =========================================================
-   PAGE TRANSITIONS
-========================================================= */
-
-const pageLinks = document.querySelectorAll(".page-link");
-
-pageLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-        const href = link.getAttribute("href");
-
-        if (!href || href.startsWith("#")) {
-            return;
-        }
-
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
-            return;
-        }
-
-        if (link.target === "_blank") {
-            return;
-        }
-
-        event.preventDefault();
-
-        document.body.classList.add("page-leaving");
-
-        setTimeout(() => {
-            window.location.href = href;
-        }, reducedMotion.matches ? 0 : 180);
-    });
-});
+/* Page navigation is native. CSS cross-document view transitions are progressive
+   enhancement; unsupported browsers navigate immediately without a timer. */
 
 /* =========================================================
    SAME-PAGE LINKS
@@ -217,7 +205,8 @@ anchorLinks.forEach((link) => {
             target.setAttribute("tabindex", "-1");
         }
         target.focus({ preventScroll: true });
-        const targetPosition = target.getBoundingClientRect().top + window.scrollY - 100;
+        const headerOffset = (document.querySelector(".site-header")?.offsetHeight || 96) + 16;
+        const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerOffset;
 
         window.scrollTo({
             top: targetPosition,
@@ -293,3 +282,34 @@ window.addEventListener("pageshow", () => {
         setMenuOpen(false, false);
     }
 });
+
+/* Reading progress: no tracking, one update per animation frame. */
+const progressHeader = document.querySelector(".site-header");
+if (progressHeader) {
+    const track = document.createElement("div");
+    track.className = "scroll-progress";
+    track.setAttribute("aria-hidden", "true");
+    const fill = document.createElement("div");
+    fill.className = "scroll-progress-fill";
+    track.append(fill);
+    progressHeader.append(track);
+    let progressFrame = null;
+    const updateProgress = () => {
+        progressFrame = null;
+        const root = document.scrollingElement || document.documentElement;
+        const max = root.scrollHeight - root.clientHeight;
+        const fraction = max > 0 ? Math.max(0, Math.min(1, root.scrollTop / max)) : 0;
+        fill.style.transform = "scaleX(" + fraction + ")";
+    };
+    const scheduleProgress = () => {
+        if (progressFrame === null) progressFrame = requestAnimationFrame(updateProgress);
+    };
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", scheduleProgress);
+    window.addEventListener("pageshow", scheduleProgress);
+    if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(scheduleProgress);
+        observer.observe(document.body);
+    }
+    scheduleProgress();
+}

@@ -19,10 +19,10 @@ html {
 }
 
 body {
-    font-family: "Manrope", Arial, Helvetica, sans-serif;
+    font-family: var(--font-ui);
 
-    background: #f7f4ee;
-    color: #181818;
+    background: var(--cream);
+    color: var(--text);
 
     overflow-x: hidden;
 }
@@ -61,32 +61,43 @@ section {
 ====================================================== */
 
 :root {
-    --cream: #f7f4ee;
-    --cream-soft: #f1ece4;
-    --cream-dark: #e9e2d8;
+    --cream: #f5eee5;
+    --cream-soft: #eee3d7;
+    --cream-dark: #e5d7c8;
 
-    --dark: #111827;
-    --dark-soft: #1b2433;
+    --dark: #202b2a;
+    --dark-soft: #293836;
 
-    --text: #181818;
-    --muted: #77736d;
+    --text: #29302e;
+    --muted: #6a6158;
 
-    --brown: #c49a5a;
-    --brown-dark: #a87937;
-    --brown-light: #e3c9a6;
+    --brown: #b98a55;
+    --brown-dark: #80552f;
+    --brown-light: #e7c7a0;
 
     --white: #ffffff;
 
     --success: #55705c;
     --error: #9d4f48;
 
-    --border: rgba(17, 24, 39, 0.12);
+    --border: rgba(41, 48, 46, 0.16);
+    --ink: #29302e;
+    --ink-rgb: 41, 48, 46;
+    --header-rgb: 245, 238, 229;
+    --accent-text: #80552f;
+    --focus-ring: #80552f;
+    --on-accent: #202b2a;
+    --action: #202b2a;
+    --action-text: #ffffff;
+    --action-hover: #80552f;
+    color-scheme: light;
 
     --container: 1240px;
 
-    --font-ui: "Manrope", Arial, Helvetica, sans-serif;
+    --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
-    --font-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-editorial: "EB Garamond", Georgia, "Times New Roman", serif;
+    --font-arabic: "Noto Naskh Arabic", "Geeza Pro", Tahoma, serif;
 }
 
 /* ======================================================
@@ -177,12 +188,12 @@ body.page-leaving .page-transition {
 
     z-index: 1000;
 
-    background: rgba(247, 244, 238, 0.93);
+    background: rgba(var(--header-rgb), 0.93);
 
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 
-    border-bottom: 1px solid rgba(17, 24, 39, 0.07);
+    border-bottom: 1px solid rgba(var(--ink-rgb), 0.07);
 }
 
 body.menu-open .site-header {
@@ -260,7 +271,7 @@ body.menu-open .site-header {
 .brand:hover .brand-mark {
     transform: scale(1.07);
 
-    filter: drop-shadow(0 7px 15px rgba(196, 154, 90, 0.18));
+    filter: drop-shadow(0 7px 15px rgba(185, 138, 85, 0.18));
 }
 
 /* ======================================================
@@ -268,7 +279,7 @@ body.menu-open .site-header {
 ====================================================== */
 
 .brand-text {
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -348,13 +359,13 @@ body.menu-open .header-book-button {
 }
 
 .chapter-header-link:hover {
-    color: var(--dark);
+    color: var(--ink);
 
     transform: translateX(3px);
 }
 
 .chapter-divider {
-    color: rgba(17, 24, 39, 0.19);
+    color: rgba(var(--ink-rgb), 0.19);
 
     font-family: var(--font-editorial);
 
@@ -464,7 +475,7 @@ body.menu-open .header-book-button {
     width: 28px;
     height: 1.5px;
 
-    background: var(--dark);
+    background: var(--ink);
 
     transition:
         transform 0.3s ease,
@@ -656,9 +667,9 @@ body.menu-open .header-book-button {
 }
 
 .button-secondary {
-    border: 1px solid rgba(17, 24, 39, 0.18);
+    border: 1px solid rgba(var(--ink-rgb), 0.18);
 
-    color: var(--dark);
+    color: var(--ink);
 }
 
 .button-secondary:hover {
@@ -701,7 +712,7 @@ body.menu-open .header-book-button {
     inset: 0;
 
     background:
-        radial-gradient(circle at 80% 38%, rgba(196, 154, 90, 0.12), transparent 31%),
+        radial-gradient(circle at 80% 38%, rgba(185, 138, 85, 0.12), transparent 31%),
         radial-gradient(circle at 8% 88%, rgba(227, 201, 166, 0.18), transparent 30%);
 }
 
@@ -766,7 +777,7 @@ body.menu-open .header-book-button {
 .language-hero h1 {
     max-width: 900px;
 
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-ui);
 
@@ -782,7 +793,7 @@ body.menu-open .header-book-button {
 .language-hero h1 span {
     display: block;
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .language-hero-intro {
@@ -887,9 +898,9 @@ body.menu-open .header-book-button {
 
     flex-direction: column;
 
-    border: 1px solid rgba(17, 24, 39, 0.09);
+    border: 1px solid rgba(var(--ink-rgb), 0.09);
 
-    box-shadow: 0 28px 70px rgba(17, 24, 39, 0.08);
+    box-shadow: 0 28px 70px rgba(var(--ink-rgb), 0.08);
 
     transition:
         transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
@@ -897,7 +908,7 @@ body.menu-open .header-book-button {
 }
 
 .editorial-language-card:hover {
-    box-shadow: 0 35px 85px rgba(17, 24, 39, 0.15);
+    box-shadow: 0 35px 85px rgba(var(--ink-rgb), 0.15);
 }
 
 .editorial-arabic-card {
@@ -926,7 +937,7 @@ body.menu-open .header-book-button {
 }
 
 .editorial-arabic-card .editorial-card-top {
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .editorial-card-language {
@@ -1043,7 +1054,7 @@ body.menu-open .header-book-button {
 }
 
 .home-next-arrow {
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 23px;
 }
@@ -1090,7 +1101,7 @@ body.menu-open .header-book-button {
 }
 
 .home-section-heading h2 {
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -1106,7 +1117,7 @@ body.menu-open .header-book-button {
 .home-section-heading h2 span {
     display: block;
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .home-section-heading p {
@@ -1162,7 +1173,7 @@ body.menu-open .header-book-button {
 .course-card:hover {
     transform: translateY(-8px);
 
-    box-shadow: 0 30px 70px rgba(17, 24, 39, 0.12);
+    box-shadow: 0 30px 70px rgba(var(--ink-rgb), 0.12);
 }
 
 .arabic-course {
@@ -1298,7 +1309,7 @@ body.menu-open .header-book-button {
 }
 
 .course-link strong {
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 22px;
 }
@@ -1328,7 +1339,7 @@ body.menu-open .header-book-button {
 .statement-small {
     padding-top: 13px;
 
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 8px;
     font-weight: 600;
@@ -1369,7 +1380,7 @@ body.menu-open .header-book-button {
 
     gap: 1px;
 
-    background: rgba(17, 24, 39, 0.12);
+    background: rgba(var(--ink-rgb), 0.12);
 }
 
 .step-card {
@@ -1387,7 +1398,7 @@ body.menu-open .header-book-button {
 }
 
 .step-card h3 {
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -1456,7 +1467,7 @@ body.menu-open .header-book-button {
 }
 
 .pricing-mini-price {
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -1480,7 +1491,7 @@ body.menu-open .header-book-button {
 }
 
 .pricing-mini-popular .pricing-mini-name {
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .pricing-mini-popular .pricing-mini-price {
@@ -1501,7 +1512,7 @@ body.menu-open .header-book-button {
 
     background: var(--brown);
 
-    color: var(--dark);
+    color: var(--ink);
 
     font-size: 7px;
     font-weight: 700;
@@ -1567,7 +1578,7 @@ body.menu-open .header-book-button {
 .teacher-label {
     border-color: rgba(255, 255, 255, 0.13);
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .teacher-grid {
@@ -1709,7 +1720,7 @@ body.menu-open .header-book-button {
 
 .home-contact-title h2,
 .contact-title h2 {
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -1726,7 +1737,7 @@ body.menu-open .header-book-button {
 .contact-title h2 span {
     display: block;
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .home-contact-title p {
@@ -1788,7 +1799,7 @@ body.menu-open .header-book-button {
 
     transform: translateY(-50%);
 
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 21px;
 }
@@ -1820,7 +1831,7 @@ body.menu-open .header-book-button {
 
     border-bottom: 1px solid rgba(255, 255, 255, 0.13);
 
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 9px;
     font-weight: 600;
@@ -1940,7 +1951,7 @@ body.menu-open .header-book-button {
 }
 
 .choice-arrow {
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 25px;
 }
@@ -1978,7 +1989,7 @@ body.menu-open .header-book-button {
 
     margin-bottom: 40px;
 
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 9px;
     font-weight: 600;
@@ -2047,7 +2058,7 @@ body.menu-open .header-book-button {
 
     margin-bottom: 30px;
 
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 8px;
 
@@ -2151,7 +2162,7 @@ body.menu-open .header-book-button {
 
     background: var(--brown);
 
-    color: var(--dark);
+    color: var(--ink);
 
     font-size: 12px;
     font-weight: 600;
@@ -2180,7 +2191,7 @@ body.menu-open .header-book-button {
 }
 
 .method-heading h2 {
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -2196,7 +2207,7 @@ body.menu-open .header-book-button {
 .method-heading h2 span {
     display: block;
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .method-heading p {
@@ -2232,7 +2243,7 @@ body.menu-open .header-book-button {
 }
 
 .method-card h3 {
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -2312,7 +2323,7 @@ body.menu-open .header-book-button {
 }
 
 .course-contact-actions small {
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 7px;
 
@@ -2335,7 +2346,7 @@ body.menu-open .header-book-button {
 
     transform: translateY(-50%);
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 /* ======================================================
@@ -2467,7 +2478,7 @@ body.menu-open .header-book-button {
 
     background: var(--brown);
 
-    color: var(--dark);
+    color: var(--ink);
 
     font-size: 7px;
     font-weight: 700;
@@ -2488,7 +2499,7 @@ body.menu-open .header-book-button {
 }
 
 .pricing-card-popular .pricing-card-top {
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .pricing-card-title {
@@ -2596,7 +2607,7 @@ body.menu-open .header-book-button {
 .pricing-button-light {
     background: var(--brown);
 
-    color: var(--dark);
+    color: var(--ink);
 }
 
 /* ======================================================
@@ -2626,7 +2637,7 @@ body.menu-open .header-book-button {
 
     border-bottom: 1px solid rgba(255, 255, 255, 0.13);
 
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 9px;
     font-weight: 600;
@@ -2799,7 +2810,7 @@ body.menu-open .header-book-button {
 
     background: var(--cream);
 
-    color: var(--dark);
+    color: var(--ink);
 }
 
 .education-section {
@@ -2807,7 +2818,7 @@ body.menu-open .header-book-button {
 
     background: var(--cream-dark);
 
-    color: var(--dark);
+    color: var(--ink);
 }
 
 .section-title-grid {
@@ -2833,7 +2844,7 @@ body.menu-open .header-book-button {
 .section-title-grid h2 span {
     display: block;
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .section-title-grid > p {
@@ -2877,7 +2888,7 @@ body.menu-open .header-book-button {
 
     margin-top: 12px;
 
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 12px;
 }
@@ -2955,7 +2966,7 @@ body.menu-open .header-book-button {
 }
 
 .education-dark .education-year {
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .language-stack {
@@ -3034,7 +3045,7 @@ body.menu-open .header-book-button {
 }
 
 .training-featured .training-year {
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .training-card h3 {
@@ -3156,7 +3167,7 @@ body.menu-open .header-book-button {
 }
 
 .contact-section .contact-links small {
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 /* ======================================================
@@ -3308,7 +3319,7 @@ body.menu-open .header-book-button {
 .form-step-heading h2 {
     max-width: 700px;
 
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -3425,7 +3436,7 @@ body.menu-open .header-book-button {
 
     background: var(--brown);
 
-    color: var(--dark);
+    color: var(--ink);
 
     opacity: 0;
 }
@@ -3503,7 +3514,7 @@ body.menu-open .header-book-button {
 
 .booking-package-featured small,
 .booking-package-featured em {
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .booking-package-featured p {
@@ -3538,7 +3549,7 @@ body.menu-open .header-book-button {
 
     background: var(--brown);
 
-    color: var(--dark);
+    color: var(--ink);
 
     opacity: 0;
 }
@@ -3591,7 +3602,7 @@ body.menu-open .header-book-button {
 
     border: 0;
 
-    border-bottom: 1px solid rgba(17, 24, 39, 0.18);
+    border-bottom: 1px solid rgba(var(--ink-rgb), 0.18);
 
     border-radius: 0;
 
@@ -3599,7 +3610,7 @@ body.menu-open .header-book-button {
 
     background: transparent;
 
-    color: var(--dark);
+    color: var(--ink);
 
     font-size: 14px;
 }
@@ -3711,7 +3722,7 @@ body.menu-open .header-book-button {
 }
 
 .calendar-date-number {
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -3740,7 +3751,7 @@ body.menu-open .header-book-button {
 }
 
 .calendar-option input:checked + .calendar-card .calendar-month {
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 /* ======================================================
@@ -3880,7 +3891,7 @@ body.menu-open .header-book-button {
 
     color: var(--white);
 
-    box-shadow: 0 30px 80px rgba(17, 24, 39, 0.15);
+    box-shadow: 0 30px 80px rgba(var(--ink-rgb), 0.15);
 }
 
 .summary-header {
@@ -3894,7 +3905,7 @@ body.menu-open .header-book-button {
 
     margin-bottom: 10px;
 
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 7px;
 
@@ -4015,7 +4026,7 @@ body.menu-open .header-book-button {
 
     gap: 10px;
 
-    background: rgba(196, 154, 90, 0.08);
+    background: rgba(185, 138, 85, 0.08);
 }
 
 .summary-notice-dot {
@@ -4211,7 +4222,7 @@ body.menu-open .header-book-button {
 }
 
 .booking-direct-links small {
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 7px;
 
@@ -4226,7 +4237,7 @@ body.menu-open .header-book-button {
 
     transform: translateY(-50%);
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 /* ======================================================
@@ -4298,11 +4309,11 @@ body.menu-open .header-book-button {
 .confirmation-script {
     font-size: clamp(46px, 5vw, 74px);
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .confirmation-heading h1 {
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -4318,13 +4329,13 @@ body.menu-open .header-book-button {
 .confirmation-heading h1 span {
     display: block;
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 .confirmation-intro p:first-child {
     margin-bottom: 25px;
 
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -4441,7 +4452,7 @@ body.menu-open .header-book-button {
 }
 
 .confirmation-detail strong {
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -4476,7 +4487,7 @@ body.menu-open .header-book-button {
 .confirmation-next h2 {
     margin-top: 20px;
 
-    color: var(--dark);
+    color: var(--ink);
 
     font-family: var(--font-editorial);
 
@@ -4492,7 +4503,7 @@ body.menu-open .header-book-button {
 .confirmation-next h2 strong {
     display: block;
 
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-weight: 500;
 }
@@ -4533,7 +4544,7 @@ body.menu-open .header-book-button {
 }
 
 .confirmation-secondary-button {
-    color: var(--dark);
+    color: var(--ink);
 
     border: 1px solid var(--border);
 }
@@ -4561,7 +4572,7 @@ body.menu-open .header-book-button {
 }
 
 .confirmation-contact-grid > div:first-child > span {
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 8px;
 
@@ -4599,7 +4610,7 @@ body.menu-open .header-book-button {
 }
 
 .confirmation-contact-links small {
-    color: var(--brown);
+    color: var(--accent-text);
 
     font-size: 7px;
 
@@ -4614,7 +4625,7 @@ body.menu-open .header-book-button {
 
     transform: translateY(-50%);
 
-    color: var(--brown);
+    color: var(--accent-text);
 }
 
 /* ======================================================
@@ -4654,7 +4665,7 @@ body.menu-open .header-book-button {
 ====================================================== */
 
 .home-page .site-header {
-    box-shadow: 0 10px 40px rgba(17, 24, 39, 0.025);
+    box-shadow: 0 10px 40px rgba(var(--ink-rgb), 0.025);
 }
 
 .home-page .language-hero {
@@ -4680,7 +4691,7 @@ body.menu-open .header-book-button {
         90deg,
         transparent 0,
         transparent 49.94%,
-        rgba(17, 24, 39, 0.035) 50%,
+        rgba(var(--ink-rgb), 0.035) 50%,
         transparent 50.06%,
         transparent 100%
     );
@@ -4688,7 +4699,7 @@ body.menu-open .header-book-button {
 
 .home-page .hero-background {
     background:
-        radial-gradient(circle at 75% 43%, rgba(196, 154, 90, 0.15), transparent 29%),
+        radial-gradient(circle at 75% 43%, rgba(185, 138, 85, 0.15), transparent 29%),
         radial-gradient(circle at 8% 88%, rgba(227, 201, 166, 0.2), transparent 29%),
         linear-gradient(180deg, rgba(255, 255, 255, 0.15), transparent 42%);
 }
@@ -4777,8 +4788,8 @@ body.menu-open .header-book-button {
     border: 1px solid rgba(227, 201, 166, 0.15);
 
     box-shadow:
-        0 34px 90px rgba(17, 24, 39, 0.15),
-        0 8px 22px rgba(17, 24, 39, 0.08);
+        0 34px 90px rgba(var(--ink-rgb), 0.15),
+        0 8px 22px rgba(var(--ink-rgb), 0.08);
 }
 
 .home-page .editorial-arabic-only-card::before {
@@ -4798,7 +4809,7 @@ body.menu-open .header-book-button {
 .home-page .editorial-arabic-only-card:hover {
     transform: translate(-50%, calc(-50% - 10px));
 
-    box-shadow: 0 42px 100px rgba(17, 24, 39, 0.18);
+    box-shadow: 0 42px 100px rgba(var(--ink-rgb), 0.18);
 }
 
 .home-page .editorial-card-language {
@@ -4865,7 +4876,7 @@ body.menu-open .header-book-button {
 
     transform: translateY(-6px);
 
-    box-shadow: 0 24px 55px rgba(17, 24, 39, 0.09);
+    box-shadow: 0 24px 55px rgba(var(--ink-rgb), 0.09);
 }
 
 .home-page .teacher-section {
@@ -5442,13 +5453,13 @@ body.menu-open .header-book-button {
 ====================================================== */
 
 :focus-visible {
-    outline: 3px solid #8a5a27;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 4px;
 }
 
 .menu-overlay :focus-visible,
 .menu-toggle.open:focus-visible {
-    outline-color: #e3c9a6;
+    outline-color: #e7c7a0;
 }
 
 .skip-link {
@@ -5479,7 +5490,7 @@ body.menu-open .header-book-button {
 .calendar-option input:focus-visible + span,
 .time-slot input:focus-visible + span,
 .privacy-checkbox input:focus-visible + .privacy-box {
-    outline: 3px solid #8a5a27;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 3px;
 }
 
@@ -5492,20 +5503,974 @@ body.menu-open .header-book-button {
 
 /* LEGAL PAGES */
 .legal-main { padding: clamp(140px, 16vw, 190px) 0 90px; }
-.legal-document { max-width: 800px; color: var(--dark); overflow-wrap: anywhere; }
+.legal-document { max-width: 800px; color: var(--ink); overflow-wrap: anywhere; }
 .legal-heading { margin-bottom: 40px; }
-.legal-eyebrow { color: #825922; font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+.legal-eyebrow { color: var(--accent-text); font-size: 11px; font-weight: 700; letter-spacing: 2px; }
 .legal-heading h1 { font-family: var(--font-editorial); font-weight: 500; font-size: clamp(48px, 8vw, 86px); line-height: 1.05; margin: 15px 0; }
-.legal-heading h1 span { color: #825922; }
+.legal-heading h1 span { color: var(--accent-text); }
 .legal-document p, .legal-document li { font-size: 15px; line-height: 1.85; }
 .legal-section { padding: 28px 0; border-top: 1px solid var(--border); }
 .legal-section h2 { font-family: var(--font-editorial); font-size: clamp(27px, 4vw, 38px); line-height: 1.2; margin-bottom: 14px; }
 .legal-section p + p { margin-top: 12px; }
 .legal-section ul { padding-inline-start: 22px; margin-bottom: 12px; }
 .legal-document a, .legal-form-link a, .legal-footer-links a { text-decoration: underline; text-underline-offset: 3px; }
-.legal-draft { border: 1px solid var(--border); border-left: 3px solid #825922; padding: 18px; margin-bottom: 28px; background: var(--cream-soft); }
+.legal-draft { border: 1px solid var(--border); border-left: 3px solid var(--accent-text); padding: 18px; margin-bottom: 28px; background: var(--cream-soft); }
 .legal-end { margin-top: 32px; }
 .legal-footer-links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; }
 .about-footer .legal-footer-links a { color: var(--white); }
 .footer-inner { flex-wrap: wrap; }
-.legal-form-link { margin: 12px 0 0 42px; font-size: 13px; line-height: 1.5; color: var(--dark); }
+.legal-form-link { margin: 12px 0 0 42px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+
+/* LIGHT / DARK THEME — shared tokens and controls */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --cream: #202928;
+    --cream-soft: #293432;
+    --cream-dark: #26302e;
+    --dark: #15201f;
+    --dark-soft: #22302e;
+    --text: #f0e8df;
+    --ink: #f0e8df;
+    --ink-rgb: 240, 232, 223;
+    --header-rgb: 32, 41, 40;
+    --muted: #c3b9ad;
+    --brown: #d3a773;
+    --brown-dark: #e1b987;
+    --brown-light: #f0d2ac;
+    --accent-text: #e1b987;
+    --focus-ring: #e1b987;
+    --border: rgba(240, 232, 223, 0.22);
+    --success: #a7d6b3;
+    --error: #f2a59e;
+    --action: #d3a773;
+    --action-text: #15201f;
+    --action-hover: #e7c7a0;
+}
+
+/* Existing editorial dark surfaces stay dark in both modes. */
+.menu-overlay, .editorial-arabic-card, .arabic-course, .language-statement,
+.pricing-mini-popular, .teacher-section, .courses-page-hero, .course-choice,
+.arabic-lesson-section, .course-contact-section, .pricing-page-hero,
+.pricing-card-popular, .about-page-hero, .profile-fact, .education-dark,
+.training-featured, .skills-section, .contact-section, .booking-hero,
+.language-option-inner, .booking-package-featured, .booking-summary,
+.booking-direct-section, .confirmation-reference, .confirmation-contact,
+.about-footer {
+    --accent-text: #e7c7a0;
+    --brown-dark: #e7c7a0;
+    --muted: #d0c4b8;
+    --ink: #f5eee5;
+    --ink-rgb: 245, 238, 229;
+    --border: rgba(245, 238, 229, 0.22);
+}
+
+.pricing-mini-badge, .popular-ribbon, .lesson-primary-link,
+.pricing-button-light, .option-check, .package-check {
+    color: var(--on-accent);
+}
+
+.header-book-button, .button-primary, .book-primary-link,
+.pricing-button:not(.pricing-button-light), .booking-submit-button,
+.confirmation-primary-button {
+    background: var(--action);
+    color: var(--action-text);
+}
+.header-book-button:hover, .header-book-button.active, .button-primary:hover,
+.book-primary-link:hover, .pricing-button:not(.pricing-button-light):hover,
+.booking-submit-button:hover:not(:disabled), .confirmation-primary-button:hover {
+    background: var(--action-hover);
+    color: var(--action-text);
+}
+:root[data-theme="dark"] .goal-option input:checked + span,
+:root[data-theme="dark"] .calendar-option input:checked + .calendar-card,
+:root[data-theme="dark"] .time-slot input:checked + span,
+:root[data-theme="dark"] .privacy-checkbox input:checked + .privacy-box {
+    border-color: var(--brown);
+    background: var(--action);
+    color: var(--action-text);
+}
+:root[data-theme="dark"] .calendar-option input:checked + .calendar-card :is(.calendar-day, .calendar-date-number, .calendar-month) {
+    color: var(--action-text);
+}
+:root[data-theme="dark"] .form-field select option {
+    background: var(--cream-soft);
+    color: var(--ink);
+}
+:root[data-theme="dark"] .site-header .brand-mark {
+    filter: brightness(1.35);
+}
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+.theme-toggle[hidden], .theme-sun, :root[data-theme="dark"] .theme-moon { display: none; }
+:root[data-theme="dark"] .theme-sun { display: block; }
+.theme-toggle:hover { border-color: var(--brown); color: var(--accent-text); }
+body.menu-open .theme-toggle { opacity: 0; pointer-events: none; }
+@media (max-width: 760px) {
+    .header-actions { gap: 6px; }
+    .navbar { gap: 8px; }
+    .brand { gap: 8px; }
+}
+@media (max-width: 380px) {
+    .brand-text { font-size: 17px; }
+    .brand-mark { width: 40px; height: 40px; }
+    .menu-toggle { width: 44px; }
+}
+
+/* ======================================================
+   EDITORIAL MOTION & MICRO-INTERACTIONS
+   No runtime animation library or external assets.
+====================================================== */
+:root {
+    --ease-editorial: cubic-bezier(.22, 1, .36, 1);
+    --ease-soft: cubic-bezier(.2, .65, .3, 1);
+    --motion-fast: 180ms;
+    --motion-medium: 320ms;
+    --motion-reveal: 560ms;
+}
+
+/* Same-origin cross-document navigation. Unsupported browsers use native links. */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+    ::view-transition-old(root) {
+        animation: editorial-page-out 200ms var(--ease-soft) both;
+    }
+    ::view-transition-new(root) {
+        animation: editorial-page-in 300ms var(--ease-editorial) both;
+    }
+}
+@keyframes editorial-page-out {
+    to { opacity: 0; }
+}
+@keyframes editorial-page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Theme colors animate only on explicit theme change, never initial load. */
+:root.theme-changing :is(body, .site-header, main, section, article, .footer,
+    .brand-text, .menu-toggle span, .theme-toggle, .editorial-language-card,
+    .course-card, .step-card, .method-card, .pricing-card, .pricing-mini-card,
+    .education-card, .training-card, .booking-package-inner, .language-option-inner,
+    .calendar-card, .time-slot > span, .goal-option > span, .booking-summary,
+    .confirmation-detail, .legal-draft, input, select, textarea, h1, h2, h3, p, a, button, small, strong) {
+    transition: background-color var(--motion-medium) var(--ease-soft),
+        color var(--motion-medium) var(--ease-soft),
+        border-color var(--motion-medium) var(--ease-soft),
+        box-shadow var(--motion-medium) var(--ease-soft),
+        opacity var(--motion-fast) ease,
+        transform var(--motion-medium) var(--ease-editorial);
+}
+
+/* Polished menu and light/dark switch. Keep all links focusable. */
+.menu-overlay {
+    transition: opacity 320ms var(--ease-soft), visibility 320ms,
+        transform 420ms var(--ease-editorial);
+}
+.menu-overlay.open .overlay-nav a {
+    animation: editorial-menu-in 380ms var(--ease-editorial) both;
+    animation-delay: calc(var(--menu-order, 0) * 28ms);
+}
+.overlay-nav a:nth-child(2) { --menu-order: 1; }
+.overlay-nav a:nth-child(3) { --menu-order: 2; }
+.overlay-nav a:nth-child(4) { --menu-order: 3; }
+.overlay-nav a:nth-child(5) { --menu-order: 4; }
+.overlay-nav a:nth-child(6) { --menu-order: 5; }
+.overlay-nav a:nth-child(7) { --menu-order: 6; }
+.overlay-nav a:nth-child(8) { --menu-order: 7; }
+.menu-overlay.open .overlay-nav a:focus-visible { animation: none; }
+@keyframes editorial-menu-in {
+    from { opacity: .65; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.theme-toggle {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    transition: background-color var(--motion-fast), border-color var(--motion-fast),
+        color var(--motion-fast), transform var(--motion-medium) var(--ease-editorial);
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle :is(.theme-sun, .theme-moon) {
+    display: block;
+    grid-area: 1 / 1;
+    transition: opacity 220ms ease, transform var(--motion-medium) var(--ease-editorial);
+}
+.theme-toggle .theme-sun { opacity: 0; transform: rotate(-35deg) scale(.65); }
+.theme-toggle .theme-moon { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-toggle .theme-sun { display: block; opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-toggle .theme-moon { display: block; opacity: 0; transform: rotate(35deg) scale(.65); }
+
+/* Light passes across CTAs; press feedback is subtle. */
+:is(.header-book-button, .button, .book-primary-link, .lesson-primary-link,
+    .lesson-secondary-link, .pricing-button, .booking-submit-button,
+    .confirmation-primary-button, .confirmation-secondary-button) {
+    background-image: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.14) 47%, transparent 70%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    background-repeat: no-repeat;
+    transition: background-color var(--motion-fast) ease, background-position 650ms var(--ease-editorial),
+        color var(--motion-fast) ease, border-color var(--motion-fast) ease,
+        box-shadow var(--motion-medium) var(--ease-editorial), transform var(--motion-medium) var(--ease-editorial);
+}
+:is(.header-book-button, .book-primary-link, .lesson-primary-link, .pricing-button,
+    .confirmation-primary-button, .confirmation-secondary-button) > span,
+:is(.course-link, .teacher-link) > strong, .button-arrow, .submit-button-arrow {
+    display: inline-block;
+    transition: transform var(--motion-medium) var(--ease-editorial);
+}
+:is(.button, .header-book-button, .book-primary-link, .lesson-primary-link,
+    .lesson-secondary-link, .pricing-button, .booking-submit-button,
+    .confirmation-primary-button, .confirmation-secondary-button):not(:disabled):active {
+    transform: translateY(1px) scale(.98);
+}
+:is(.theme-toggle, .menu-toggle):active { scale: .94; }
+
+.reveal {
+    transition-duration: var(--motion-reveal);
+    transition-timing-function: var(--ease-editorial);
+}
+.reveal.reveal-pending { transform: translateY(20px); }
+.reveal.reveal-pending:focus-within { opacity: 1; transform: none; transition-duration: 0ms; }
+
+/* Refined borders, surface depth, and interactive form feedback. */
+:is(.pricing-card, .pricing-mini-card, .step-card, .method-card, .education-card,
+    .training-card, .profile-fact, .confirmation-detail, .booking-package-inner,
+    .language-option-inner, .calendar-card, .goal-option > span, .time-slot > span,
+    .privacy-box) {
+    transition: transform var(--motion-medium) var(--ease-editorial),
+        opacity var(--motion-reveal) var(--ease-editorial),
+        border-color var(--motion-fast) ease, background-color var(--motion-medium) ease,
+        color var(--motion-fast) ease, box-shadow var(--motion-medium) var(--ease-editorial);
+}
+:is(.option-check, .package-check) { transition: opacity var(--motion-fast), transform var(--motion-medium) var(--ease-editorial); }
+.language-option input:checked + .language-option-inner .option-check,
+.booking-package-option input:checked + .booking-package-inner .package-check { animation: editorial-check 320ms var(--ease-editorial); }
+@keyframes editorial-check {
+    from { scale: .7; }
+    to { scale: 1; }
+}
+:is(.language-option, .booking-package-option, .calendar-option, .goal-option, .time-slot) input:checked + span {
+    box-shadow: inset 0 0 0 1px var(--brown);
+}
+.form-field :is(input, select, textarea) {
+    transition: border-color var(--motion-fast), background-color var(--motion-fast), box-shadow var(--motion-fast);
+}
+.form-field :is(input, select, textarea):focus-visible {
+    box-shadow: 0 4px 0 -2px var(--brown);
+}
+.legal-document a, .legal-form-link a, .legal-footer-links a { transition: color var(--motion-fast); }
+:is(.legal-document, .legal-form-link, .legal-footer-links) a:hover { color: var(--accent-text); }
+
+/* Quiet geometric ornament in the hero; purely decorative, no new requests. */
+.home-page .hero-background::after {
+    content: "";
+    position: absolute;
+    inset: 14% 5% 12% 52%;
+    pointer-events: none;
+    opacity: .34;
+    background-image: repeating-linear-gradient(45deg, transparent 0 21px, rgba(185,138,85,.12) 21px 22px, transparent 22px 43px),
+        repeating-linear-gradient(-45deg, transparent 0 21px, rgba(185,138,85,.12) 21px 22px, transparent 22px 43px);
+    mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    :is(.header-book-button, .button, .book-primary-link, .lesson-primary-link,
+        .lesson-secondary-link, .pricing-button, .booking-submit-button,
+        .confirmation-primary-button, .confirmation-secondary-button):not(:disabled):hover {
+        background-position: 0 0;
+        box-shadow: 0 8px 24px rgba(0,0,0,.12);
+        transform: translateY(-2px);
+    }
+    :is(.header-book-button, .book-primary-link, .lesson-primary-link, .pricing-button,
+        .confirmation-primary-button, .confirmation-secondary-button):hover > span,
+    :is(.course-link, .teacher-link):hover > strong, .button:hover .button-arrow,
+    .booking-submit-button:not(:disabled):hover .submit-button-arrow { transform: translateX(4px); }
+    :is(.pricing-card, .pricing-mini-card, .step-card, .method-card, .education-card,
+        .training-card, .profile-fact, .confirmation-detail):not(.reveal-pending):hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(0,0,0,.1);
+    }
+    :is(.language-option, .booking-package-option, .calendar-option, .goal-option, .time-slot)
+        input:not(:disabled) + span:hover {
+        border-color: var(--brown);
+        transform: translateY(-2px);
+    }
+    .theme-toggle:hover { transform: rotate(-8deg); }
+}
+@media (max-width: 760px) {
+    .home-page .hero-background::after { inset: 30% 0 5% 20%; opacity: .22; }
+}
+
+/* No intentional motion for users who opt out. */
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+    :root { --motion-fast: 0ms; --motion-medium: 0ms; --motion-reveal: 0ms; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+    }
+    .reveal.reveal-pending { opacity: 1; transform: none; }
+    :is(.button, .header-book-button, .book-primary-link, .lesson-primary-link,
+        .lesson-secondary-link, .pricing-button, .booking-submit-button,
+        .confirmation-primary-button, .confirmation-secondary-button,
+        .pricing-card, .pricing-mini-card, .step-card, .method-card, .education-card,
+        .training-card, .profile-fact, .confirmation-detail, .theme-toggle):is(:hover, :active) {
+        transform: none !important;
+        scale: 1 !important;
+    }
+    :is(.language-option, .booking-package-option, .calendar-option, .goal-option, .time-slot)
+        input + span:hover { transform: none !important; }
+}
+
+/* ======================================================
+   EDITORIAL TYPOGRAPHY
+   Greek / Latin / Arabic, readable across both themes.
+====================================================== */
+body {
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 400;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+}
+:where(h1, h2, h3, h4) {
+    font-kerning: normal;
+    overflow-wrap: break-word;
+}
+.brand-text {
+    font-family: var(--font-editorial);
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1.12;
+}
+.home-page .language-hero h1 {
+    font-family: var(--font-editorial);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    font-size: clamp(56px, 6.7vw, 106px);
+}
+.language-hero h1 span,
+.courses-page-heading h1 span,
+.pricing-page-hero h1 span,
+.booking-hero h1 span,
+.confirmation-heading h1 span,
+.legal-heading h1 span {
+    font-style: italic;
+}
+:is(.courses-page-heading, .about-page-title, .pricing-page-hero, .booking-hero, .confirmation-heading) h1 {
+    line-height: .96;
+    letter-spacing: -.035em;
+}
+:is(.home-section-heading, .teacher-title, .home-contact-title, .contact-title,
+    .lesson-heading, .method-heading, .section-title-grid, .skills-title, .confirmation-next) h2,
+.course-contact-grid h2, .booking-direct-section h2 {
+    line-height: 1.02;
+    letter-spacing: -.03em;
+}
+.course-language h3, .step-card h3, .method-card h3, .training-card h3,
+.lesson-main-copy h3, .pricing-card-title h2 {
+    line-height: 1.12;
+    letter-spacing: -.02em;
+}
+.form-step-heading h2 {
+    line-height: 1.18;
+    letter-spacing: -.018em;
+    font-size: clamp(32px, 3.8vw, 54px);
+}
+.legal-heading h1 { line-height: 1.1; letter-spacing: -.025em; }
+.legal-section h2 { line-height: 1.25; }
+:is([lang="ar"], .arabic-script, .lesson-arabic, .editorial-arabic-script) {
+    font-family: var(--font-arabic);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.65;
+    direction: rtl;
+    unicode-bidi: isolate;
+    text-transform: none;
+}
+.editorial-card-language .editorial-arabic-script,
+.language-option-inner em[lang="ar"] {
+    font-family: var(--font-arabic);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.6;
+}
+:is(.language-hero-intro, .course-description, .teacher-content > p,
+    .home-contact-title p, .lesson-main-copy p, .method-heading p,
+    .about-description p, .experience-info p, .section-title-grid > p,
+    .booking-intro p:last-child, .confirmation-intro p:last-child,
+    .confirmation-next-copy p, .course-contact-grid > div > p,
+    .courses-page-copy p:last-child, .legal-document p, .legal-document li) {
+    font-size: 15px;
+    line-height: 1.8;
+}
+.home-page .language-hero-intro { font-size: 16px; line-height: 1.8; }
+:is(.step-card p, .pricing-mini-card p, .pricing-card-title p, .pricing-preview-footer p,
+    .lesson-feature p, .method-card p, .education-card p, .booking-package-inner p,
+    .booking-submit-copy p, .package-form-note, .availability-note, .privacy-copy small,
+    .summary-notice p, .form-status) {
+    font-size: 13px;
+    line-height: 1.7;
+}
+:is(.button, .header-book-button, .book-primary-link, .lesson-primary-link,
+    .lesson-secondary-link, .pricing-button, .booking-submit-button,
+    .confirmation-primary-button, .confirmation-secondary-button) {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: -.01em;
+}
+.header-book-button { font-size: 12px; }
+:is(.hero-eyebrow, .home-section-label, .course-page-label, .booking-label,
+    .pricing-page-label, .page-chapter-label, .form-step-heading > span,
+    .pricing-card-top, .legal-eyebrow) {
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: .13em;
+}
+.chapter-header-link { letter-spacing: .09em; }
+.form-field label { font-size: 12px; letter-spacing: .04em; line-height: 1.5; }
+.form-field :is(input, select, textarea) {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.5;
+}
+:is(.goal-option span, .privacy-copy strong, .summary-row span, .summary-row strong,
+    .summary-student > span, .calendar-day, .calendar-month, .pricing-details span,
+    .booking-package-inner small, .language-option-inner small,
+    .confirmation-detail small, .confirmation-reference small) {
+    font-size: 12px;
+    line-height: 1.5;
+}
+:is(.pricing-price strong, .pricing-mini-price, .summary-price strong,
+    .calendar-date-number, .time-slot > span, .confirmation-reference strong) {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.footer-inner, .legal-footer-links { font-size: 12px; line-height: 1.6; }
+:is(.home-contact-links small, .contact-links small, .booking-direct-links small,
+    .confirmation-contact-links small) {
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: .1em;
+}
+@media (max-width: 760px) {
+    .home-page .language-hero h1 {
+        font-size: clamp(43px, 11vw, 78px);
+        line-height: 1.05;
+        letter-spacing: -.035em;
+    }
+    .home-page .language-hero-intro { font-size: 15px; }
+    :is(.courses-page-heading, .about-page-title, .pricing-page-hero, .booking-hero, .confirmation-heading) h1 {
+        font-size: clamp(50px, 12vw, 95px);
+        line-height: 1.04;
+    }
+    .legal-heading h1 { font-size: clamp(40px, 10vw, 70px); }
+    .booking-submit-button { min-width: 0; }
+}
+
+/* ======================================================
+   RESPONSIVE LAYOUT RHYTHM
+   Consistent spacing without changing page content or palette.
+====================================================== */
+:root {
+    --layout-gutter: clamp(20px, 3.5vw, 56px);
+    --section-space: clamp(76px, 8.5vw, 136px);
+    --section-heading-space: clamp(32px, 4.5vw, 68px);
+    --layout-gap: clamp(28px, 5vw, 76px);
+    --card-gap: clamp(12px, 1.4vw, 20px);
+    --card-inset: clamp(22px, 2.5vw, 36px);
+    --card-radius: 6px;
+}
+.container {
+    width: min(calc(100% - var(--layout-gutter) * 2), var(--container));
+}
+:where(main .container, .booking-form, .booking-summary-wrap, .booking-summary,
+    .pricing-card, .pricing-mini-card, .step-card, .method-card, .education-card,
+    .training-card, .profile-fact, .confirmation-detail, .form-field) {
+    min-width: 0;
+}
+:is(.courses-section, .how-section, .pricing-preview-section, .teacher-section,
+    .home-contact, .lesson-section, .method-section, .course-contact-section,
+    .pricing-plans-section, .experience-section, .education-section, .training-section,
+    .skills-section, .contact-section, .booking-form-section, .booking-direct-section,
+    .confirmation-contact, .language-statement) {
+    padding-block: var(--section-space);
+}
+.home-page .language-hero {
+    padding-block: clamp(136px, 12vw, 168px) clamp(90px, 8vw, 118px);
+}
+:is(.courses-page-hero, .about-page-hero, .pricing-page-hero, .booking-hero,
+    .confirmation-section) {
+    padding-block: clamp(136px, 12vw, 168px) var(--section-space);
+}
+.home-section-label, .page-chapter-label {
+    padding-bottom: clamp(16px, 2vw, 24px);
+    margin-bottom: var(--section-heading-space);
+}
+:is(.home-section-heading, .section-title-grid, .pricing-section-header) {
+    margin-bottom: var(--section-heading-space);
+}
+:is(.home-section-heading, .statement-grid, .teacher-grid, .home-contact-grid,
+    .contact-grid, .course-contact-grid, .booking-direct-grid, .lesson-content-grid,
+    .pricing-hero-grid, .about-page-grid, .about-profile-grid, .section-title-grid,
+    .skills-layout, .booking-hero-grid, .confirmation-next, .confirmation-contact-grid) {
+    gap: var(--layout-gap);
+}
+:is(.home-section-heading, .statement-grid, .teacher-grid, .home-contact-grid,
+    .contact-grid, .course-contact-grid, .booking-direct-grid, .lesson-content-grid,
+    .pricing-hero-grid, .about-page-grid, .about-profile-grid, .section-title-grid,
+    .skills-layout, .booking-hero-grid, .confirmation-next, .confirmation-contact-grid) > * {
+    min-width: 0;
+}
+:is(.home-section-heading p, .home-page .language-hero-intro, .course-description,
+    .lesson-main-copy p, .teacher-content > p, .about-description p,
+    .section-title-grid > p, .experience-info p, .booking-intro p,
+    .confirmation-intro p, .confirmation-next-copy p) {
+    max-width: 65ch;
+}
+.hero-actions, .lesson-actions-row, .confirmation-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.home-page .language-hero-intro {
+    margin-top: clamp(20px, 2.5vw, 32px);
+}
+.home-page .hero-actions {
+    margin-top: clamp(24px, 3vw, 36px);
+}
+.course-choice-grid.single-course-choice-grid,
+.profile-facts {
+    margin-top: var(--section-heading-space);
+}
+.lesson-content-grid { padding-top: var(--section-heading-space); }
+
+/* Individually framed cards rather than oversized empty boxes. */
+:is(.steps-grid, .pricing-preview-grid, .method-grid, .profile-facts,
+    .confirmation-details) {
+    gap: var(--card-gap);
+    background: transparent;
+}
+:is(.course-grid, .pricing-grid, .education-grid, .training-grid) {
+    gap: var(--card-gap);
+}
+:is(.step-card, .method-card, .pricing-mini-card, .pricing-card, .education-card,
+    .training-card, .profile-fact, .confirmation-detail) {
+    padding: var(--card-inset);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+}
+.step-card, .method-card {
+    min-height: clamp(210px, 22vw, 280px);
+    justify-content: flex-start;
+}
+.pricing-mini-card {
+    min-height: clamp(220px, 20vw, 270px);
+    justify-content: center;
+}
+.pricing-card { min-height: 540px; }
+.pricing-card-title { margin-top: clamp(26px, 3vw, 48px); }
+.pricing-price, .pricing-details { margin-top: 24px; }
+.pricing-details { margin-bottom: 28px; }
+.pricing-button { min-width: 0; gap: 10px; }
+.pricing-card-title h2 { overflow-wrap: anywhere; }
+.training-card { min-height: clamp(300px, 30vw, 390px); }
+.training-card h3 { margin-top: clamp(28px, 4vw, 52px); }
+.education-card { min-height: clamp(260px, 27vw, 350px); }
+.profile-fact { min-height: 180px; }
+.experience-row {
+    grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    padding-block: clamp(28px, 3.5vw, 44px);
+}
+.pricing-preview-footer { margin-top: clamp(24px, 3vw, 38px); }
+.home-page .arabic-only-course-card {
+    min-height: 0;
+    padding: clamp(26px, 4vw, 50px);
+}
+.home-page .arabic-only-course-card .course-language,
+.course-language { margin-top: clamp(42px, 6vw, 84px); }
+.course-description { margin-top: 24px; }
+.course-link { margin-top: 28px; }
+
+/* Booking workspace: more practical controls and balanced summary. */
+.booking-workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    gap: clamp(28px, 4vw, 60px);
+}
+.booking-summary { padding: clamp(22px, 2.4vw, 32px); }
+.form-step { padding-block: clamp(36px, 5vw, 64px); }
+.form-step-heading { margin-bottom: clamp(22px, 3vw, 36px); }
+.form-two-columns { gap: clamp(20px, 3vw, 36px); }
+.form-field { gap: 8px; }
+.form-field :is(input, select, textarea) { min-width: 0; }
+:is(.booking-package-grid, .goal-grid, .booking-calendar, .time-slots-grid,
+    .language-select-grid) { gap: 12px; }
+.booking-package-inner { min-height: 200px; padding: 20px; }
+.calendar-card { min-height: 108px; padding: 14px; }
+.calendar-day, .calendar-month { overflow-wrap: anywhere; }
+.goal-option > span { min-height: 58px; padding: 12px; text-align: center; }
+.time-slot > span { min-height: 52px; }
+.booking-submit-area { padding-block: clamp(30px, 4vw, 52px); gap: 24px; }
+.booking-submit-button { max-width: 100%; gap: 16px; }
+.confirmation-next { margin-top: var(--section-space); }
+.legal-main { padding-block: clamp(128px, 12vw, 168px) var(--section-space); }
+.legal-document { max-width: 800px; }
+.legal-heading { margin-bottom: 32px; }
+.legal-section { padding-block: clamp(22px, 3vw, 32px); }
+.legal-section p + p { margin-top: 14px; }
+.footer { padding-block: 32px; }
+.footer-inner { align-items: center; gap: 16px 24px; }
+.legal-footer-links { gap: 10px 18px; }
+
+@media (min-width: 981px) and (max-width: 1180px) {
+    .booking-workspace { grid-template-columns: minmax(0, 1fr) 300px; }
+    .booking-calendar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+    .booking-workspace { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .booking-summary-wrap { order: 0; }
+    .home-page .language-hero-grid { gap: 32px; }
+    .home-page .editorial-language-visual { height: 380px; }
+    :is(.home-section-heading, .statement-grid, .teacher-grid, .home-contact-grid,
+        .contact-grid, .course-contact-grid, .booking-direct-grid, .lesson-content-grid,
+        .pricing-hero-grid, .about-page-grid, .about-profile-grid, .section-title-grid,
+        .skills-layout, .booking-hero-grid, .confirmation-next, .confirmation-contact-grid) {
+        gap: clamp(24px, 4vw, 40px);
+    }
+}
+@media (max-width: 760px) {
+    :root {
+        --layout-gutter: clamp(16px, 4.5vw, 28px);
+        --section-space: clamp(56px, 10vw, 80px);
+        --section-heading-space: 30px;
+        --card-inset: 22px;
+    }
+    .home-page .language-hero { padding-block: 124px 64px; }
+    .home-page .editorial-language-visual { height: auto; margin-top: 0; padding-top: 38px; }
+    .home-page .hero-monogram { width: min(100%, 330px); height: auto; aspect-ratio: 1; }
+    .home-page .editorial-arabic-only-card { min-height: 235px; padding: 24px; }
+    .home-page .editorial-card-language { margin: 32px 0 20px; }
+    .pricing-card { min-height: 0; }
+    .step-card, .method-card, .profile-fact, .education-card, .training-card,
+    .pricing-mini-card { min-height: 0; }
+    .experience-row { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .booking-calendar, .time-slots-grid, .goal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .calendar-card { min-height: 96px; padding: 12px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .home-contact-links strong, .contact-links strong,
+    .booking-direct-links strong, .confirmation-contact-links strong {
+        overflow-wrap: anywhere;
+        padding-inline-end: 20px;
+    }
+}
+@media (max-width: 380px) {
+    .hero-actions > .button { width: 100%; justify-content: space-between; }
+    .booking-package-grid { grid-template-columns: minmax(0, 1fr); }
+    .booking-package-inner { min-height: 174px; }
+    .legal-form-link { margin-inline-start: 0; }
+}
+
+/* CUSTOM SVG ICONOGRAPHY AND EDITORIAL DETAILS */
+.editorial-icon {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    color: var(--accent-text);
+    vertical-align: middle;
+    transition: transform var(--motion-medium) var(--ease-editorial), opacity var(--motion-fast);
+}
+.step-card > .editorial-icon, .method-card > .editorial-icon,
+.pricing-mini-card > .editorial-icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 20px;
+    padding: 7px;
+    box-sizing: content-box;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.pricing-card-top > span, .profile-fact .fact-small, .lesson-feature > strong,
+.confirmation-detail > small, .form-step-heading > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.pricing-card-top .editorial-icon, .profile-fact .editorial-icon,
+.confirmation-detail .editorial-icon, .form-step-heading .editorial-icon {
+    width: 22px;
+    height: 22px;
+}
+.lesson-feature > strong { flex-wrap: wrap; gap: 8px; }
+.pricing-card-popular .pricing-card-top { padding-top: 9px; }
+.pricing-mini-popular > .editorial-icon { margin-top: 22px; }
+@media (hover: hover) and (pointer: fine) {
+    :is(.step-card, .method-card, .pricing-card, .pricing-mini-card, .profile-fact,
+        .confirmation-detail, .lesson-feature):hover .editorial-icon {
+        transform: translateY(-2px) rotate(-5deg);
+    }
+}
+
+/* Geometric eight-point ornament, decorative and independent of images. */
+.language-statement { position: relative; isolation: isolate; overflow: hidden; }
+.language-statement::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: -50px;
+    inset-block-end: -90px;
+    width: clamp(190px, 30vw, 430px);
+    aspect-ratio: 1;
+    color: var(--brown-light);
+    opacity: .10;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        repeating-conic-gradient(from 22.5deg, currentColor 0deg 1deg, transparent 1deg 45deg);
+    mask-image: radial-gradient(circle, transparent 0 18%, #000 19% 23%,
+        transparent 24% 40%, #000 41% 43%, transparent 44% 64%, #000 65% 68%, transparent 69%);
+}
+
+/* Non-interactive reading progress at the bottom of the fixed header. */
+.scroll-progress {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: 2px;
+    pointer-events: none;
+    overflow: hidden;
+    background: transparent;
+}
+.scroll-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--brown-dark), var(--brown-light));
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+body.menu-open .scroll-progress { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+    .editorial-icon { transition: none !important; transform: none !important; }
+    .scroll-progress { display: none; }
+}
+
+/* ======================================================
+   MULTI-DEVICE RESPONSIVE FINAL PASS
+   CSS viewport widths, not physical device pixels.
+====================================================== */
+:root {
+    --header-height: 96px;
+    --container: 1240px;
+}
+.navbar { min-height: var(--header-height); }
+.header-actions { gap: clamp(8px, 1vw, 14px); }
+.brand-area { min-width: 0; gap: clamp(12px, 2vw, 30px); }
+.brand { min-width: 0; flex-shrink: 1; }
+.brand-text { white-space: nowrap; }
+.theme-toggle, .menu-toggle { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+.menu-overlay {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding-top: calc(var(--header-height) + 22px);
+}
+.menu-overlay.open {
+    visibility: visible;
+    /* Do not defer visibility on opening: links must accept focus immediately. */
+    transition-property: opacity, transform;
+}
+.overlay-nav { max-width: 100%; }
+#main-content, main section { scroll-margin-top: calc(var(--header-height) + 16px); }
+:is(.pricing-grid, .pricing-preview-grid, .steps-grid, .method-grid,
+    .education-grid, .training-grid, .profile-facts, .confirmation-details,
+    .booking-package-grid, .booking-calendar, .goal-grid, .time-slots-grid) > * { min-width: 0; }
+:is(.pricing-card, .pricing-mini-card, .booking-summary, .confirmation-detail,
+    .profile-fact, .education-card, .training-card, .course-card) {
+    overflow-wrap: anywhere;
+}
+:is(.button, .header-book-button, .book-primary-link, .lesson-primary-link,
+    .lesson-secondary-link, .pricing-button, .booking-submit-button,
+    .confirmation-primary-button, .confirmation-secondary-button) {
+    max-width: 100%;
+    min-height: 44px;
+}
+.summary-row { gap: 12px; }
+.summary-row strong, .summary-student > span { min-width: 0; overflow-wrap: anywhere; }
+.booking-summary { top: calc(var(--header-height) + 20px); }
+.booking-submit-area { grid-template-columns: minmax(0, 1fr) auto; }
+.home-page .language-hero-grid > *, .course-choice > * { min-width: 0; }
+:is(.home-contact-links, .contact-links, .booking-direct-links, .confirmation-contact-links) strong {
+    overflow-wrap: anywhere;
+    padding-inline-end: 22px;
+}
+@media (min-width: 1600px) {
+    :root { --container: 1400px; }
+    .home-page .language-hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    }
+    .home-page .editorial-language-visual { height: min(600px, 48vh); min-height: 360px; }
+}
+@media (min-width: 2200px) {
+    :root { --container: 1480px; --section-space: 136px; }
+}
+@media (max-width: 1199px) {
+    .desktop-chapters { display: none; }
+    :root { --header-height: 88px; }
+}
+@media (min-width: 981px) and (max-width: 1199px) {
+    .home-page .language-hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        gap: 32px;
+    }
+    .home-page .language-hero h1 { font-size: clamp(54px, 6.1vw, 76px); }
+    .booking-workspace { grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; }
+    .booking-submit-area { grid-template-columns: minmax(0, 1fr); }
+    .booking-submit-button { width: 100%; min-width: 0; }
+}
+@media (max-width: 980px) {
+    :root { --header-height: 84px; }
+    .booking-summary { top: auto; }
+    .booking-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 601px) and (max-width: 980px) {
+    .pricing-grid, .pricing-preview-grid, .method-grid, .education-grid,
+    .training-grid, .profile-facts, .confirmation-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .steps-grid { grid-template-columns: minmax(0, 1fr); }
+    .booking-calendar, .time-slots-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .booking-package-grid, .form-two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    :root { --header-height: 76px; }
+    .header-book-button { display: none; }
+    .brand-mark { width: clamp(40px, 9vw, 54px); height: clamp(40px, 9vw, 54px); }
+    .brand-text { font-size: clamp(17px, 4vw, 21px); }
+    .brand { gap: 8px; }
+    .navbar { gap: 8px; }
+    .header-actions { gap: 6px; }
+    .booking-submit-area { grid-template-columns: minmax(0, 1fr); }
+    .booking-submit-button { width: 100%; min-width: 0; }
+    :is(.teacher-title, .home-contact-title, .contact-title, .lesson-heading,
+        .home-section-heading, .method-heading, .section-title-grid, .skills-title,
+        .confirmation-next) h2, .course-contact-grid h2, .booking-direct-section h2 {
+        font-size: clamp(40px, 10.5vw, 76px);
+        line-height: 1.06;
+    }
+    .course-language h3 { font-size: clamp(48px, 11vw, 74px); }
+    .statement-grid p { font-size: clamp(34px, 7.5vw, 56px); line-height: 1.12; }
+    .pricing-price strong, .pricing-mini-price { font-size: clamp(44px, 10vw, 61px); }
+    .home-page .language-hero { padding-block-start: calc(var(--header-height) + 42px); }
+    :is(.courses-page-hero, .about-page-hero, .pricing-page-hero, .booking-hero,
+        .confirmation-section, .legal-main) { padding-block-start: calc(var(--header-height) + 46px); }
+    .legal-form-link { margin-inline-start: 0; }
+}
+@media (max-width: 600px) {
+    .pricing-grid, .pricing-preview-grid, .method-grid, .steps-grid,
+    .education-grid, .training-grid, .profile-facts, .confirmation-details,
+    .booking-package-grid, .form-two-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .booking-calendar, .time-slots-grid, .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-actions > .button { width: 100%; justify-content: space-between; }
+    .course-choice { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .booking-package-inner { min-height: 174px; }
+    .confirmation-reference strong { font-size: clamp(24px, 7vw, 36px); overflow-wrap: anywhere; }
+    .overlay-nav a { font-size: clamp(28px, 8.5vw, 42px); }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+    :root { --header-height: 66px; }
+    .brand-mark { width: 44px; height: 44px; }
+    .home-page .language-hero, .courses-page-hero, .about-page-hero {
+        min-height: auto;
+    }
+    .menu-overlay { align-items: flex-start; padding-top: calc(var(--header-height) + 12px); padding-bottom: 24px; }
+    .overlay-nav a { font-size: clamp(26px, 6vh, 38px); padding-block: 9px; }
+}
+@media (max-width: 360px) {
+    .brand-text { font-size: 16px; }
+    .brand-mark { width: 36px; height: 36px; }
+    .brand { gap: 6px; }
+    .container { width: calc(100% - 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .menu-overlay.open { transition: none !important; }
+}
+
+/* Menu state must not depend on a visibility transition completing. */
+.menu-overlay:not(.open) {
+    display: none;
+    visibility: hidden;
+}
+.menu-overlay.open {
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: menu-surface-enter 260ms var(--ease-editorial) both;
+}
+@keyframes menu-surface-enter {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .menu-overlay.open { animation: none !important; }
+}
+
+/* Refined Bootstrap Icons v1.13.1 — familiar pictograms without decorative frames. */
+.editorial-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--accent-text);
+    flex-shrink: 0;
+    transition: color var(--motion-fast) ease;
+}
+.step-card > .editorial-icon, .method-card > .editorial-icon {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    margin-bottom: 18px;
+    border: 0;
+    border-radius: 0;
+    box-sizing: border-box;
+}
+.pricing-card-top .editorial-icon,
+.profile-fact .editorial-icon,
+.confirmation-detail .editorial-icon,
+.form-step-heading .editorial-icon,
+.lesson-feature .editorial-icon {
+    width: 18px;
+    height: 18px;
+}
+.pricing-card-top > span, .profile-fact .fact-small, .lesson-feature > strong,
+.confirmation-detail > small, .form-step-heading > span { gap: 9px; }
+@media (hover: hover) and (pointer: fine) {
+    :is(.step-card, .method-card, .pricing-card, .profile-fact,
+        .confirmation-detail, .lesson-feature):hover .editorial-icon {
+        transform: none;
+    }
+}

@@ -682,12 +682,8 @@ if (lessonBookingForm) {
                 bookingFormStatus.className = "form-status success";
             }
 
-            document.body.classList.add("page-leaving");
-
-            setTimeout(() => {
-                window.location.href =
-                    "confirmation.html?ref=" + encodeURIComponent(bookingReference);
-            }, 450);
+            window.location.href =
+                "confirmation.html?ref=" + encodeURIComponent(bookingReference);
         } catch (error) {
             console.warn("Booking submission failed.");
 

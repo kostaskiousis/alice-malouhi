@@ -1010,3 +1010,43 @@ Finalize canonical URLs, sitemap, privacy information, and hosting security head
 ## Stripe preparation — Phase 5
 
 See [Stripe preparation and payment test plan](docs/stripe-preparation.md). Native Setmore payments are planned for Phase 9; no live payment links, keys, or payment functionality have been added. Package entitlement design remains a release gate for Phase 6.
+
+## Lesson packages — Phase 6
+
+See [Prepaid lesson packages design and provider verification](docs/lesson-packages.md). Native Setmore credit redemption is not verified; no live packages or custom backend are enabled. Provider choice and successful entitlement tests are release gates before selling packages.
+
+## Accounting — Phase 7
+
+See [Accounting, AADE and myDATA preparation](docs/accounting-mydata.md). The proposed manual receipt workflow requires accountant approval, including VAT, fiscal document types/timing, payment integration and refunds. No tax accounts or automated issuance are connected. This approval remains a live-payment release gate.
+
+## Theme and palette
+
+The shared stylesheet now uses warm ivory, deep green-charcoal and bronze. The Light/Dark toggle is present on every page; `assets/js/theme.js` follows the OS preference until the user chooses a mode, saves only `alice-theme` (`light` or `dark`) locally, and synchronizes tabs. The early local script avoids a theme flash. No tracking or booking data is stored by this feature. Review theme colors, mobile header, form states, and accessibility in real browsers before launch.
+
+## Editorial motion and interactions
+
+Cross-document CSS View Transitions progressively enhance same-origin navigation, with immediate native navigation where unsupported. The previous scripted navigation delay was removed. Theme switching animates colors only on explicit toggles. Shared styles add menu stagger, icon crossfades, CTA sheen, arrow and press feedback, form selection and card hover feedback, and a decorative CSS hero motif. Hover effects are scoped to fine pointers and motion honors reduced-motion preferences. No external assets or animation dependencies. Static CI does not verify visual timing or browser rendering; check both themes, mobile layout, form states, back/forward navigation and keyboard focus in real browsers.
+
+## Editorial typography
+
+The shared type system uses EB Garamond for editorial headings, Inter for Greek/Latin body text and interface controls, and Noto Naskh Arabic for Arabic script. Google Fonts requests use variable weight ranges with display=swap; no font binaries are committed. Arabic markup keeps RTL and language tags. Form fields use 16px text, small labels and body text have improved sizes, and headings have increased line-height with mobile sizing. Check font rendering, glyphs, wrapping, zoom and booking cards in both themes on real devices.
+
+## Responsive layout rhythm
+
+Shared spacing tokens coordinate section padding, gutters, headings, card insets and grid gaps. Cards use responsive minimum heights rather than oversized blank surfaces; prices and CTAs have consistent spacing. The booking calendar and time slots use compact two-column layouts on phones, and the summary follows the form in document order on small screens. Desktop retains its sticky summary. The typography, palette, content, payment flow and motion behavior are unchanged. Verify narrow widths, 200% zoom, keyboard order, long Greek labels, both themes, and booking summary behavior in browser QA before launch.
+
+## Custom iconography and reading progress
+
+Original inline SVG line icons are used for lesson steps, learning methods, pricing plans, profile facts, booking headings and confirmation details. All are decorative (aria-hidden, not focusable). A geometric ornament is rendered in CSS, and a shared reading progress line uses passive scroll events and requestAnimationFrame with ResizeObserver for dynamic content. No external icon libraries or image requests. Motion and the indicator respect reduced-motion preferences. Verify layout and progress behavior on real browsers.
+
+## Browser visual QA
+
+`tests/browser_qa.py` uses Chromium in CI with twelve portrait/landscape viewport sizes from 320×568 to 3840×2160 and both themes, captures screenshots of nine pages, checks header geometry, visible H1s, theme persistence, menu focus/keyboard, scroll progress and a mock booking/confirmation. External requests are intercepted, including the booking POST; no production database records are created. Google Fonts requests are blocked in this offline suite, so typography with actual downloaded fonts and screenshot review, other browsers, real-device and live integrations remain manual release checks. Screenshots are CI artifacts, retained seven days.
+
+## Multi-device responsive final pass
+
+Adaptive header height, dynamic mobile viewport menu, fluid headings, touch-sized controls, tablet grids, compact laptop booking layout and capped wide-monitor content. Browser QA now covers 12 viewport sizes × 9 pages × 2 themes (216 planned screenshots), detects horizontal page overflow and key content outside the viewport, and checks menu focus after opening. Fixed the menu visibility transition/focus timing failure from CI run 47409144459; actual passing results still need to be verified. No changes to payments or data storage.
+
+## Refined iconography
+
+Replaced the earlier custom line icons with official Bootstrap Icons v1.13.1 SVG paths, using predominantly solid pictograms and no icon frames. Removed repeated icons from miniature price cards. The theme toggle uses the same upstream icon family. Local inline SVGs preserve theme color, decorative accessibility attributes and require no CDN, icon font or JavaScript library. Upstream: https://github.com/twbs/icons/tree/v1.13.1; MIT license retained in `licenses/bootstrap-icons-MIT.txt`. Logo, navigation, prices, booking logic and responsive breakpoints unchanged. Browser QA and manual visual review remain necessary.
