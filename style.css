@@ -6192,3 +6192,86 @@ body {
     .booking-package-inner { min-height: 174px; }
     .legal-form-link { margin-inline-start: 0; }
 }
+
+/* CUSTOM SVG ICONOGRAPHY AND EDITORIAL DETAILS */
+.editorial-icon {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    color: var(--accent-text);
+    vertical-align: middle;
+    transition: transform var(--motion-medium) var(--ease-editorial), opacity var(--motion-fast);
+}
+.step-card > .editorial-icon, .method-card > .editorial-icon,
+.pricing-mini-card > .editorial-icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 20px;
+    padding: 7px;
+    box-sizing: content-box;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.pricing-card-top > span, .profile-fact .fact-small, .lesson-feature > strong,
+.confirmation-detail > small, .form-step-heading > span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.pricing-card-top .editorial-icon, .profile-fact .editorial-icon,
+.confirmation-detail .editorial-icon, .form-step-heading .editorial-icon {
+    width: 22px;
+    height: 22px;
+}
+.lesson-feature > strong { flex-wrap: wrap; gap: 8px; }
+.pricing-card-popular .pricing-card-top { padding-top: 9px; }
+.pricing-mini-popular > .editorial-icon { margin-top: 22px; }
+@media (hover: hover) and (pointer: fine) {
+    :is(.step-card, .method-card, .pricing-card, .pricing-mini-card, .profile-fact,
+        .confirmation-detail, .lesson-feature):hover .editorial-icon {
+        transform: translateY(-2px) rotate(-5deg);
+    }
+}
+
+/* Geometric eight-point ornament, decorative and independent of images. */
+.language-statement { position: relative; isolation: isolate; overflow: hidden; }
+.language-statement::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: -50px;
+    inset-block-end: -90px;
+    width: clamp(190px, 30vw, 430px);
+    aspect-ratio: 1;
+    color: var(--brown-light);
+    opacity: .10;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        repeating-conic-gradient(from 22.5deg, currentColor 0deg 1deg, transparent 1deg 45deg);
+    mask-image: radial-gradient(circle, transparent 0 18%, #000 19% 23%,
+        transparent 24% 40%, #000 41% 43%, transparent 44% 64%, #000 65% 68%, transparent 69%);
+}
+
+/* Non-interactive reading progress at the bottom of the fixed header. */
+.scroll-progress {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: 2px;
+    pointer-events: none;
+    overflow: hidden;
+    background: transparent;
+}
+.scroll-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--brown-dark), var(--brown-light));
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+body.menu-open .scroll-progress { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+    .editorial-icon { transition: none !important; transform: none !important; }
+    .scroll-progress { display: none; }
+}
