@@ -264,3 +264,34 @@ window.addEventListener("pageshow", () => {
         setMenuOpen(false, false);
     }
 });
+
+/* Reading progress: no tracking, one update per animation frame. */
+const progressHeader = document.querySelector(".site-header");
+if (progressHeader) {
+    const track = document.createElement("div");
+    track.className = "scroll-progress";
+    track.setAttribute("aria-hidden", "true");
+    const fill = document.createElement("div");
+    fill.className = "scroll-progress-fill";
+    track.append(fill);
+    progressHeader.append(track);
+    let progressFrame = null;
+    const updateProgress = () => {
+        progressFrame = null;
+        const root = document.scrollingElement || document.documentElement;
+        const max = root.scrollHeight - root.clientHeight;
+        const fraction = max > 0 ? Math.max(0, Math.min(1, root.scrollTop / max)) : 0;
+        fill.style.transform = "scaleX(" + fraction + ")";
+    };
+    const scheduleProgress = () => {
+        if (progressFrame === null) progressFrame = requestAnimationFrame(updateProgress);
+    };
+    window.addEventListener("scroll", scheduleProgress, { passive: true });
+    window.addEventListener("resize", scheduleProgress);
+    window.addEventListener("pageshow", scheduleProgress);
+    if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(scheduleProgress);
+        observer.observe(document.body);
+    }
+    scheduleProgress();
+}
