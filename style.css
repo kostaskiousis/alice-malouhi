@@ -6275,3 +6275,147 @@ body.menu-open .scroll-progress { visibility: hidden; }
     .editorial-icon { transition: none !important; transform: none !important; }
     .scroll-progress { display: none; }
 }
+
+/* ======================================================
+   MULTI-DEVICE RESPONSIVE FINAL PASS
+   CSS viewport widths, not physical device pixels.
+====================================================== */
+:root {
+    --header-height: 96px;
+    --container: 1240px;
+}
+.navbar { min-height: var(--header-height); }
+.header-actions { gap: clamp(8px, 1vw, 14px); }
+.brand-area { min-width: 0; gap: clamp(12px, 2vw, 30px); }
+.brand { min-width: 0; flex-shrink: 1; }
+.brand-text { white-space: nowrap; }
+.theme-toggle, .menu-toggle { min-width: 44px; min-height: 44px; flex-shrink: 0; }
+.menu-overlay {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding-top: calc(var(--header-height) + 22px);
+}
+.menu-overlay.open {
+    visibility: visible;
+    /* Do not defer visibility on opening: links must accept focus immediately. */
+    transition-property: opacity, transform;
+}
+.overlay-nav { max-width: 100%; }
+#main-content, main section { scroll-margin-top: calc(var(--header-height) + 16px); }
+:is(.pricing-grid, .pricing-preview-grid, .steps-grid, .method-grid,
+    .education-grid, .training-grid, .profile-facts, .confirmation-details,
+    .booking-package-grid, .booking-calendar, .goal-grid, .time-slots-grid) > * { min-width: 0; }
+:is(.pricing-card, .pricing-mini-card, .booking-summary, .confirmation-detail,
+    .profile-fact, .education-card, .training-card, .course-card) {
+    overflow-wrap: anywhere;
+}
+:is(.button, .header-book-button, .book-primary-link, .lesson-primary-link,
+    .lesson-secondary-link, .pricing-button, .booking-submit-button,
+    .confirmation-primary-button, .confirmation-secondary-button) {
+    max-width: 100%;
+    min-height: 44px;
+}
+.summary-row { gap: 12px; }
+.summary-row strong, .summary-student > span { min-width: 0; overflow-wrap: anywhere; }
+.booking-summary { top: calc(var(--header-height) + 20px); }
+.booking-submit-area { grid-template-columns: minmax(0, 1fr) auto; }
+.home-page .language-hero-grid > *, .course-choice > * { min-width: 0; }
+:is(.home-contact-links, .contact-links, .booking-direct-links, .confirmation-contact-links) strong {
+    overflow-wrap: anywhere;
+    padding-inline-end: 22px;
+}
+@media (min-width: 1600px) {
+    :root { --container: 1400px; }
+    .home-page .language-hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    }
+    .home-page .editorial-language-visual { height: min(600px, 48vh); min-height: 360px; }
+}
+@media (min-width: 2200px) {
+    :root { --container: 1480px; --section-space: 136px; }
+}
+@media (max-width: 1199px) {
+    .desktop-chapters { display: none; }
+    :root { --header-height: 88px; }
+}
+@media (min-width: 981px) and (max-width: 1199px) {
+    .home-page .language-hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+        gap: 32px;
+    }
+    .home-page .language-hero h1 { font-size: clamp(54px, 6.1vw, 76px); }
+    .booking-workspace { grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; }
+    .booking-submit-area { grid-template-columns: minmax(0, 1fr); }
+    .booking-submit-button { width: 100%; min-width: 0; }
+}
+@media (max-width: 980px) {
+    :root { --header-height: 84px; }
+    .booking-summary { top: auto; }
+    .booking-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 601px) and (max-width: 980px) {
+    .pricing-grid, .pricing-preview-grid, .method-grid, .education-grid,
+    .training-grid, .profile-facts, .confirmation-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .steps-grid { grid-template-columns: minmax(0, 1fr); }
+    .booking-calendar, .time-slots-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .booking-package-grid, .form-two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    :root { --header-height: 76px; }
+    .header-book-button { display: none; }
+    .brand-mark { width: clamp(40px, 9vw, 54px); height: clamp(40px, 9vw, 54px); }
+    .brand-text { font-size: clamp(17px, 4vw, 21px); }
+    .brand { gap: 8px; }
+    .navbar { gap: 8px; }
+    .header-actions { gap: 6px; }
+    .booking-submit-area { grid-template-columns: minmax(0, 1fr); }
+    .booking-submit-button { width: 100%; min-width: 0; }
+    :is(.teacher-title, .home-contact-title, .contact-title, .lesson-heading,
+        .home-section-heading, .method-heading, .section-title-grid, .skills-title,
+        .confirmation-next) h2, .course-contact-grid h2, .booking-direct-section h2 {
+        font-size: clamp(40px, 10.5vw, 76px);
+        line-height: 1.06;
+    }
+    .course-language h3 { font-size: clamp(48px, 11vw, 74px); }
+    .statement-grid p { font-size: clamp(34px, 7.5vw, 56px); line-height: 1.12; }
+    .pricing-price strong, .pricing-mini-price { font-size: clamp(44px, 10vw, 61px); }
+    .home-page .language-hero { padding-block-start: calc(var(--header-height) + 42px); }
+    :is(.courses-page-hero, .about-page-hero, .pricing-page-hero, .booking-hero,
+        .confirmation-section, .legal-main) { padding-block-start: calc(var(--header-height) + 46px); }
+    .legal-form-link { margin-inline-start: 0; }
+}
+@media (max-width: 600px) {
+    .pricing-grid, .pricing-preview-grid, .method-grid, .steps-grid,
+    .education-grid, .training-grid, .profile-facts, .confirmation-details,
+    .booking-package-grid, .form-two-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .booking-calendar, .time-slots-grid, .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-actions > .button { width: 100%; justify-content: space-between; }
+    .course-choice { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .booking-package-inner { min-height: 174px; }
+    .confirmation-reference strong { font-size: clamp(24px, 7vw, 36px); overflow-wrap: anywhere; }
+    .overlay-nav a { font-size: clamp(28px, 8.5vw, 42px); }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+    :root { --header-height: 66px; }
+    .brand-mark { width: 44px; height: 44px; }
+    .home-page .language-hero, .courses-page-hero, .about-page-hero {
+        min-height: auto;
+    }
+    .menu-overlay { align-items: flex-start; padding-top: calc(var(--header-height) + 12px); padding-bottom: 24px; }
+    .overlay-nav a { font-size: clamp(26px, 6vh, 38px); padding-block: 9px; }
+}
+@media (max-width: 360px) {
+    .brand-text { font-size: 16px; }
+    .brand-mark { width: 36px; height: 36px; }
+    .brand { gap: 6px; }
+    .container { width: calc(100% - 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .menu-overlay.open { transition: none !important; }
+}
