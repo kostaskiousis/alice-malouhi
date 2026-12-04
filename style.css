@@ -19,7 +19,7 @@ html {
 }
 
 body {
-    font-family: "Manrope", Arial, Helvetica, sans-serif;
+    font-family: var(--font-ui);
 
     background: var(--cream);
     color: var(--text);
@@ -94,9 +94,10 @@ section {
 
     --container: 1240px;
 
-    --font-ui: "Manrope", Arial, Helvetica, sans-serif;
+    --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
-    --font-editorial: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-editorial: "EB Garamond", Georgia, "Times New Roman", serif;
+    --font-arabic: "Noto Naskh Arabic", "Geeza Pro", Tahoma, serif;
 }
 
 /* ======================================================
@@ -5835,4 +5836,155 @@ body.menu-open .theme-toggle { opacity: 0; pointer-events: none; }
     }
     :is(.language-option, .booking-package-option, .calendar-option, .goal-option, .time-slot)
         input + span:hover { transform: none !important; }
+}
+
+/* ======================================================
+   EDITORIAL TYPOGRAPHY
+   Greek / Latin / Arabic, readable across both themes.
+====================================================== */
+body {
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 400;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+}
+:where(h1, h2, h3, h4) {
+    font-kerning: normal;
+    overflow-wrap: break-word;
+}
+.brand-text {
+    font-family: var(--font-editorial);
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1.12;
+}
+.home-page .language-hero h1 {
+    font-family: var(--font-editorial);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    font-size: clamp(56px, 6.7vw, 106px);
+}
+.language-hero h1 span,
+.courses-page-heading h1 span,
+.pricing-page-hero h1 span,
+.booking-hero h1 span,
+.confirmation-heading h1 span,
+.legal-heading h1 span {
+    font-style: italic;
+}
+:is(.courses-page-heading, .about-page-title, .pricing-page-hero, .booking-hero, .confirmation-heading) h1 {
+    line-height: .96;
+    letter-spacing: -.035em;
+}
+:is(.home-section-heading, .teacher-title, .home-contact-title, .contact-title,
+    .lesson-heading, .method-heading, .section-title-grid, .skills-title, .confirmation-next) h2,
+.course-contact-grid h2, .booking-direct-section h2 {
+    line-height: 1.02;
+    letter-spacing: -.03em;
+}
+.course-language h3, .step-card h3, .method-card h3, .training-card h3,
+.lesson-main-copy h3, .pricing-card-title h2 {
+    line-height: 1.12;
+    letter-spacing: -.02em;
+}
+.form-step-heading h2 {
+    line-height: 1.18;
+    letter-spacing: -.018em;
+    font-size: clamp(32px, 3.8vw, 54px);
+}
+.legal-heading h1 { line-height: 1.1; letter-spacing: -.025em; }
+.legal-section h2 { line-height: 1.25; }
+:is([lang="ar"], .arabic-script, .lesson-arabic, .editorial-arabic-script) {
+    font-family: var(--font-arabic);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.65;
+    direction: rtl;
+    unicode-bidi: isolate;
+    text-transform: none;
+}
+.editorial-card-language .editorial-arabic-script,
+.language-option-inner em[lang="ar"] {
+    font-family: var(--font-arabic);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: normal;
+    line-height: 1.6;
+}
+:is(.language-hero-intro, .course-description, .teacher-content > p,
+    .home-contact-title p, .lesson-main-copy p, .method-heading p,
+    .about-description p, .experience-info p, .section-title-grid > p,
+    .booking-intro p:last-child, .confirmation-intro p:last-child,
+    .confirmation-next-copy p, .course-contact-grid > div > p,
+    .courses-page-copy p:last-child, .legal-document p, .legal-document li) {
+    font-size: 15px;
+    line-height: 1.8;
+}
+.home-page .language-hero-intro { font-size: 16px; line-height: 1.8; }
+:is(.step-card p, .pricing-mini-card p, .pricing-card-title p, .pricing-preview-footer p,
+    .lesson-feature p, .method-card p, .education-card p, .booking-package-inner p,
+    .booking-submit-copy p, .package-form-note, .availability-note, .privacy-copy small,
+    .summary-notice p, .form-status) {
+    font-size: 13px;
+    line-height: 1.7;
+}
+:is(.button, .header-book-button, .book-primary-link, .lesson-primary-link,
+    .lesson-secondary-link, .pricing-button, .booking-submit-button,
+    .confirmation-primary-button, .confirmation-secondary-button) {
+    font-family: var(--font-ui);
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: -.01em;
+}
+.header-book-button { font-size: 12px; }
+:is(.hero-eyebrow, .home-section-label, .course-page-label, .booking-label,
+    .pricing-page-label, .page-chapter-label, .form-step-heading > span,
+    .pricing-card-top, .legal-eyebrow) {
+    font-size: 11px;
+    line-height: 1.5;
+    font-weight: 600;
+    letter-spacing: .13em;
+}
+.chapter-header-link { letter-spacing: .09em; }
+.form-field label { font-size: 12px; letter-spacing: .04em; line-height: 1.5; }
+.form-field :is(input, select, textarea) {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    line-height: 1.5;
+}
+:is(.goal-option span, .privacy-copy strong, .summary-row span, .summary-row strong,
+    .summary-student > span, .calendar-day, .calendar-month, .pricing-details span,
+    .booking-package-inner small, .language-option-inner small,
+    .confirmation-detail small, .confirmation-reference small) {
+    font-size: 12px;
+    line-height: 1.5;
+}
+:is(.pricing-price strong, .pricing-mini-price, .summary-price strong,
+    .calendar-date-number, .time-slot > span, .confirmation-reference strong) {
+    font-variant-numeric: lining-nums tabular-nums;
+}
+.footer-inner, .legal-footer-links { font-size: 12px; line-height: 1.6; }
+:is(.home-contact-links small, .contact-links small, .booking-direct-links small,
+    .confirmation-contact-links small) {
+    font-size: 10px;
+    line-height: 1.5;
+    letter-spacing: .1em;
+}
+@media (max-width: 760px) {
+    .home-page .language-hero h1 {
+        font-size: clamp(43px, 11vw, 78px);
+        line-height: 1.05;
+        letter-spacing: -.035em;
+    }
+    .home-page .language-hero-intro { font-size: 15px; }
+    :is(.courses-page-heading, .about-page-title, .pricing-page-hero, .booking-hero, .confirmation-heading) h1 {
+        font-size: clamp(50px, 12vw, 95px);
+        line-height: 1.04;
+    }
+    .legal-heading h1 { font-size: clamp(40px, 10vw, 70px); }
+    .booking-submit-button { min-width: 0; }
 }
