@@ -37,7 +37,7 @@ function handleInitialHash() {
     }
 
     setTimeout(() => {
-        const headerOffset = 100;
+        const headerOffset = (document.querySelector(".site-header")?.offsetHeight || 96) + 16;
 
         const position = target.getBoundingClientRect().top + window.scrollY - headerOffset;
 
@@ -72,7 +72,14 @@ function setMenuOpen(open, restoreFocus = true) {
     if (open) {
         menuOverlay.inert = false;
         menuOverlay.removeAttribute("aria-hidden");
-        menuLinks[0]?.focus({ preventScroll: true });
+        // Force the opening visibility style to apply before moving keyboard focus.
+        // On animated browsers the first link may not be focusable until the next frame.
+        void menuOverlay.offsetWidth;
+        requestAnimationFrame(() => {
+            if (menuOverlay.classList.contains("open")) {
+                menuLinks[0]?.focus({ preventScroll: true });
+            }
+        });
     } else {
         if (restoreFocus || menuOverlay.contains(document.activeElement)) {
             menuToggle.focus({ preventScroll: true });
@@ -188,7 +195,8 @@ anchorLinks.forEach((link) => {
             target.setAttribute("tabindex", "-1");
         }
         target.focus({ preventScroll: true });
-        const targetPosition = target.getBoundingClientRect().top + window.scrollY - 100;
+        const headerOffset = (document.querySelector(".site-header")?.offsetHeight || 96) + 16;
+        const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerOffset;
 
         window.scrollTo({
             top: targetPosition,
