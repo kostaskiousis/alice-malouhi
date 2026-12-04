@@ -527,7 +527,7 @@ For an already-existing database, schema changes should be applied carefully thr
 Alice Malouhi/
 │
 ├── assets/
-│   ├── alice-malouhi-mark.png
+│   ├── alice-malouhi-mark.webp
 │   └── brand.css
 │
 ├── index.html
@@ -798,7 +798,7 @@ Used primarily for:
 The current AM brand mark is:
 
 ```text
-assets/alice-malouhi-mark.png
+assets/alice-malouhi-mark.webp
 ```
 
 ---
@@ -974,3 +974,14 @@ Final QA
 ---
 
 © 2026 Alice Malouhi
+
+---
+
+## Frontend script organization
+
+- `script.js`: shared navigation, page transitions, and scroll effects.
+- `assets/js/booking.js`: legacy booking calendar, form, and Supabase submission; loaded only on `booking.html`.
+- `assets/js/confirmation.js`: confirmation-page display; loaded only on `confirmation.html`.
+
+The existing booking backend is unchanged. Review the external booking provider before removing this legacy flow.
+Finalize canonical URLs, sitemap, privacy information, and hosting security headers before production.
