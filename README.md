@@ -1014,3 +1014,7 @@ See [Stripe preparation and payment test plan](docs/stripe-preparation.md). Nati
 ## Lesson packages — Phase 6
 
 See [Prepaid lesson packages design and provider verification](docs/lesson-packages.md). Native Setmore credit redemption is not verified; no live packages or custom backend are enabled. Provider choice and successful entitlement tests are release gates before selling packages.
+
+## Accounting — Phase 7
+
+See [Accounting, AADE and myDATA preparation](docs/accounting-mydata.md). The proposed manual receipt workflow requires accountant approval, including VAT, fiscal document types/timing, payment integration and refunds. No tax accounts or automated issuance are connected. This approval remains a live-payment release gate.
