@@ -24,6 +24,7 @@
     </head>
 
     <body class="confirmation-page">
+        <a class="skip-link" href="#main-content">Μετάβαση στο κύριο περιεχόμενο</a>
         <!-- ==================================================
          PAGE TRANSITION
     =================================================== -->
@@ -70,6 +71,7 @@
                         id="menuToggle"
                         aria-label="Άνοιγμα μενού"
                         aria-expanded="false"
+                        aria-controls="menuOverlay"
                     >
                         <span></span>
                         <span></span>
@@ -82,8 +84,8 @@
              FULLSCREEN MENU
         =================================================== -->
 
-            <div class="menu-overlay" id="menuOverlay">
-                <div class="menu-background-word">THANK YOU</div>
+            <div class="menu-overlay" id="menuOverlay" aria-hidden="true" inert>
+                <div class="menu-background-word" aria-hidden="true">THANK YOU</div>
 
                 <nav class="overlay-nav" aria-label="Main navigation">
                     <a href="index.html" class="page-link"> Home </a>
@@ -103,7 +105,7 @@
          MAIN
     =================================================== -->
 
-        <main>
+        <main id="main-content" tabindex="-1">
             <div id="confirmationFallback">
                 <section class="confirmation-section">
                     <div class="container">
