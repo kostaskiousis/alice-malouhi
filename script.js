@@ -63,34 +63,44 @@ function setMenuOpen(open, restoreFocus = true) {
         return;
     }
 
-    menuOverlay.classList.toggle("open", open);
     menuToggle.classList.toggle("open", open);
     document.body.classList.toggle("menu-open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
     menuToggle.setAttribute("aria-label", open ? "Κλείσιμο μενού" : "Άνοιγμα μενού");
 
     if (open) {
-        menuOverlay.inert = false;
+        // Expose the overlay, remove its inert attribute, then isolate the background.
+        menuOverlay.removeAttribute("inert");
         menuOverlay.removeAttribute("aria-hidden");
-        // Force the opening visibility style to apply before moving keyboard focus.
-        // On animated browsers the first link may not be focusable until the next frame.
-        void menuOverlay.offsetWidth;
-        requestAnimationFrame(() => {
-            if (menuOverlay.classList.contains("open")) {
-                menuLinks[0]?.focus({ preventScroll: true });
+        menuOverlay.classList.add("open");
+        menuBackground.forEach(element => {
+            if (!element.contains(menuOverlay) && !element.contains(menuToggle)) {
+                element.setAttribute("inert", "");
             }
         });
+        // The overlay is now displayed synchronously; visual animation is independent.
+        const firstLink = menuLinks[0];
+        if (firstLink) {
+            firstLink.focus({ preventScroll: true });
+            if (document.activeElement !== firstLink) {
+                requestAnimationFrame(() => {
+                    if (menuOverlay.classList.contains("open") &&
+                        document.activeElement === menuToggle) {
+                        firstLink.focus({ preventScroll: true });
+                    }
+                });
+            }
+        }
     } else {
+        // Restore focus before hiding an overlay that contains the active element.
         if (restoreFocus || menuOverlay.contains(document.activeElement)) {
             menuToggle.focus({ preventScroll: true });
         }
-        menuOverlay.inert = true;
+        menuOverlay.setAttribute("inert", "");
         menuOverlay.setAttribute("aria-hidden", "true");
+        menuOverlay.classList.remove("open");
+        menuBackground.forEach(element => element.removeAttribute("inert"));
     }
-
-    menuBackground.forEach((element) => {
-        element.inert = open;
-    });
 }
 
 function closeMenu() {
